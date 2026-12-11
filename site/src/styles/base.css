@@ -25,5 +25,8 @@
   .skip { position: absolute; left: var(--m); top: -100px; z-index: 100; background: var(--ink); color: var(--putty); padding: 12px 18px; border-radius: var(--pill); font-family: var(--f-mono); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
   .skip:focus { top: 12px; }
   .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+  /* OS reduce ("calm"): CSS transitions/animations end instantly. transition-duration must be 0s, not .01ms: with the default
+     transition-property "all", a non-zero duration gives EVERY element a transition, so GSAP from() tweens that read their end
+     value after the start state is applied (staggered / scroll-triggered) read the transitioning start value and animate 0 → 0. */
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: 0s !important; } }
 }

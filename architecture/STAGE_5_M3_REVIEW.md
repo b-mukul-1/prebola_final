@@ -109,3 +109,47 @@ These sit alongside the existing items:
 ## 7. Git
 
 The local commits for this milestone are listed in the presentation message. Nothing was pushed.
+
+## 8. Addendum (2026-12-11): animation check in the running browser at all three motion levels
+
+**Why:** before M6, the owner asked for the Services animation to be verified in the browser (not from the report), with a specific check that it stays live in **calm** (OS reduced motion, e.g. Windows "Animation effects" off). Only the site's **still** toggle should make the page fully still.
+
+**How:** `scripts/m3-motion-verify.mjs` runs headed Edge on the built site at 1440 for each level. It:
+- samples the hero assembly over time;
+- moves the pointer over the hero;
+- scrolls the whole page with the mouse wheel, sampling THE LINE state and every proof module at each step;
+- tests GROW heat and the MAKE turntable.
+
+Evidence is in `qa/m3-verify/` (`report.json`, mid-animation screenshots per level, recordings).
+
+**What worked as designed at every level:**
+- the hero assembly (full ≈ 3.5 s fly-in; calm ≈ 2 s settle; still assembled at once);
+- hero pointer lean;
+- the 49 parts travelling hero → THINK → MAKE → BUILD → GROW on scroll (still: docked, no travel);
+- the MAKE colour flood and turntable;
+- the BUILD "n/49 components placed" counter;
+- GROW pointer heat (full and calm, about ×2; still none).
+
+**Found and fixed (two issues, both affecting calm only):**
+1. **A site-wide CSS bug froze entrances in calm.**
+   - The cause was `base.css`: `* { transition-duration: .01ms !important }` under `prefers-reduced-motion`. The default transition property is `all`, so this gave every element a transition.
+   - A GSAP `from()` tween that reads its end value after the start state has been applied (staggered or scroll-triggered) then read the transitioning start value and animated 0 → 0.
+   - Visible effect in calm: the hero index lost **GROW and Real estate** (stuck at opacity 0).
+   - Fix: `transition-duration: 0s` (the same visual result, with no transitions created). Nothing in the site listens for `transitionend`.
+   - Checked on every built page in calm: nothing is left stuck invisible that isn't also hidden by design in full.
+2. **The Services proof animations were reduced to a plain block fade in calm.**
+   - This contradicted the approved calm policy: these play because the visitor scrolled to them.
+   - `services-motion.ts` now plays the **same storyboard in calm, softened**: the notes drop (30% travel, no tilt swing), the connector draws, the frames land (30% travel, no tilt or sideways swing), the page snaps on, the funnel bars grow.
+   - Full is unchanged and still stays final.
+
+**After the fix:**
+
+| Level | Proof modules caught mid-animation while scrolling | End state |
+|---|---|---|
+| full | THINK 4 · MAKE 1 · BUILD 1 · GROW 1 | all visible |
+| calm | THINK 6 · MAKE 4 · BUILD 1 · GROW 3 | all visible |
+| still | none (final state) | all visible |
+
+**Further checks:**
+- The M3 suite re-run is 25/26. The only failure is the open M7 mobile performance item, which this run measured at desktop 60/58/60/60 fps and mobile 4× CPU 60/21/42/52 fps, lower than the run at approval.
+- There were no design changes.
