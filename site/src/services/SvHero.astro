@@ -1,0 +1,51 @@
+---
+// SERVICES hero (M3): "Four verbs. One agency." (approved 3B copy). The giant verb index is both the page's jump
+// navigation and the stage: the same live objects from THE LINE stand on it (one object per verb, the tower on the
+// real estate playbook link). [data-anchor] elements tell the shared line where each object stands.
+const VERBS = [
+  { id: 'think', w: 'Think', obj: 'key', h: 0.17, ry: 0.3, dx: 0.1 },
+  { id: 'make', w: 'Make', obj: 'bottle', h: 0.25, ry: -0.5, dx: 0.05 },
+  { id: 'build', w: 'Build', obj: 'phone', h: 0.27, ry: 0.55, dx: 0.05 },
+  { id: 'grow', w: 'Grow', obj: 'bag', h: 0.2, ry: -0.7, dx: 0.0 },
+];
+---
+<section class="svh" data-hero data-station="hero" aria-labelledby="svh-h">
+  <div class="wrap svh-grid">
+    <h1 class="svh-h" id="svh-h">Four verbs. <span class="it">One</span> agency.</h1>
+    <p class="svh-lead">Everything a brand needs to become wanted — from the first idea to the thousandth customer. Hire one verb, or all four.</p>
+    <nav class="svh-index" aria-label="Jump to a verb">
+      {VERBS.map((v, i) => (
+        <a class="svh-verb" href={`#${v.id}`}><span class="lbl svh-n">0{i + 1}</span><span class="svh-w" data-anchor={v.obj} data-h={v.h} data-ry={v.ry} data-dx={v.dx}>{v.w}</span></a>
+      ))}
+      <a class="svh-verb svh-re" href="/real-estate/"><span class="lbl svh-n">✱</span><span class="svh-w svh-w--re" data-anchor="tower" data-h="0.5" data-ry="-0.4" data-depth="-1.2">Real estate</span></a>
+    </nav>
+  </div>
+</section>
+
+<style>
+  .svh { position: relative; min-height: 100svh; margin-top: -96px; padding-top: 96px; display: flex; align-items: flex-end; overflow: clip; }
+  .svh-grid { display: grid; gap: clamp(14px, 1.6vw, 22px); padding-bottom: clamp(20px, 3vw, 44px); width: 100%; position: static; }
+  .svh-h, .svh-lead, .svh-index a { position: relative; z-index: 6; }
+  .svh-h { font-family: var(--f-display); font-weight: 800; font-size: clamp(44px, calc(44px + 52 * (100vw - 390px) / 1050), 96px); line-height: .92; letter-spacing: -0.045em; margin: 0; max-width: 11ch; }
+  .svh-h .it { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-spacing: -0.02em; }
+  .svh-lead { max-width: 40ch; font-size: clamp(17px, 1.35vw, 21px); line-height: 1.45; font-weight: 500; margin: 0 0 clamp(120px, 26vh, 300px); }
+  /* the index: four giant verbs along the bottom, the stage for the objects */
+  .svh-index { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.25fr); align-items: end; border-top: 2px solid var(--ink); margin-inline: calc(var(--m) * -0.25); }
+  .svh-verb { display: grid; gap: 6px; padding: 12px clamp(8px, 1vw, 16px) 0; text-decoration: none; color: var(--ink); min-height: 44px; }
+  .svh-verb + .svh-verb { border-left: 2px solid var(--ink); }
+  .svh-n { color: var(--signal-ink); }
+  .svh-w { font-family: var(--f-display); font-weight: 800; font-size: clamp(28px, 3.25vw, 60px); line-height: .82; letter-spacing: -0.06em; text-transform: uppercase; display: block; transition: color .2s; white-space: nowrap; }
+  .svh-w--re { font-size: clamp(20px, 2.4vw, 42px); line-height: .9; color: #8A6A4A; white-space: normal; }
+  .svh-verb:focus-visible { box-shadow: var(--focus); }
+  @media (hover: hover) and (pointer: fine) { .svh-verb:hover .svh-w { color: var(--signal-ink); } .svh-re:hover .svh-w { color: var(--ink); } }
+  @media (max-width: 833px) {
+    .svh { margin-top: -84px; padding-top: 84px; }
+    .svh-grid { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+    .svh-lead { margin-bottom: clamp(90px, 22vh, 200px); }
+    .svh-index { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: clamp(70px, 14vh, 130px); }
+    .svh-verb:nth-child(3) { border-left: 0; }
+    .svh-re { grid-column: 1 / -1; border-left: 0 !important; border-top: 2px solid var(--ink); }
+    .svh-w { font-size: 8.2vw; }
+    .svh-w--re { font-size: 8vw; }
+  }
+</style>

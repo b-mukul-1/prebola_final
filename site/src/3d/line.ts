@@ -143,6 +143,11 @@ export function createLine(root: THREE.Group, world: World, opts: LineOpts) {
   // ---------- DOM anchors ----------
   const hero = document.querySelector<HTMLElement>('[data-hero]');
   const letters = [...document.querySelectorAll<HTMLElement>('[data-wanted] .hl')];
+  // other pages (Services…) can stage the hero on any elements: [data-anchor="<object>"] with optional data-h (fraction of
+  // viewport height), data-depth, data-ry, data-rz, data-dx. Each object stands on top of its anchor element.
+  const anchors = new Map([...document.querySelectorAll<HTMLElement>('[data-anchor]')].map(el => [el.dataset.anchor!, el]));
+  // per-page travel window (fraction of the distance between two station centres during which parts fly)
+  const travel = (document.querySelector<HTMLElement>('[data-line-travel]')?.dataset.lineTravel ?? '0.22,0.78').split(',').map(Number);
   const stationEls = new Map<StationId, { el: HTMLElement; slot: HTMLElement }>();
   for (const el of document.querySelectorAll<HTMLElement>('[data-station]')) {
     const id = el.dataset.station as StationId; const slot = el.querySelector<HTMLElement>('[data-slot]') || el;
@@ -185,8 +190,25 @@ export function createLine(root: THREE.Group, world: World, opts: LineOpts) {
   const rectOf = (el: HTMLElement) => el.getBoundingClientRect();
   let heroScaleK: number[] = [];
 
+  function anchorFormation(out: 'A' | 'B') {
+    let minL = 1e9, maxR = -1e9, ty = 0;
+    objs.forEach((o, oi) => {
+      const el = anchors.get(o.name); if (!el) return;
+      const r = rectOf(el), d = el.dataset;
+      const depth = +(d.depth ?? 0), h = +(d.h ?? 0.24) * (small ? 0.44 : 1);
+      toWorld(r.left + r.width * (0.5 + +(d.dx ?? 0)), r.top + r.height * 0.08, depth, base);
+      const k = (h * H * unitsPerPx(depth)) / o.height;
+      q1.setFromEuler(e1.set(still ? 0 : o.lean.x, +(d.ry ?? -0.4) + (still ? 0 : o.lean.y) + o.drag.v, +(d.rz ?? 0)));
+      for (const p of o.parts) rigPose(p, base, q1, k, o.ex.v, p[out]);
+      const cp = contacts[oi]; cp.position.copy(base).y += 0.002; cp.scale.setScalar(o.width * k * 2.4);
+      minL = Math.min(minL, r.left); maxR = Math.max(maxR, r.right); ty = r.top;
+    });
+    toWorld((minL + maxR) / 2, ty, 0, cc); wall.position.copy(cc); wall.quaternion.copy(camera.quaternion);
+    wall.scale.set(W * unitsPerPx(0) * 1.6, H * unitsPerPx(0) * 1.6, 1);
+  }
+
   function heroFormation(out: 'A' | 'B', t: number) {
-    if (!letters.length) return;
+    if (!letters.length) { if (anchors.size) anchorFormation(out); return; }
     const rects = letters.map(rectOf);
     objs.forEach((o, oi) => {
       const c = HERO[o.name]; const r = rects[Math.min(c.L, rects.length - 1)];
@@ -342,7 +364,7 @@ export function createLine(root: THREE.Group, world: World, opts: LineOpts) {
     const b = Math.min(a + 1, ys.length - 1);
     const u = b === a ? 0 : (focus - ys[a]) / (ys[b] - ys[a]);
     state.a = ORDERED[a]; state.b = ORDERED[b];
-    state.t = still ? 0 : smooth(0.22, 0.78, u);         // parts rest while a station is centred, travel in between
+    state.t = still ? 0 : smooth(travel[0], travel[1], u);         // parts rest while a station is centred, travel in between
     for (const id of ORDERED) state.presence[id] = 0;
     state.presence[state.a] = 1 - state.t; state.presence[state.b] = Math.max(state.presence[state.b] || 0, state.t);
   }

@@ -1,0 +1,280 @@
+---
+// SERVICES chapters (M3). Each verb = its workstation from THE LINE (the same 49 parts arrive and transform) followed by
+// a spec sheet (approved 3B copy: problem · approach · you get · we agree on / we track) and one proof module.
+// Unconfirmed capabilities use <Unconfirmed> (omitted from production). No invented numbers anywhere.
+import Picture from '../components/Picture.astro';
+import Unconfirmed from '../components/Unconfirmed.astro';
+const THINK_LABELS = ['Audience', 'Position', 'Offer', 'Channels', 'Measures'];
+const NOTES = [['Audience', 'Who wants this most?'], ['Insight', 'What do they secretly care about?'], ['Position', 'Why us, not them?'], ['Channels', 'Where do we meet them?']];
+const FUNNEL = ['Reach', 'Attention', 'Action', 'Customers'];
+---
+<!-- ================= THINK · lemon ================= -->
+<section class="ch ch-think bg-lemon" id="think" aria-labelledby="ch-think">
+  <div class="st" data-station="think">
+    <div class="wrap st-grid">
+      <div class="st-copy">
+        <p class="lbl ch-n">01 · Strategy</p>
+        <h2 class="st-word" id="ch-think">Think</h2>
+        <p class="st-line">Strategy before pixels. We find what makes you worth wanting — then plan how the right people find out.</p>
+        <p class="lbl st-hint" aria-hidden="true">Move across the system to x-ray it</p>
+      </div>
+      <div class="st-slot think-slot" data-slot>
+        <span class="think-grid" aria-hidden="true"></span>
+        <svg class="think-leads" data-think-svg aria-hidden="true">{THINK_LABELS.map(() => <line />)}</svg>
+        <ul class="think-labels" aria-label="What strategy decides">{THINK_LABELS.map((l, i) => <li class={`lbl tl tl-${i}`} data-think-label>{l}</li>)}</ul>
+        <div class="st-poster"><Picture id="think-exploded-system" slot="HALF" alt="Every PREBOLA object taken apart and laid out from above, on lemon" grain={false} /></div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap spec">
+    <p class="spec-problem"><span class="lbl">The problem</span>Most marketing starts with channels. It should start with why anyone would care.</p>
+    <dl class="spec-rows">
+      <div><dt class="lbl">Our approach</dt><dd>Research, audience insight and positioning, turned into a plan you can act on.</dd></div>
+      <div><dt class="lbl">You get</dt><dd><ul class="spec-list" role="list"><li>Marketing strategy</li><li>Brand strategy</li><li>Positioning</li><li>Messaging</li><li>Channel plan</li><li>Creative direction</li></ul></dd></div>
+      <div><dt class="lbl">We agree on</dt><dd>The goals and measures that define success — before anything is made.</dd></div>
+    </dl>
+    <figure class="proof think-wall" data-sv-wall>
+      <div class="tw-photo"><Picture id="think-strategy-wall" slot="HALF" alt="Blue, orange and yellow cards pinned to a sunlit wall, linked by red string" grain={true} /></div>
+      <ol class="tw-notes" role="list">{NOTES.map(([k, q], i) => <li class={`tw-note n${i}`} data-sv-note><span class="lbl">{k}</span><strong>{q}</strong></li>)}</ol>
+      <svg class="tw-arrow" viewBox="0 0 400 120" aria-hidden="true"><path data-sv-arrow d="M10 90 C 120 10, 260 10, 380 70" /><path d="M362 52 L382 72 L356 80" /></svg>
+      <figcaption class="lbl">Fig. 01 — the strategy wall</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= MAKE · signal ================= -->
+<section class="ch ch-make bg-signal" id="make" aria-labelledby="ch-make">
+  <div class="st" data-station="make">
+    <div class="wrap st-grid">
+      <div class="st-copy">
+        <p class="lbl ch-n">02 · Creative</p>
+        <p class="st-line">Identities, campaigns and content you can see, hold and share.</p>
+        <p class="lbl st-hint" aria-hidden="true">Move across to turn the set</p>
+      </div>
+      <div class="st-slot make-slot" data-slot>
+        <h2 class="make-plinth" id="ch-make">Make</h2>
+        <div class="st-poster"><Picture id="make-bottle-signal" slot="HALF" alt="The cobalt PREBOLA bottle on a signal plinth" grain={false} /></div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap spec">
+    <p class="spec-problem"><span class="lbl">The problem</span>Good ideas die as forgettable assets — a logo here, an ad there, nothing connected.</p>
+    <dl class="spec-rows">
+      <div><dt class="lbl">Our approach</dt><dd>One strong idea, expressed everywhere: identity, campaign, content.</dd></div>
+      <div><dt class="lbl">You get</dt><dd><ul class="spec-list" role="list"><li>Identity systems</li><li>Campaign concepts</li><li>Ads</li><li>Social content</li><li>Packaging</li><Unconfirmed as="li" what="video production capability">Video</Unconfirmed></ul></dd></div>
+      <div><dt class="lbl">We track</dt><dd>Consistency across touchpoints, and creative performance per channel.</dd></div>
+    </dl>
+    <figure class="proof one-idea" data-sv-frames>
+      <figcaption class="oi-cap"><span class="lbl">One idea, everywhere</span><span class="small">Illustrative frames — not client work.</span></figcaption>
+      <div class="oi-frame oi-poster" data-sv-frame><span class="lbl">Poster</span><p>Make it loud.</p></div>
+      <div class="oi-frame oi-social" data-sv-frame><span class="lbl">Social · 1:1</span><Picture id="make-product-splash" slot="THIRD" alt="A cobalt bottle in mid-air splashing cream, above a putty block on signal orange" grain={false} /><p>New drop. Same obsession.</p></div>
+      <div class="oi-frame oi-pack" data-sv-frame><span class="lbl">Packaging</span><Picture id="make-packaging-system" slot="THIRD" alt="Packaging in signal, cobalt, lemon and chrome, stacked on putty blocks" grain={false} /></div>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= BUILD · cobalt ================= -->
+<section class="ch ch-build bg-cobalt" id="build" aria-labelledby="ch-build">
+  <div class="st" data-station="build">
+    <div class="wrap st-grid">
+      <div class="st-copy">
+        <p class="lbl ch-n">03 · Digital</p>
+        <h2 class="st-word" id="ch-build">Build</h2>
+        <p class="st-line">Websites and landing pages that feel like places, not pamphlets.</p>
+        <p class="lbl st-hint" aria-hidden="true">Hover a component to lift it</p>
+      </div>
+      <div class="build-frame">
+        <div class="build-bar" aria-hidden="true"><i></i><i></i><i></i><span class="lbl">yourbrand.com</span><span class="lbl build-count" data-build-count></span></div>
+        <div class="st-slot build-slot" data-slot>
+          <span class="build-cells" aria-hidden="true"></span>
+          <div class="st-poster"><Picture id="build-phone-cobalt" slot="HALF" alt="The chrome PREBOLA phone, partly taken apart, on cobalt" grain={false} /></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap spec">
+    <p class="spec-problem"><span class="lbl">The problem</span>Websites that look nice and persuade nobody.</p>
+    <dl class="spec-rows">
+      <div><dt class="lbl">Our approach</dt><dd>Design for the one decision each visitor needs to make — then build it fast.</dd></div>
+      <div><dt class="lbl">You get</dt><dd><ul class="spec-list" role="list"><li>Websites</li><li>Landing pages</li><li>CMS</li><Unconfirmed as="li" what="3D capability in-house or partner">3D and interactive experiences</Unconfirmed></ul></dd></div>
+      <div><dt class="lbl">We track</dt><dd>Speed, enquiries and conversion — on real phones, not just desktops.</dd></div>
+    </dl>
+    <figure class="proof desk" data-sv-desk>
+      <div class="desk-photo">
+        <Picture id="build-device-desk" slot="WIDE" alt="A laptop and phone on a stone desk in warm light" grain={true} />
+        <div class="desk-screen" aria-hidden="true" data-sv-screen>
+          <span class="ds-bar">yourbrand.com</span>
+          <span class="ds-h">A page that <em>sells.</em></span>
+          <span class="ds-btn">Book now →</span>
+          <span class="ds-blocks"><i></i><i></i><i></i></span>
+        </div>
+      </div>
+      <figcaption class="lbl">Mobile first. Always. — an illustrative page, built in HTML on the screen</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= GROW · HEAT ================= -->
+<section class="ch ch-grow bg-night" id="grow" data-world="heat" aria-labelledby="ch-grow">
+  <div class="st st-grow-st" data-station="grow">
+    <div class="st-slot grow-slot" data-slot></div>
+    <div class="wrap st-grid grow-grid">
+      <div class="st-copy">
+        <p class="lbl ch-n">04 · Performance</p>
+        <h2 class="st-word grow-word" id="ch-grow" data-heat-word>Grow</h2>
+        <p class="st-line">Attention is heat. We put it where it turns into customers — and show you honestly what worked.</p>
+        <div class="heat-scale" aria-hidden="true"><div class="hs-bar"></div><span class="hs-needle" data-heat-needle></span><div class="hs-labels lbl"><span>Cold</span><span>Noticed</span><span>Wanted</span></div></div>
+        <p class="lbl st-hint" aria-hidden="true">Move through the field: the parts ignite</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap spec">
+    <p class="spec-problem"><span class="lbl">The problem</span>Spend goes up, results don't, and nobody can say why.</p>
+    <dl class="spec-rows">
+      <div><dt class="lbl">Our approach</dt><dd>Paid, social and search run as one system, tested and tuned every week.</dd></div>
+      <div><dt class="lbl">You get</dt><dd><ul class="spec-list" role="list"><li>Performance and paid media</li><li>Social media</li><li>SEO and organic</li><Unconfirmed as="li" what="automation and CRO capability">Automation and CRO</Unconfirmed></ul></dd></div>
+      <div><dt class="lbl">We track</dt><dd>Cost per lead and per customer — not just clicks and likes.</dd></div>
+    </dl>
+    <div class="grow-proof">
+      <figure class="proof funnel" data-sv-funnel>
+        <ol class="fn" role="list">{FUNNEL.map((f, i) => <li style={`--i:${i}`}><span class="lbl">{f}</span><span class="fn-bar" data-sv-bar></span></li>)}</ol>
+        <figcaption><span class="lbl">Fig. 04 — where attention turns into customers (illustrative)</span><span class="small">No invented figures. Your dashboard shows your real numbers once we start.</span></figcaption>
+      </figure>
+      <figure class="proof board">
+        <div class="board-photo">
+          <Picture id="grow-billboard-night" slot="WIDE" alt="A blank, lit billboard above a night street with light trails" grain={true} />
+          <div class="board-ad" aria-hidden="true"><span class="ba-k">Attention is</span><span class="ba-w">heat.</span><span class="lbl ba-tag">PREBOLA</span></div>
+        </div>
+        <figcaption class="lbl">An illustrative ad, live in HTML on the board</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ch { position: relative; overflow: clip; }
+  .st { position: relative; }
+  .st-grid { display: grid; gap: clamp(28px, 4vw, 56px); padding-block: clamp(72px, 9vw, 140px) clamp(40px, 5vw, 80px); position: static; }
+  .st-copy { position: relative; z-index: 6; display: flex; flex-direction: column; gap: 16px; align-self: center; }
+  .ch-n { margin: 0; }
+  .st-word { font-family: var(--f-display); font-weight: 800; font-size: clamp(56px, calc(56px + 46 * (100vw - 390px) / 1050), 102px); line-height: .82; letter-spacing: -0.06em; text-transform: uppercase; margin: 0; }
+  .st-line { max-width: 30ch; font-size: clamp(18px, 1.5vw, 23px); line-height: 1.4; font-weight: 500; margin: 0; }
+  .st-hint { display: none; }
+  :global(html.line-live) .st-hint { display: block; }
+  .st-slot { position: relative; }
+  .st-poster { position: absolute; inset: 0; display: grid; place-items: center; z-index: 2; }
+  .st-poster :global(.pic) { background: transparent; width: min(100%, 480px); -webkit-mask-image: radial-gradient(closest-side, #000 64%, transparent 100%); mask-image: radial-gradient(closest-side, #000 64%, transparent 100%); }
+  :global(html.line-live) .st-poster { visibility: hidden; }
+  @media (min-width: 1024px) { .st { min-height: 100svh; display: flex; align-items: center; } .st-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); width: 100%; } }
+
+  /* THINK station */
+  .think-slot { aspect-ratio: 1 / 1; }
+  .think-grid { position: absolute; inset: -6% -10%; z-index: 1; background: url('/assets/textures/blueprint-grid-2048.webp') center / 300px; mix-blend-mode: multiply; opacity: .35; -webkit-mask-image: radial-gradient(closest-side, #000 50%, transparent 100%); mask-image: radial-gradient(closest-side, #000 50%, transparent 100%); }
+  .think-leads { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; overflow: visible; pointer-events: none; }
+  .think-leads :global(line) { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 3 4; opacity: 0; }
+  .think-labels { list-style: none; padding: 0; margin: 0; position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+  .tl { position: absolute; background: var(--ink); color: var(--lemon); padding: 5px 10px; border-radius: 3px; white-space: nowrap; }
+  .tl-0 { left: 0; top: 4%; } .tl-1 { right: 0; top: 0; } .tl-2 { right: 6%; top: 50%; } .tl-3 { left: 0; bottom: 3%; } .tl-4 { right: 0; bottom: 0; }
+  :global(html:not(.line-live)) .think-labels, :global(html:not(.line-live)) .think-leads { display: none; }
+  @media (min-width: 1024px) { .ch-think .st-copy { grid-column: 1 / span 5; } .think-slot { grid-column: 6 / span 7; } }
+
+  /* MAKE station */
+  .ch-make::before { content: ""; position: absolute; inset: 0; background: url('/assets/textures/putty-paper-1024.webp') center / 512px; mix-blend-mode: multiply; opacity: .28; pointer-events: none; }
+  .make-slot { aspect-ratio: 5 / 4; }
+  .make-plinth { position: absolute; left: -2%; right: -2%; bottom: -4%; z-index: 2; margin: 0; font-family: var(--f-display); font-weight: 800; font-size: clamp(60px, 15vw, 230px); line-height: .76; letter-spacing: -0.07em; text-align: center; text-transform: uppercase; color: var(--ink); pointer-events: none; }
+  :global(html:not(.line-live)) .make-slot .st-poster { bottom: 18%; }
+  @media (min-width: 1024px) { .ch-make .st-copy { grid-column: 9 / span 4; grid-row: 1; } .make-slot { grid-column: 1 / span 8; grid-row: 1; } }
+
+  /* BUILD station */
+  .ch-build { color: var(--putty); }
+  .build-frame { position: relative; z-index: 2; border: 2px solid var(--putty); border-radius: 10px; background: rgb(18 18 18 / .14); overflow: hidden; }
+  .build-bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; border-bottom: 2px solid var(--putty); }
+  .build-bar i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--putty); }
+  .build-bar .lbl { margin-left: 8px; }
+  .build-count { margin-left: auto !important; color: var(--lemon); }
+  .build-slot { aspect-ratio: 9 / 6; margin: 16px; }
+  .build-cells { position: absolute; inset: 0; z-index: 1; background-image: linear-gradient(rgb(237 230 218 / .22) 1.5px, transparent 1.5px), linear-gradient(90deg, rgb(237 230 218 / .22) 1.5px, transparent 1.5px); background-size: calc(100% / 9) calc(100% / 6); border: 1.5px solid rgb(237 230 218 / .22); }
+  @media (max-width: 833px) { .build-slot { aspect-ratio: 1 / 1; } .build-cells { background-size: calc(100% / 7) calc(100% / 7); } }
+  @media (min-width: 1024px) { .ch-build .st-copy { grid-column: 1 / span 5; } .build-frame { grid-column: 6 / span 7; } }
+
+  /* GROW station */
+  .ch-grow { color: var(--white-hot); }
+  .st-grow-st { min-height: 100svh; }
+  .grow-slot { position: absolute; inset: 0; z-index: 1; }
+  :global(html:not(.line-live)) .st-grow-st { background: radial-gradient(60% 70% at 70% 40%, var(--flame), var(--ember) 30%, var(--cold) 70%, var(--night)); }
+  .grow-word { color: #5B6B78; transition: color .2s; }
+  :global(html:not(.line-live)) .grow-word { color: var(--flame); }
+  .heat-scale { position: relative; margin-top: 4px; max-width: 340px; }
+  .hs-bar { height: 10px; border-radius: 99px; background: linear-gradient(90deg, var(--cold), #5B6B78 22%, var(--ember) 52%, var(--flame) 70%, var(--hot) 86%, var(--white-hot)); }
+  .hs-needle { position: absolute; top: -6px; left: 0; transform: translateX(var(--heat, 240px)); width: 4px; height: 22px; background: var(--white-hot); border-radius: 2px; box-shadow: 0 0 0 2px var(--night); }
+  .hs-labels { display: flex; justify-content: space-between; margin-top: 10px; color: rgb(255 246 229 / .85); }
+  @media (min-width: 1024px) { .grow-grid .st-copy { grid-column: 1 / span 5; } }
+
+  /* ===== the spec sheet: a drawing title-block, not cards ===== */
+  .spec { position: relative; z-index: 6; display: grid; gap: clamp(28px, 4vw, 56px); padding-bottom: clamp(80px, 10vw, 160px); }
+  .spec-problem { font-family: var(--f-display); font-weight: 800; font-size: clamp(28px, calc(28px + 28 * (100vw - 390px) / 1050), 56px); line-height: 1; letter-spacing: -0.04em; max-width: 22ch; margin: 0; text-wrap: balance; }
+  .spec-problem .lbl { display: block; font-family: var(--f-mono); font-weight: 500; letter-spacing: .06em; margin-bottom: 14px; }
+  .spec-rows { display: grid; margin: 0; border-top: 2px solid currentColor; }
+  .spec-rows > div { display: grid; gap: 8px; padding: 18px 0; border-bottom: 2px solid currentColor; }
+  .spec-rows dd { margin: 0; font-size: clamp(16px, 1.2vw, 19px); line-height: 1.5; max-width: 52ch; }
+  .spec-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 4px 0; font-family: var(--f-display); font-weight: 700; font-size: clamp(18px, 1.5vw, 24px); letter-spacing: -0.02em; }
+  .spec-list > :global(li) { display: inline-flex; align-items: center; gap: 8px; }
+  .spec-list > :global(li:not(:last-child))::after { content: "/"; margin: 0 12px; opacity: .45; font-weight: 400; }
+  @media (min-width: 1024px) {
+    .spec { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); row-gap: clamp(40px, 5vw, 72px); }
+    .spec-problem { grid-column: 1 / span 8; }
+    .spec-rows { grid-column: 1 / span 6; }
+    .spec-rows > div { grid-template-columns: 9rem minmax(0, 1fr); gap: 20px; }
+    .proof { grid-column: 7 / span 6; grid-row: 2; }
+  }
+  .proof { margin: 0; position: relative; }
+  .proof figcaption, .proof .lbl { color: inherit; }
+
+  /* THINK proof: strategy wall with sticky notes + connector */
+  .tw-photo :global(.pic) { border-radius: 4px; overflow: hidden; box-shadow: 10px 10px 0 var(--ink); }
+  .tw-notes { list-style: none; padding: 0; margin: 0; position: absolute; inset: 0; pointer-events: none; }
+  .tw-note { position: absolute; width: clamp(130px, 13vw, 180px); background: #FFF6B8; color: var(--ink); padding: 10px 12px; display: grid; gap: 4px; box-shadow: 4px 6px 0 rgb(18 18 18 / .85); font-size: 14px; line-height: 1.3; }
+  .tw-note strong { font-family: var(--f-display); font-weight: 700; letter-spacing: -0.01em; }
+  .n0 { left: -4%; top: 6%; transform: rotate(-4deg); } .n1 { right: -3%; top: 10%; transform: rotate(3deg); background: var(--paper); } .n2 { left: 6%; bottom: 10%; transform: rotate(2deg); background: var(--paper); } .n3 { right: 4%; bottom: 4%; transform: rotate(-3deg); }
+  .tw-arrow { position: absolute; left: 18%; top: 38%; width: 60%; overflow: visible; pointer-events: none; }
+  .tw-arrow path { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  .think-wall figcaption { margin-top: 16px; }
+
+  /* MAKE proof: one idea, three frames */
+  .one-idea { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; align-items: start; }
+  .oi-cap { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; }
+  .oi-frame { position: relative; border: 3px solid var(--ink); background: var(--paper); color: var(--ink); padding: 10px; display: grid; gap: 8px; box-shadow: 8px 8px 0 var(--ink); }
+  .oi-frame p { margin: 0; font-family: var(--f-display); font-weight: 800; letter-spacing: -0.04em; line-height: .95; }
+  .oi-poster { grid-column: 1 / span 3; aspect-ratio: 3 / 4; background: var(--ink); color: var(--lemon); align-content: space-between; transform: rotate(-3deg); }
+  .oi-poster p { font-size: clamp(40px, 4.6vw, 72px); }
+  .oi-social { grid-column: 4 / span 3; margin-top: 18%; transform: rotate(2.5deg); }
+  .oi-social p { font-size: clamp(16px, 1.4vw, 21px); }
+  .oi-pack { grid-column: 2 / span 4; margin-top: -8%; transform: rotate(-1.5deg); }
+  .oi-frame :global(.pic) { background: transparent; }
+
+  /* BUILD proof: the desk photo with a real HTML page on the blank laptop screen */
+  .desk-photo { position: relative; }
+  .desk-photo :global(.pic) { border-radius: 4px; overflow: hidden; }
+  .desk-screen { position: absolute; left: 42.6%; top: 29.9%; width: 23.7%; height: 30.4%; background: var(--paper); color: var(--ink); display: grid; grid-template-rows: auto 1fr auto auto; gap: 4%; padding: 3% 4%; container-type: inline-size; overflow: hidden; }
+  .ds-bar { font-family: var(--f-mono); font-size: 4.2cqi; opacity: .6; border-bottom: 1px solid rgb(18 18 18 / .3); padding-bottom: 2%; }
+  .ds-h { font-family: var(--f-display); font-weight: 800; font-size: 11cqi; line-height: .95; letter-spacing: -0.04em; align-self: center; }
+  .ds-h em { font-family: var(--f-serif); font-weight: 400; color: var(--signal-ink); }
+  .ds-btn { justify-self: start; background: var(--signal); font-family: var(--f-mono); font-size: 4.4cqi; padding: 2% 6%; border-radius: 99px; }
+  .ds-blocks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4%; height: 14cqi; } .ds-blocks i { background: var(--lemon); } .ds-blocks i:nth-child(2) { background: var(--cobalt); } .ds-blocks i:nth-child(3) { background: var(--signal); }
+  .desk figcaption { margin-top: 14px; }
+
+  /* GROW proof: funnel bars heating top → bottom + the live billboard */
+  .grow-proof { display: grid; gap: clamp(32px, 4vw, 56px); }
+  @media (min-width: 1024px) { .grow-proof { grid-column: 7 / span 6; grid-row: 2; } .grow-proof .proof { grid-column: auto; grid-row: auto; } }
+  .fn { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 10px; }
+  .fn li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); align-items: center; gap: 14px; }
+  .fn-bar { height: 26px; border-radius: 2px; transform-origin: 0 50%; width: calc(100% - var(--i) * 18%); background: linear-gradient(90deg, var(--ember), var(--flame) 50%, var(--hot)); filter: saturate(calc(.5 + var(--i) * .25)); }
+  .funnel figcaption { display: grid; gap: 6px; color: rgb(255 246 229 / .9); }
+  .board-photo { position: relative; }
+  .board-photo :global(.pic) { border-radius: 4px; overflow: hidden; }
+  .board-ad { position: absolute; left: 25.6%; top: 12.6%; width: 53.2%; height: 48.4%; background: radial-gradient(120% 140% at 30% 70%, var(--hot), var(--flame) 35%, var(--ember) 62%, var(--night)); color: var(--white-hot); container-type: inline-size; display: grid; align-content: center; padding: 0 6%; overflow: hidden; }
+  .ba-k { font-family: var(--f-display); font-weight: 700; font-size: 7cqi; letter-spacing: -0.03em; }
+  .ba-w { font-family: var(--f-display); font-weight: 800; font-size: 24cqi; line-height: .8; letter-spacing: -0.07em; }
+  .ba-tag { position: absolute; right: 4%; bottom: 7%; font-size: 3.6cqi; }
+  .board figcaption { margin-top: 14px; color: rgb(255 246 229 / .9); }
+</style>

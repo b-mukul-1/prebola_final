@@ -1,0 +1,25 @@
+---
+// M3 · SERVICES — "the line, slowed down". The same shared renderer and the same 49 parts as the homepage (THE LINE):
+// they stand on the verb index, then dock into each verb's workstation as its chapter arrives. No pinned scenes.
+// data-line-travel: parts stay with a station while you read its chapter and fly only as the next station arrives.
+import SiteLayout from '../layouts/SiteLayout.astro';
+import SvHero from '../services/SvHero.astro';
+import SvChapters from '../services/SvChapters.astro';
+import SvClose from '../services/SvClose.astro';
+---
+<SiteLayout title="Services — PREBOLA · Think, make, build, grow" description="Strategy, creative, digital and performance: four verbs, one agency. Hire one, or all four." current="/services/">
+  <canvas class="world-canvas" data-world-canvas aria-hidden="true"></canvas>
+  <div data-services data-line-travel="0.66,0.97">
+    <SvHero />
+    <SvChapters />
+    <SvClose />
+  </div>
+</SiteLayout>
+<script>
+  import '../islands/line.ts';
+  import '../islands/services-motion.ts';
+</script>
+<style>
+  .world-canvas { position: fixed; left: 0; top: 0; width: 100vw; height: 100lvh; z-index: 5; pointer-events: none; display: block; }
+  :global(html:not(.line-live):not(.line-still)) .world-canvas { display: none; }
+</style>

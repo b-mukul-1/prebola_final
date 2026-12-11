@@ -1,0 +1,96 @@
+---
+// SERVICES close (M3): the real estate playbook band · Pick a shape that fits (engagement models are UNCONFIRMED →
+// shown with a marker in development, omitted in production) · What we don't do · the closing question.
+import Picture from '../components/Picture.astro';
+import Button from '../components/Button.astro';
+import Unconfirmed from '../components/Unconfirmed.astro';
+const SHAPES = [
+  ['A', 'Launch sprint', 'A focused 8–12 week push for a launch, a rebrand or a new market.', 'Best for: launches'],
+  ['B', 'Always on', 'A monthly team for content, campaigns and growth.', 'Best for: momentum'],
+  ['C', 'Build project', 'A fixed-scope website, landing page or digital experience.', 'Best for: digital'],
+  ['D', 'Strategy session', 'A paid working session that ends in a clear plan — yours to keep.', 'Best for: starting'],
+];
+---
+<section class="pb" data-world="realestate" aria-labelledby="pb-h">
+  <div class="wrap pb-grid">
+    <div class="pb-copy">
+      <h2 class="pb-h" id="pb-h">Real estate gets its own <span class="it">playbook.</span></h2>
+      <a class="pb-link" href="/real-estate/">From site plan to site visit <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="pb-art"><Picture id="tower-dusk-lit" slot="THIRD" alt="The PREBOLA tower at dusk with its windows lit" grain={false} /></div>
+  </div>
+</section>
+
+<section class="shapes" aria-labelledby="sh-h">
+  <div class="wrap">
+    <h2 class="sh-h" id="sh-h">Pick a shape that fits.</h2>
+    <Unconfirmed as="div" what="engagement models and scope" class="sh-wrap">
+      <ul class="sh-list" role="list">
+        {SHAPES.map(([l, t, d, b]) => (
+          <li class="sh-item" tabindex="0"><span class="sh-l" aria-hidden="true">{l}</span><h3 class="sh-t">{t}</h3><p class="sh-d">{d}</p><p class="lbl sh-b">{b}</p></li>
+        ))}
+      </ul>
+    </Unconfirmed>
+  </div>
+</section>
+
+<section class="dont" aria-labelledby="dn-h">
+  <div class="wrap dn-grid">
+    <h2 class="dn-h" id="dn-h">What we <span class="it">don't</span> do — said upfront.</h2>
+    <ul class="dn-list" role="list">
+      <li>Fake numbers</li>
+      <li>Borrowed client logos</li>
+      <li>Template websites</li>
+      <Unconfirmed as="li" what="CGI renders handled by trusted partners">CGI renders <span aria-hidden="true">→</span> trusted partners</Unconfirmed>
+      <Unconfirmed as="li" what="call-centre presales handled by partners">Call-centre presales <span aria-hidden="true">→</span> partners</Unconfirmed>
+    </ul>
+  </div>
+</section>
+
+<section class="ask" aria-labelledby="ask-h">
+  <div class="wrap ask-grid">
+    <h2 class="ask-h" id="ask-h">Which verb do you <span class="it">need?</span></h2>
+    <Button label="Talk about your project" href="/contact/" />
+  </div>
+</section>
+
+<style>
+  /* real estate playbook: a sand band, the tower render, one link */
+  .pb { background: #D9C3A0; color: #22262B; padding-block: clamp(56px, 7vw, 110px); overflow: clip; }
+  .pb-grid { display: grid; gap: 24px; align-items: center; }
+  @media (min-width: 834px) { .pb-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); } }
+  .pb-h { font-family: var(--f-display); font-weight: 800; font-size: clamp(32px, calc(32px + 28 * (100vw - 390px) / 1050), 60px); line-height: .95; letter-spacing: -0.045em; margin: 0 0 22px; max-width: 14ch; }
+  .pb-h .it { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-spacing: -0.02em; }
+  .pb-link { font-weight: 700; color: inherit; border-bottom: 2px solid; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; }
+  .pb-art :global(.pic) { background: transparent; width: min(100%, 320px); margin-inline: auto; -webkit-mask-image: radial-gradient(closest-side, #000 66%, transparent 100%); mask-image: radial-gradient(closest-side, #000 66%, transparent 100%); }
+
+  /* engagement shapes: outline letter → filled on hover/focus (S-07) */
+  .shapes { padding-block: clamp(96px, 11vw, 180px) clamp(56px, 6vw, 96px); }
+  .sh-h { font-family: var(--f-display); font-weight: 800; font-size: clamp(32px, calc(32px + 28 * (100vw - 390px) / 1050), 60px); line-height: .95; letter-spacing: -0.045em; margin: 0 0 clamp(28px, 3vw, 44px); }
+  .shapes :global(.sh-wrap) { display: grid; gap: 14px; }
+  .sh-list { list-style: none; padding: 0; margin: 0; display: grid; border-top: 2px solid var(--ink); }
+  @media (min-width: 834px) { .sh-list { grid-template-columns: repeat(4, minmax(0, 1fr)); } .sh-item + .sh-item { border-left: 2px solid var(--ink); } }
+  .sh-item { display: grid; align-content: start; gap: 10px; padding: 20px clamp(12px, 1.4vw, 22px) 26px; border-bottom: 2px solid var(--ink); outline: none; }
+  .sh-item:focus-visible { box-shadow: inset 0 0 0 3px var(--cobalt); }
+  .sh-l { font-family: var(--f-display); font-weight: 800; font-size: clamp(56px, 6vw, 96px); line-height: .8; color: transparent; -webkit-text-stroke: 2px var(--ink); transition: color .3s var(--ease-out); }
+  .sh-item:focus-visible .sh-l { color: var(--signal); }
+  @media (hover: hover) and (pointer: fine) { .sh-item:hover .sh-l { color: var(--signal); } }
+  .sh-t { font-family: var(--f-display); font-weight: 800; font-size: clamp(20px, 1.6vw, 26px); letter-spacing: -0.03em; margin: 0; }
+  .sh-d { margin: 0; max-width: 30ch; }
+  .sh-b { margin: 0; color: var(--signal-ink); }
+
+  /* what we don't do: struck-through, said plainly */
+  .dont { padding-block: clamp(56px, 6vw, 96px); }
+  .dn-grid { display: grid; gap: 24px; }
+  @media (min-width: 1024px) { .dn-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--gut); } }
+  .dn-h { font-family: var(--f-display); font-weight: 800; font-size: clamp(28px, calc(28px + 20 * (100vw - 390px) / 1050), 48px); line-height: 1; letter-spacing: -0.04em; margin: 0; max-width: 12ch; }
+  .dn-h .it { font-family: var(--f-serif); font-style: italic; font-weight: 400; }
+  .dn-list { list-style: none; padding: 0; margin: 0; display: grid; border-top: 2px solid var(--ink); }
+  .dn-list > :global(li) { font-family: var(--f-display); font-weight: 700; font-size: clamp(22px, 2.2vw, 34px); letter-spacing: -0.03em; padding: 14px 0; border-bottom: 2px solid var(--ink); text-decoration: line-through; text-decoration-color: var(--signal); text-decoration-thickness: 4px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+  /* the closing question */
+  .ask { padding-block: clamp(80px, 10vw, 160px); }
+  .ask-grid { display: grid; gap: 28px; justify-items: start; }
+  .ask-h { font-family: var(--f-display); font-weight: 800; font-size: clamp(44px, calc(44px + 64 * (100vw - 390px) / 1050), 108px); line-height: .9; letter-spacing: -0.05em; margin: 0; max-width: 10ch; }
+  .ask-h .it { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-spacing: -0.02em; color: var(--signal-ink); }
+</style>
