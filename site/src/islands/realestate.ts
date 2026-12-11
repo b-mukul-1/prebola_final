@@ -20,17 +20,19 @@ onPage(() => {
   const clock = page.querySelector<HTMLElement>('[data-sun-time]'), clockLbl = page.querySelector<HTMLElement>('[data-sun-label]');
   const dayP = () => { const max = document.documentElement.scrollHeight - innerHeight; return max > 0 ? Math.min(1, scrollY / max) : 0; };
   const fmt = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(Math.floor(m % 60)).padStart(2, '0')}`;
-  let lastMin = -1;
+  let lastMin = -1, lastDay = '';
   const tick = () => {
     const d = level === 'off' ? 0.35 : dayP(); const mins = Math.round(400 + d * 795);   // 06:40 → 19:55
-    if (mins !== lastMin) { lastMin = mins; if (clock) clock.textContent = fmt(mins); if (clockLbl) clockLbl.textContent = mins < 480 ? 'dawn' : mins < 1020 ? 'day' : mins < 1140 ? 'golden hour' : 'night'; page.style.setProperty('--day', d.toFixed(3)); }
+    if (mins !== lastMin) { lastMin = mins; if (clock) clock.textContent = fmt(mins); if (clockLbl) clockLbl.textContent = mins < 480 ? 'dawn' : mins < 1020 ? 'day' : mins < 1140 ? 'golden hour' : 'night'; }
+    const dd = d.toFixed(2); if (dd !== lastDay) { lastDay = dd; page.style.setProperty('--day', dd); }
   };
   tick(); offs.push(listen(window, 'scroll', tick, { passive: true }), listen(window, 'resize', tick));
 
   // ---- lifecycle phases (DOM works without 3D) ----
   const life = page.querySelector<HTMLElement>('[data-re-life]');
   const panels = [...page.querySelectorAll<HTMLElement>('[data-phase-panel]')], idx = [...page.querySelectorAll<HTMLElement>('[data-floor]')];
-  const setPhase = (i: number) => { panels.forEach((p, j) => p.classList.toggle('is-on', j === i)); idx.forEach((p, j) => { p.classList.toggle('is-on', j === i); p.classList.toggle('is-built', j <= i); }); };
+  let curPhase = -1;
+  const setPhase = (i: number) => { if (i === curPhase) return; curPhase = i; panels.forEach((p, j) => p.classList.toggle('is-on', j === i)); idx.forEach((p, j) => { p.classList.toggle('is-on', j === i); p.classList.toggle('is-built', j <= i); }); };
   const lp = { p: 0 }; let pinned = false;
   if (life && level !== 'off' && innerWidth >= 1024 && tier() !== 'C') {
     pinned = true;

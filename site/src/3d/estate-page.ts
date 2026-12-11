@@ -54,7 +54,7 @@ export function createEstatePage(rootA: THREE.Group, rootB: THREE.Group, world: 
   const towerA = rootA.getObjectByName('tower') as THREE.Group; towerA.position.set(0, 0, 0); towerA.rotation.set(0, 0, 0);
   const A = architecture(towerA, o.small);
   const site = createSite(A.parts as any); heroScene.add(site.group, towerA);
-  const sun = new THREE.DirectionalLight('#fff1dd', 2.6); sun.castShadow = true;
+  const sun = new THREE.DirectionalLight('#fff1dd', 2.6); sun.castShadow = !o.small;   // phones: no sun shadows (CPU budget)
   sun.shadow.mapSize.set(o.small ? 1024 : 2048, o.small ? 1024 : 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
   Object.assign(sun.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11, near: 1, far: 80 }); sun.shadow.camera.updateProjectionMatrix();
   const sky = new THREE.HemisphereLight('#fff6e8', '#8A6A4A', 0.5);
@@ -94,7 +94,7 @@ export function createEstatePage(rootA: THREE.Group, rootB: THREE.Group, world: 
     ren.setScissorTest(false);
   };
 
-  let lastSig = '';
+  let lastSig = '', lastShadowDay = -1, lastShadowAz = -9;
   const layer: Layer = {
     name: 'estate-page',
     idle(v: View) {
@@ -121,7 +121,8 @@ export function createEstatePage(rootA: THREE.Group, rootB: THREE.Group, world: 
         sky.intensity = 0.25 + elev * 0.35;
         for (const m of A.glass) m.emissiveIntensity = night * 3.0;
         site.update(1, night);
-        w.renderer.shadowMap.needsUpdate = true; sun.castShadow = true;
+        // the shadow map only re-renders when the sun has actually moved (or the model turned)
+        if (!o.small && (Math.abs(day - lastShadowDay) > 0.003 || Math.abs(orbit.az - lastShadowAz) > 0.002)) { w.renderer.shadowMap.needsUpdate = true; lastShadowDay = day; lastShadowAz = orbit.az; }
         w.renderer.toneMappingExposure = 0.86 - night * 0.08;
         renderInto(w, hr!, heroScene, heroCam, v.H);
       }

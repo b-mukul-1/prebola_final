@@ -69,6 +69,7 @@ export function createHeat(world: World, line: HeatSources, { level, small, stat
         trailArr[n * 3] = sx; trailArr[n * 3 + 1] = sy; trailArr[n * 3 + 2] = Math.min(0.9, p.heat * 0.42); n++;
       }
       mat.uniforms.uCount.value = n; mat.uniforms.uTime.value = v.t;
+      (window as any).__heat = { ...((window as any).__heat || {}), sources: n };
       const ren = w.renderer;
       ren.setRenderTarget(rt); ren.setScissorTest(false); ren.setViewport(0, 0, tw, th); ren.render(heatScene, cam); ren.setRenderTarget(null);
       // draw only inside the GROW station
