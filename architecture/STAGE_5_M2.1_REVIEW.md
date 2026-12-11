@@ -1,6 +1,6 @@
 # Stage 5 · M2.1 — THE LINE (Direction A): review
 
-**Status:** implemented on 2026-12-11 and awaiting approval. **M3 has not been started.**
+**Status:** direction approved in principle; the client's final copy and presentation decisions are applied (2026-12-11). Awaiting final approval. **M3 has not been started.**
 **How to review:** run `cd site && npm run dev`, open `http://localhost:4321/`, and scroll slowly from top to bottom. Hover and drag the hero objects, move the pointer across THINK, MAKE, BUILD and GROW, and scroll through the real estate section.
 **Evidence:** everything is in `site/qa/m2.1/`. To regenerate it, run `npm run build`, then `node scripts/m21-review.mjs`.
 **Git checkpoints:** `m2-baseline` → `5432d0a` (renderer and hero) → `0250138` (hand-off and stations) → `a37944a` (estate) → `fec521d` (concepts, industries, global fixes) → final commit.
@@ -51,7 +51,7 @@ All tests ran in real headed Edge against the built site.
 - **Lifecycle:** navigating away and back ×3 still leaves one context.
 - **Bundle:** JS 191 KB brotli (≤ 195).
 
-**Not passing (accepted):** the mobile estate scrub at a simulated 4× slower CPU runs at **37 fps** (target 50). All other mobile and desktop measurements are 51–60 fps. On your instruction, this is recorded and left as is.
+**Not passing — outstanding M7 optimisation item:** the mobile estate scrub at a simulated 4× slower CPU runs at **37–41 fps**, and the mobile stations scroll was 48 fps in the final run. The target is 50. Both are **accepted for this development review only. They do not meet the original mobile frame-rate target.** They will be optimised in M7, together with the first-scroll GPU warm-up stall below.
 
 ## Performance
 
@@ -94,16 +94,28 @@ What I optimised:
 - **UI UX Pro Max** (secondary): the at-most-two-pins rule.
 - **Taste:** not used.
 
+## Final decisions applied (client, 2026-12-11)
+
+- **All six industry descriptions are approved copy** (D2C from 3B, plus the five supplied by the client). There are no pending markers. Captures of all six states are in `qa/m2.1/sections/07-industry-0…5-1440.png`.
+- **Microcopy approved:** "Follow the line ↓", the THINK labels, and the BUILD counter "49/49 components placed".
+- **New copy:**
+  - Concepts introduction: "Three fictional briefs. Three worlds built from scratch. A look at how PREBOLA thinks, makes and builds."
+  - SLOW STATION body: "A mountain stay designed around a slower arrival. Check in, switch off and stay a little longer."
+- **Estate annotation 5 ("Site visit")** is anchored to the **3D sales-gallery pavilion itself, with no photograph**, so no image is captioned as a sales gallery.
+- **M7 items:** the mobile estate and stations frame rates; investigate the first-scroll GPU warm-up stall.
+
 ## Deviations and open items
 
-1. **Five industry descriptions are awaiting your approval:** startups, hospitality, lifestyle, established brands and real estate. Development shows them with a "Copy awaiting approval" marker; production omits them, and the release gate fails if any `data-pending` remains.
-2. **New microcopy for review:**
+1. Industry copy: resolved (see above). The `<Unconfirmed kind="copy">` mechanism and its release-gate check stay in place for future copy.
+2. Microcopy: resolved (see above).
+<!--
    - Hero: "Follow the line ↓".
    - Concepts intro: "No portfolio we could borrow, so we made our own briefs. Every concept is fictional and labelled that way, everywhere."
    - SLOW STATION body: "A brand built around the hour you lose on the mountain line: check in, switch off, stay longer."
    - THINK labels: Audience, Position, Offer, Channels, Measures.
    - BUILD counter: "components placed".
+-->
 3. **The studio pull-back from M2 is replaced.** The studio image now sits in the intro, and the estate is the single desktop pin.
-4. **Image swap:** estate phase 5 uses `re-tower-golden-hour`, because `re-commercial-fins` is a commercial building and must not be presented as a sales gallery. Images still carry DEV badges, and the production gate still blocks them.
+4. **Images:** `re-commercial-fins` is no longer used, and estate phase 5 has no photograph (it is anchored to the 3D pavilion). Images still carry DEV badges, and the production gate still blocks them.
 5. **Links** to `/real-estate/`, `/work/*` and `/contact/` still 404 until M3–M5.
 6. **Real-device testing** (iOS Safari, mid-range Android) is still scheduled for Stage 7.
