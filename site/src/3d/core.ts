@@ -29,6 +29,9 @@ export function loadHero(url = '/assets/models/prebola-hero.v0.1.meshopt.glb'): 
   return gltfPromise.then(src => src.clone(true));     // geometries/materials shared; disposeScene never disposes the cached source materials twice
 }
 
+/** Call after disposing geometries cloned from the cached GLB (they are shared with the cache). */
+export function resetHeroCache() { gltfPromise = null; }
+
 export interface Stage { renderer: THREE.WebGLRenderer; scene: THREE.Scene; camera: THREE.PerspectiveCamera; key: THREE.DirectionalLight; rim: THREE.DirectionalLight; bounce: THREE.HemisphereLight; ground: THREE.Mesh; env: THREE.WebGLRenderTarget; }
 export function createStage(canvas: HTMLCanvasElement, { small = false, exposure = 0.82, shadows = true } = {}): Stage {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });

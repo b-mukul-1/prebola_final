@@ -1,27 +1,19 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import Hero from '../home/Hero.astro';
+import Intro from '../home/Intro.astro';
 import Verbs from '../home/Verbs.astro';
 import Industries from '../home/Industries.astro';
 import RealEstateTeaser from '../home/RealEstateTeaser.astro';
 import Concepts from '../home/Concepts.astro';
 import Process from '../home/Process.astro';
-import Picture from '../components/Picture.astro';
-import Spark from '../components/Spark.astro';
-const WORDS = ['THINK', 'MAKE', 'BUILD', 'GROW'];
 ---
 <SiteLayout title="PREBOLA — Built to be wanted. A creative digital marketing agency." description="PREBOLA thinks, makes, builds and grows brands people want — with real estate as our deepest specialisation.">
+  <!-- THE LINE: one shared canvas for every 3D moment on the page (above section backgrounds, below text) -->
+  <canvas class="world-canvas" data-world-canvas aria-hidden="true"></canvas>
   <div data-home>
     <Hero />
-    <section class="studio-band" aria-label="The studio">
-      <Picture id="home-studio-wide" slot="FULL" mobileAlt="home-studio-wide-mobile" alt="The PREBOLA studio: a sunlit warehouse hung with signal, cobalt and lemon paper sweeps" grain={true} />
-      <p class="lbl studio-cap">Where it all gets built</p>
-    </section>
-    <div class="marquee-clip"><div class="marquee-band bg-signal" aria-hidden="true">
-      <div class="marquee-run">
-        {[0, 1].map(() => <p class="marquee">{[...WORDS, ...WORDS].map((w, i) => <><span class={i % 2 ? 'ol' : ''}>{w}</span><Spark tone="ink" /></>)}</p>)}
-      </div>
-    </div></div>
+    <Intro />
     <Verbs />
     <Industries />
     <RealEstateTeaser />
@@ -31,24 +23,13 @@ const WORDS = ['THINK', 'MAKE', 'BUILD', 'GROW'];
 </SiteLayout>
 <script>
   import '../islands/hero.ts';
+  import '../islands/line.ts';
   import '../islands/verbs.ts';
   import '../islands/industries.ts';
   import '../islands/tower.ts';
   import '../islands/home-motion.ts';
 </script>
 <style>
-  .studio-band { position: relative; margin-inline: var(--m); border-radius: clamp(20px, 2.4vw, 32px); overflow: hidden; }
-  .studio-band :global(.pic) { aspect-ratio: 21 / 9; }
-  .studio-band :global(picture), .studio-band :global(img) { height: 100%; }
-  .studio-cap { position: absolute; left: 16px; bottom: 16px; color: var(--putty); background: rgb(18 18 18 / .55); padding: 6px 12px; border-radius: 99px; }
-  @media (max-width: 599px) { .studio-band :global(.pic) { aspect-ratio: 9 / 13; } }
-  /* Decided in CSS so the first paint is final (no layout shift): desktop with motion gets the pull-back instead of the band. */
-  @media (min-width: 1024px) { .studio-band { display: none; } :global(html[data-motion="reduced"]) .studio-band, :global(html.no-pullback) .studio-band { display: block; } }
-  .marquee-clip { overflow: hidden; padding-block: 24px; margin-block: clamp(24px, 4vw, 72px) 0; }
-  .marquee-band { overflow: hidden; padding-block: 14px; transform: rotate(-2deg); width: 110%; margin-left: -5%; }
-  .marquee-run { display: flex; width: max-content; animation: run 28s linear infinite; }
-  .marquee-run .marquee { transform: none; margin: 0; padding-inline: 20px; }
-  @keyframes run { to { transform: translateX(-50%); } }
-  @media (prefers-reduced-motion: reduce) { .marquee-run { animation: none; } }
-  :global(html[data-motion="reduced"]) .marquee-run { animation: none; }
+  .world-canvas { position: fixed; left: 0; top: 0; width: 100vw; height: 100lvh; z-index: 5; pointer-events: none; display: block; }
+  :global(html:not(.line-live):not(.line-still)) .world-canvas { display: none; }
 </style>

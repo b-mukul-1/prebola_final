@@ -1,0 +1,36 @@
+---
+// The breath after the hero: quiet putty, one big sentence, the studio at a different scale (BUCK-style offset rhythm).
+// The parts leave the hero and fly over this section on their way to the first station.
+import Picture from '../components/Picture.astro';
+import Button from '../components/Button.astro';
+---
+<section class="intro" id="line" aria-label="Introduction">
+  <div class="wrap intro-grid">
+    <p class="intro-lead">We think, make, build and grow brands people want — and the growth systems that make sure the right people find them.</p>
+    <figure class="intro-studio">
+      <Picture id="home-studio-wide" slot="WIDE" mobileAlt="home-studio-wide-mobile" alt="The PREBOLA studio: a sunlit warehouse hung with signal, cobalt and lemon paper sweeps" grain={true} />
+      <figcaption class="small">Where it all gets built.</figcaption>
+    </figure>
+    <div class="intro-side">
+      <p class="small intro-for">For startups and tech, D2C and e-commerce, hospitality, lifestyle, established brands and real estate.</p>
+      <div class="cluster"><Button label="Talk about your project" href="/contact/" /><Button label="See the work" href="/work/" variant="ghost" /></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .intro { padding-block: clamp(96px, 12vw, 200px) clamp(72px, 9vw, 160px); }
+  .intro-grid { display: grid; gap: clamp(28px, 4vw, 56px); }
+  .intro-lead { font-family: var(--f-display); font-weight: 700; font-size: clamp(30px, calc(30px + 30 * (100vw - 390px) / 1050), 60px); line-height: 1.02; letter-spacing: -0.035em; max-width: 17ch; text-wrap: balance; }
+  .intro-studio { margin: 0; }
+  .intro-studio :global(.pic) { border-radius: 4px; overflow: hidden; }
+  .intro-studio figcaption { margin-top: 10px; color: var(--muted); }
+  .intro-side { display: flex; flex-direction: column; gap: 22px; }
+  .intro-for { color: var(--muted); max-width: 40ch; }
+  @media (min-width: 1024px) {
+    .intro-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); row-gap: 0; align-items: start; }
+    .intro-lead { grid-column: 1 / span 8; grid-row: 1; }
+    .intro-studio { grid-column: 7 / span 6; grid-row: 2; margin-top: clamp(-40px, -2vw, -20px); }
+    .intro-side { grid-column: 1 / span 4; grid-row: 2; align-self: end; padding-bottom: 8px; }
+  }
+</style>
