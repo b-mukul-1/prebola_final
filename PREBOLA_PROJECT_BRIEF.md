@@ -3,7 +3,7 @@
 This is the single source of truth for the PREBOLA website: approved decisions, references, assets, technical choices and open questions. Update it whenever something changes. Nothing counts as approved until it is recorded here.
 
 **Last updated:** 2026-12-11
-**Current stage:** 5 · M2.1 and M3 APPROVED · **M4 — Real Estate delivered, awaiting review** ([M4 review](architecture/STAGE_5_M4_REVIEW.md)). M5 not started.
+**Current stage:** 5 · M2.1, M3 and M4 APPROVED · **M5 — Work and three concept worlds delivered, awaiting review** ([M5 review](architecture/STAGE_5_M5_REVIEW.md)). M6 not started.
 
 ---
 
@@ -77,7 +77,8 @@ _Design decisions (none approved yet)._
   - real-device testing on iOS Safari and mid-range Android;
   - (from M3) Services mobile chapter scroll at 4× CPU 47–49 fps;
   - load-time main-thread work on low-end phones (model decode and shader setup, about a 1 s long task);
-  - (from M4) Real Estate mobile scroll at 4× CPU 28–41 fps (sky repaint, HEAT cost, second scene).
+  - (from M4) Real Estate mobile scroll at 4× CPU 28–41 fps (sky repaint, HEAT cost, second scene);
+  - (from M5) first mobile scroll at 4× CPU: Nine Monsoons 47 fps, Slow Station 47/51 fps; Slow Station mobile LCP 1.8 s.
 - The development-image production restriction is unchanged. Never bypass the release gate.
 - **Git:** commit `b1fffa0` was made by hand (GitHub quick-start) and pushed by the owner. Investigation **closed**. **Correction:** the repository images were generated with a **paid API key**; they are authorised assets, not NVIDIA trial images. Claude pushes nothing without explicit instruction. The release gate itself is unchanged.
 

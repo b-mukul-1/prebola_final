@@ -14,7 +14,7 @@ onPage(() => {
   // radio groups (click + arrows)
   const group = (sel: string, attr: 'f' | 'v', apply: (val: string) => void) => {
     const btns = [...root.querySelectorAll<HTMLButtonElement>(`${sel} [role="radio"]`)];
-    const pick = (b: HTMLButtonElement, focus = false) => { btns.forEach(x => { x.setAttribute('aria-checked', String(x === b)); x.tabIndex = x === b ? 0 : -1; }); if (focus) b.focus(); apply(b.dataset[attr]!); say(); };
+    const pick = (b: HTMLButtonElement, focus = false) => { btns.forEach(x => { x.setAttribute('aria-checked', String(x === b)); x.tabIndex = x === b ? 0 : -1; }); if (focus) b.focus(); apply(b.dataset[attr]!); };
     btns.forEach((b, i) => { b.tabIndex = b.getAttribute('aria-checked') === 'true' ? 0 : -1;
       offs.push(listen(b, 'click', () => pick(b)), listen(b, 'keydown', (e: Event) => { const k = (e as KeyboardEvent).key; const d = k === 'ArrowRight' || k === 'ArrowDown' ? 1 : k === 'ArrowLeft' || k === 'ArrowUp' ? -1 : 0; if (d) { e.preventDefault(); pick(btns[(i + d + btns.length) % btns.length], true); } }));
     });
@@ -24,8 +24,9 @@ onPage(() => {
     const items = [...root.querySelectorAll<HTMLElement>('.wk-row, .wk-tile')];
     gsap.to(items, { opacity: 0, y: 12, duration: 0.18, ease: 'power2.in', onComplete: () => { fn(); gsap.fromTo([...root.querySelectorAll<HTMLElement>('.wk-row, .wk-tile')], { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: 'expo.out', stagger: 0.05, clearProps: 'all' }); } });
   };
-  group('.wk-filter', 'f', v => flip(() => { root.dataset.filter = v; }));
-  group('.wk-view', 'v', v => flip(() => { root.dataset.view = v; }));
+  // the announcement follows the actual state change (after the out-transition)
+  group('.wk-filter', 'f', v => flip(() => { root.dataset.filter = v; say(); }));
+  group('.wk-view', 'v', v => flip(() => { root.dataset.view = v; say(); }));
   say();
 
   // W-01 rows rise

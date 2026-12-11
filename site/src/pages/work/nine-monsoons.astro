@@ -100,6 +100,7 @@ const FLOORS = [3, 5, 7, 9];
   .nm-rainfield i { position: absolute; inset: -100% 0 0; background: repeating-linear-gradient(100deg, transparent 0 20px, rgb(238 242 241 / .22) 20px 21px, transparent 21px 58px); background-size: 180px 180px; animation: nm-fall .9s linear infinite; will-change: transform; }
   .nm-rainfield i:nth-child(2) { background-size: 120px 140px; animation-duration: .6s; opacity: calc(var(--wet) * 1.2); }
   .nm-rainfield i:nth-child(3) { background-size: 260px 220px; animation-duration: 1.3s; opacity: .6; }
+  @media (max-width: 833px) { .nm-rainfield i:nth-child(n + 2) { display: none; } }   /* phones: one rain layer (CPU budget) */
   @keyframes nm-fall { to { transform: translate3d(-6%, 50%, 0); } }
   @media (prefers-reduced-motion: reduce) { .nm-rainfield i { animation: none; } }
   :global(html[data-motion="reduced"]) .nm-rainfield i { animation: none; }

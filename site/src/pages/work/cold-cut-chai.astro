@@ -112,7 +112,7 @@ const FLAVOURS = [
       </ol>
     </section>
 
-    <ConceptEnd measures={['Add-to-cart rate', 'Cost per customer', 'Repeat orders', 'Creator content saves']} disclaimer="A plan, not a result — this brand is fictional." prev={{ href: '/work/nine-monsoons/', title: 'Nine Monsoons' }} next={{ href: '/work/slow-station/', title: 'Slow Station' }} cta={{ q: 'Launching something real?', label: 'Start a brand project', href: '/contact/' }} tone={{ bg: '#5A2E1A', ink: '#FFF4E2', accent: '#FF7A1A' }} />
+    <ConceptEnd measures={['Add-to-cart rate', 'Cost per customer', 'Repeat orders', 'Creator content saves']} disclaimer="A plan, not a result — this brand is fictional." prev={{ href: '/work/nine-monsoons/', title: 'Nine Monsoons' }} next={{ href: '/work/slow-station/', title: 'Slow Station' }} cta={{ q: 'Launching something real?', label: 'Start a brand project', href: '/contact/' }} tone={{ bg: '#5A2E1A', ink: '#FFF4E2', accent: '#FFF4E2' }} />
   </div>
 </SiteLayout>
 <script>import '../../islands/concepts.ts';</script>
@@ -121,6 +121,8 @@ const FLAVOURS = [
   .cc { --orange: #FF7A1A; --cream: #FFF4E2; --ice: #CDEBFF; --green: #3E7B3A; --brown: #5A2E1A; background: var(--cream); color: var(--brown); }
   .cc em { font-family: var(--f-serif); font-style: italic; font-weight: 400; }
   .cc-cold { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-spacing: -0.02em; }
+  /* small text on hot orange uses core ink (≥ 4.5:1); display type stays chai brown */
+  .cc-hero .lbl, .cc-sub, .cc-facts, .cc-store-grid > div > .lbl, .cc-steps li:nth-child(3) p { color: var(--ink); }
   .cc-hero { background: var(--orange); position: relative; padding-block: clamp(56px, 7vw, 110px) clamp(110px, 12vw, 180px); overflow: clip; }
   .cc-hero-grid { display: grid; gap: 32px; align-items: center; }
   @media (min-width: 1024px) { .cc-hero-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--gut); } }
