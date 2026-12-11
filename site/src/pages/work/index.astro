@@ -1,0 +1,163 @@
+---
+// M5 · WORK — "Concepts now. Clients soon." (approved 3B copy). Three fictional worlds in one index: big type rows with a
+// cursor-following preview (fine pointers), a Visual view of three colour-world tiles, honest filters (Client · 0) and a
+// reserved slot for the first real case study. Every concept is labelled fictional. No WebGL.
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Picture from '../../components/Picture.astro';
+import Button from '../../components/Button.astro';
+const WORK = [
+  { n: '01', slug: 'nine-monsoons', title: 'Nine Monsoons', sector: 'Luxury real estate', scope: 'Brand · Site · Campaign', img: 'nm-hero-cliff', alt: 'Stepped terraces of a fictional residence on a green cliff above a monsoon sea', bg: '#0A3440', ink: '#EEF2F1', acc: '#FFB547', serif: true },
+  { n: '02', slug: 'cold-cut-chai', title: 'Cold Cut Chai', sector: 'D2C / e-commerce', scope: 'Identity · Pack · Ads · Store', img: 'ccc-hero-bottle', alt: 'A glass bottle of iced chai with a blank label on ice, against hot orange', bg: '#FF7A1A', ink: '#5A2E1A', acc: '#CDEBFF', serif: false },
+  { n: '03', slug: 'slow-station', title: 'Slow Station', sector: 'Hospitality', scope: 'Brand world · Booking site', img: 'ss-hotel-exterior', alt: 'A stone and timber hotel beside a misty mountain railway platform', bg: '#1F4D3A', ink: '#F3EEE4', acc: '#FFB38A', serif: true },
+];
+---
+<SiteLayout title="Work — PREBOLA · Concepts now. Clients soon." description="Three complete fictional brands by PREBOLA — strategy, identity, website, campaign and growth plan — each labelled as a concept. Client work will be published only with permission." current="/work/">
+  <div class="wk" data-work data-view="list" data-filter="all">
+    <header class="wrap wk-head">
+      <h1 class="wk-h">Concepts now. <span class="it">Clients soon.</span></h1>
+      <div class="wk-controls">
+        <div class="wk-filter" role="radiogroup" aria-label="Filter the work">
+          <button type="button" role="radio" aria-checked="true" data-f="all">All · 3</button>
+          <button type="button" role="radio" aria-checked="false" data-f="concept">Concept · 3</button>
+          <button type="button" role="radio" aria-checked="false" data-f="client">Client · 0</button>
+        </div>
+        <div class="wk-view" role="radiogroup" aria-label="Layout">
+          <button type="button" role="radio" aria-checked="true" data-v="list">List</button>
+          <button type="button" role="radio" aria-checked="false" data-v="visual">Visual</button>
+        </div>
+      </div>
+      <p class="sr-only visually-hidden" aria-live="polite" data-wk-status>Showing all work: 3 concepts, 0 client projects.</p>
+    </header>
+
+    <ol class="wrap wk-list" role="list" data-wk-list>
+      {WORK.map(w => (
+        <li class="wk-row" data-kind="concept" style={`--w-bg:${w.bg};--w-ink:${w.ink}`}>
+          <a class="wk-link" href={`/work/${w.slug}/`} data-preview={w.slug}>
+            <span class="lbl wk-n">{w.n}</span>
+            <span class={`wk-title ${w.serif ? 'wk-serif' : ''}`}>{w.title}</span>
+            <span class="wk-meta"><span class="lbl wk-fict">✱ Fictional concept</span><span class="small">{w.sector}</span><span class="small">{w.scope}</span></span>
+            <span class="wk-thumb" transition:name={`concept-${w.slug}`}><Picture id={w.img} slot="THIRD" alt={w.alt} grain={false} /></span>
+          </a>
+        </li>
+      ))}
+      <li class="wk-row wk-reserved" data-kind="client">
+        <div class="wk-link wk-link--static">
+          <span class="lbl wk-n">04</span>
+          <span class="wk-title">Your project?</span>
+          <span class="wk-meta"><span class="small">Reserved for our first client case study — published only with permission.</span></span>
+        </div>
+      </li>
+    </ol>
+
+    <div class="wrap wk-tiles" data-wk-tiles>
+      {WORK.map(w => (
+        <a class="wk-tile" href={`/work/${w.slug}/`} data-kind="concept" style={`--bg:${w.bg};--ink:${w.ink};--acc:${w.acc}`}>
+          <span class="wk-tile-img"><Picture id={w.img} slot="HALF" alt="" decorative grain={true} /></span>
+          <span class="lbl wk-tile-fict">✱ Fictional concept · {w.sector}</span>
+          <span class={`wk-tile-t ${w.serif ? 'wk-serif' : ''}`}>{w.title}</span>
+          <span class="small wk-tile-s">{w.scope}</span>
+        </a>
+      ))}
+      <div class="wk-tile wk-tile--reserved" data-kind="client"><span class="wk-tile-t">Your project?</span><span class="small">Reserved for our first client case study — published only with permission.</span></div>
+    </div>
+
+    <div class="wk-preview" aria-hidden="true" data-wk-preview>{WORK.map(w => <span class="wk-pv" data-pv={w.slug}><Picture id={w.img} slot="THIRD" decorative grain={false} /></span>)}</div>
+
+    <section class="wrap wk-why" aria-labelledby="wy-h">
+      <h2 class="wy-h" id="wy-h">We'd rather show you how we <span class="it">think</span> than borrow someone else's logo.</h2>
+      <p class="wy-p">Every concept is a complete fictional brand — strategy, identity, website, campaign and growth plan. They're labelled on every page. No results are shown, because none exist.</p>
+      <p class="lbl wy-tag">Fictional brands · real thinking · always labelled</p>
+    </section>
+
+    <section class="wrap wk-lab" aria-labelledby="lab-h">
+      <p class="lbl">Lab · phase 2</p>
+      <h2 class="lab-h" id="lab-h">Experiments in 3D, motion and type.</h2>
+      <p class="small">Shaders, assembling objects, type toys. Opening after launch.</p>
+    </section>
+
+    <section class="wk-cta" aria-labelledby="cta-h">
+      <div class="wrap wk-cta-grid"><h2 class="cta-h" id="cta-h">Want this for a <span class="it">real</span> brand?</h2><Button label="Talk about your project" href="/contact/" /></div>
+    </section>
+  </div>
+</SiteLayout>
+<script>import '../../islands/work.ts';</script>
+
+<style>
+  .wk { padding-bottom: 0; }
+  .wk-head { display: grid; gap: 24px; padding-block: clamp(40px, 6vw, 96px) clamp(24px, 3vw, 44px); }
+  .wk-h { font-family: var(--f-display); font-weight: 800; font-size: clamp(48px, calc(48px + 72 * (100vw - 390px) / 1050), 120px); line-height: .88; letter-spacing: -0.055em; margin: 0; max-width: 11ch; }
+  .wk-h .it, .wy-h .it, .cta-h .it { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-spacing: -0.02em; color: var(--signal-ink); }
+  .wk-controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  .wk-filter, .wk-view { display: flex; flex-wrap: wrap; gap: 8px; }
+  .wk-controls button { all: unset; box-sizing: border-box; cursor: pointer; min-height: 44px; padding: 0 18px; border: 2px solid var(--ink); border-radius: 999px; display: inline-flex; align-items: center; font-family: var(--f-mono); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+  .wk-controls button[aria-checked="true"] { background: var(--ink); color: var(--putty); }
+  .wk-controls button:focus-visible { box-shadow: var(--focus); }
+
+  /* LIST — big type rows; each row takes its world's colour on hover/focus */
+  .wk-list { list-style: none; padding-block: 0 clamp(64px, 8vw, 120px); margin: 0 auto; border-top: 2px solid var(--ink); }
+  .wk-row { border-bottom: 2px solid var(--ink); position: relative; }
+  .wk-link { display: grid; grid-template-columns: 3rem minmax(0, 1fr) auto; align-items: center; gap: 12px 20px; padding: clamp(18px, 2.4vw, 32px) 0; color: var(--ink); text-decoration: none; position: relative; z-index: 1; }
+  /* the row floods with its own world on hover / keyboard focus */
+  .wk-row::before { content: ""; position: absolute; inset: 0; background: var(--w-bg, transparent); transform: scaleY(0); transform-origin: 50% 100%; transition: transform .45s var(--ease-out); }
+  .wk-row:not(.wk-reserved):focus-within::before { transform: scaleY(1); }
+  .wk-row:not(.wk-reserved):focus-within .wk-link { color: var(--w-ink); }
+  .wk-row:not(.wk-reserved):focus-within .wk-fict { background: var(--w-ink); color: var(--w-bg); }
+  @media (hover: hover) and (pointer: fine) {
+    .wk-row:not(.wk-reserved):hover::before { transform: scaleY(1); }
+    .wk-row:not(.wk-reserved):hover .wk-link { color: var(--w-ink); }
+    .wk-row:not(.wk-reserved):hover .wk-fict { background: var(--w-ink); color: var(--w-bg); }
+  }
+  .wk-link:focus-visible { outline: none; box-shadow: inset 0 0 0 3px var(--cobalt); }
+  .wk-n { align-self: start; padding-top: .6em; }
+  .wk-title { font-family: var(--f-display); font-weight: 800; font-size: clamp(40px, calc(40px + 64 * (100vw - 390px) / 1050), 104px); line-height: .9; letter-spacing: -0.055em; }
+  .wk-serif { font-family: var(--f-serif); font-weight: 400; letter-spacing: -0.03em; }
+  .wk-meta { display: grid; gap: 4px; justify-items: end; text-align: right; }
+  .wk-fict { background: var(--ink); color: var(--putty); padding: 4px 10px; border-radius: 3px; }
+  .wk-thumb { display: none; }
+  .wk-reserved .wk-title { color: transparent; -webkit-text-stroke: 2px var(--ink); }
+  .wk-link--static { cursor: default; }
+  @media (max-width: 833px) {
+    .wk-link { grid-template-columns: 2.4rem minmax(0, 1fr); }
+    .wk-meta { grid-column: 2; justify-items: start; text-align: left; }
+    .wk-thumb { display: block; grid-column: 2; width: min(100%, 360px); }
+    .wk-thumb :global(.pic) { border-radius: 6px; overflow: hidden; }
+  }
+
+  /* cursor-following preview (fine pointers, list view) */
+  .wk-preview { position: fixed; left: 0; top: 0; z-index: 20; width: clamp(240px, 22vw, 340px); pointer-events: none; clip-path: circle(0% at 50% 50%); transition: clip-path .55s var(--ease-out); }
+  .wk-preview.is-on { clip-path: circle(75% at 50% 50%); }
+  .wk-pv { display: none; } .wk-pv.is-on { display: block; }
+  .wk-pv :global(.pic) { border-radius: 10px; overflow: hidden; box-shadow: 0 30px 60px rgb(0 0 0 / .3); }
+
+  /* VISUAL — three colour worlds + the reserved slot */
+  .wk-tiles { display: none; gap: 18px; padding-bottom: clamp(64px, 8vw, 120px); }
+  .wk[data-view="visual"] .wk-tiles { display: grid; }
+  .wk[data-view="visual"] .wk-list { display: none; }
+  @media (min-width: 834px) { .wk-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wk-tile:first-child { grid-column: 1 / -1; } }
+  .wk-tile { position: relative; overflow: hidden; background: var(--bg); color: var(--ink); text-decoration: none; padding: 18px; display: grid; gap: 8px; align-content: end; min-height: clamp(320px, 34vw, 520px); }
+  .wk-tile-img { position: absolute; inset: 0; opacity: .55; } .wk-tile-img :global(.pic), .wk-tile-img :global(picture), .wk-tile-img :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .wk-tile > :not(.wk-tile-img) { position: relative; }
+  .wk-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--bg), transparent 70%); }
+  .wk-tile > * { z-index: 1; }
+  .wk-tile-fict { justify-self: start; background: var(--ink); color: var(--bg); padding: 4px 10px; border-radius: 3px; }
+  .wk-tile-t { font-family: var(--f-display); font-weight: 800; font-size: clamp(40px, 5vw, 84px); line-height: .9; letter-spacing: -0.05em; }
+  .wk-tile:focus-visible { box-shadow: inset 0 0 0 4px var(--acc); outline: none; }
+  .wk-tile--reserved { background: transparent; border: 2px dashed var(--ink); color: var(--ink); }
+  .wk-tile--reserved::after { display: none; }
+  .wk-tile--reserved .wk-tile-t { color: transparent; -webkit-text-stroke: 2px var(--ink); }
+
+  /* filtering: hide rows/tiles that don't match */
+  .wk[data-filter="concept"] [data-kind="client"], .wk[data-filter="client"] [data-kind="concept"] { display: none; }
+
+  .wk-why { display: grid; gap: 16px; padding-block: clamp(80px, 10vw, 160px); border-top: 2px solid var(--ink); }
+  .wy-h { font-family: var(--f-display); font-weight: 800; font-size: clamp(32px, calc(32px + 30 * (100vw - 390px) / 1050), 62px); line-height: 1; letter-spacing: -0.045em; margin: 0; max-width: 18ch; }
+  .wy-p { max-width: 52ch; margin: 0; line-height: 1.55; font-size: clamp(16px, 1.2vw, 19px); }
+  .wy-tag { margin: 0; color: var(--signal-ink); }
+  .wk-lab { display: grid; gap: 8px; padding-bottom: clamp(64px, 8vw, 120px); }
+  .lab-h { font-family: var(--f-display); font-weight: 800; font-size: clamp(24px, 2.2vw, 34px); letter-spacing: -0.03em; margin: 0; }
+  .wk-lab .small { margin: 0; color: var(--muted); }
+  .wk-cta { background: var(--signal); padding-block: clamp(80px, 10vw, 160px); }
+  .wk-cta-grid { display: grid; gap: 24px; justify-items: start; }
+  .cta-h { font-family: var(--f-display); font-weight: 800; font-size: clamp(44px, calc(44px + 56 * (100vw - 390px) / 1050), 100px); line-height: .9; letter-spacing: -0.05em; margin: 0; max-width: 11ch; }
+  .cta-h .it { color: var(--ink); }
+</style>

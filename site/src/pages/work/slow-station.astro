@@ -1,0 +1,172 @@
+---
+// M5 · SLOW STATION — a fictional boutique hill hotel (approved 3B copy). Art direction: editorial, warm, immersive, slow.
+// Pine · sunrise peach · ticket paper · rail red; serif for feelings, MONO FOR TIMES & PLATFORMS. The light moves from
+// dawn to dusk as you scroll; the departure board flips in; a ticket opens the page. Labelled fictional. No WebGL.
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Picture from '../../components/Picture.astro';
+import ConceptStamp from '../../components/ConceptStamp.astro';
+import ConceptBar from '../../work/ConceptBar.astro';
+import ConceptEnd from '../../work/ConceptEnd.astro';
+const BOARD = [['06:00', 'Worry', 'Cancelled'], ['09:30', 'Inbox', 'Delayed indefinitely'], ['16:45', 'Long walk', 'On time'], ['21:00', 'Bonfire', 'Boarding']];
+---
+<SiteLayout title="Slow Station — a PREBOLA concept (fictional)" description="A fictional boutique hill hotel by PREBOLA: brand world, booking site and direct-booking plan. Not a real business; not bookable." current="/work/" world="slowstation">
+  <div class="ss" data-concept="slow-station">
+    <ConceptBar line="PREBOLA concept · a fictional hotel created to show how we think · not a real business · not bookable" tone={{ bg: '#1F4D3A', ink: '#F3EEE4' }} />
+
+    <header class="ss-hero">
+      <div class="ss-sky" aria-hidden="true"></div>
+      <div class="ss-mtn" data-par="0.12" aria-hidden="true"><Picture id="ss-mountains" slot="FULL" decorative grain={false} /></div>
+      <div class="wrap ss-hero-grid">
+        <div class="ss-ticket" data-ticket>
+          <p class="lbl ss-tk-row"><span>Admit one</span><span>Platform 1</span></p>
+          <p class="lbl">Concept 03 · Hospitality</p>
+          <h1 class="ss-title">Slow Station</h1>
+          <p class="ss-sub">A twelve-room hill hotel at the end of a slow train. Miss the fast one.</p>
+          <p class="lbl ss-tk-row ss-tk-times"><span>Dep. Hurry</span><span>Arr. Here</span><span class="ss-no">07</span></p>
+          <dl class="ss-facts"><div><dt class="lbl">Client</dt><dd>Fictional boutique hotel</dd></div><div><dt class="lbl">Scope</dt><dd>Brand world · booking site · direct bookings</dd></div></dl>
+          <span class="ss-punch" aria-hidden="true"></span>
+        </div>
+        <figure class="ss-hotel" data-par="-0.06" transition:name="concept-slow-station"><Picture id="ss-hotel-exterior" slot="HALF" mobileAlt="ss-hotel-exterior-mobile" alt="A stone and timber hotel beside a misty mountain railway platform" priority grain={true} /></figure>
+      </div>
+      <span class="ss-stamp"><ConceptStamp concept="slow-station" tone="#1F4D3A" /></span>
+    </header>
+
+    <section class="ss-story wrap" aria-label="Brief, insight and idea">
+      <p class="ss-col"><span class="lbl">The brief</span>A small hill hotel wants more direct bookings and fewer aggregator commissions — on a modest budget.</p>
+      <p class="ss-insight"><span class="lbl">The insight</span>Guests don't book a room. They book the feeling of <em>arriving</em> somewhere slower.</p>
+      <p class="ss-col"><span class="lbl">The idea</span>The journey is part of the stay. A brand built from tickets, timetables and the patience of a slow train.</p>
+      <figure class="ss-train"><Picture id="ss-train-curve" slot="WIDE" alt="A green train curving through a misty pine forest" grain={true} /></figure>
+    </section>
+
+    <section class="ss-identity" aria-labelledby="ss-id-h">
+      <div class="wrap ss-id-grid">
+        <div><p class="lbl">Identity</p><h2 class="ss-h2" id="ss-id-h">A timetable you <em>want</em> to read.</h2>
+          <ul class="ss-sw" role="list"><li style="--c:#1F4D3A">Pine</li><li style="--c:#FFB38A">Sunrise peach</li><li style="--c:#F3EEE4">Ticket paper</li><li style="--c:#C8402B">Rail red</li></ul>
+          <p class="ss-type"><span class="ss-type-serif">Aa — serif for feelings</span><span class="lbl">AA — MONO FOR TIMES &amp; PLATFORMS</span></p>
+        </div>
+        <figure class="ss-board" data-board>
+          <p class="ss-board-h"><span class="lbl">Departures</span><span class="lbl">Slow Station</span></p>
+          <table>
+            <caption class="visually-hidden">A departure board from the fictional Slow Station brand</caption>
+            <thead class="visually-hidden"><tr><th>Time</th><th>Destination</th><th>Status</th></tr></thead>
+            <tbody>{BOARD.map(([t, d, s]) => <tr data-flap><td>{t}</td><td>{d}</td><td class={s === 'On time' || s === 'Boarding' ? 'ok' : 'no'}>{s}</td></tr>)}</tbody>
+          </table>
+          <figcaption class="lbl">Fig. — the departure board · Platform 1 · arrive slowly</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="ss-book" aria-labelledby="ss-bk-h">
+      <div class="wrap ss-bk-grid">
+        <div><p class="lbl">Booking site</p><h2 class="ss-h2" id="ss-bk-h">Book direct. <em>Skip the queue.</em></h2></div>
+        <div class="ss-site" role="group" aria-label="An illustrative booking site for the fictional Slow Station">
+          <div class="ss-bar"><i></i><i></i><i></i><span class="lbl">slowstation.concept</span></div>
+          <div class="ss-site-top"><span class="ss-site-name">Slow Station</span><span class="lbl">Rooms · Journey · Book</span></div>
+          <p class="ss-site-h">Miss the fast train.</p>
+          <div class="ss-fields lbl"><span>Arrive · Fri</span><span>Leave · Mon</span><span>2 guests</span><span class="ss-check">Check rooms</span></div>
+          <p class="lbl ss-step">Step 2 of 3 · choose a room</p>
+          <div class="ss-rooms">
+            <figure><Picture id="ss-room" slot="THIRD" alt="A timber-panelled bedroom with a window onto misty pines" grain={false} /><figcaption><strong>The Signal Box</strong><span class="small">Corner room · valley view</span></figcaption></figure>
+            <figure><Picture id="ss-lounge" slot="THIRD" alt="A green lounge with a stone fireplace, armchairs and warm lamps" grain={false} /><figcaption><strong>The Waiting Room</strong><span class="small">Fireplace · reading nook</span></figcaption></figure>
+          </div>
+          <span class="ss-continue">Continue</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="ss-camp" aria-labelledby="ss-cp-h">
+      <div class="wrap">
+        <p class="lbl">Campaign</p><h2 class="ss-h2" id="ss-cp-h">Wi-Fi: weak. <em>Views: strong.</em></h2>
+        <div class="ss-cp-grid">
+          <figure class="ss-poster"><p class="ss-poster-h">This train is late. Good.</p><p class="lbl">Slow Station · book direct</p><figcaption class="lbl">Poster · station platform</figcaption></figure>
+          <figure class="ss-social"><Picture id="ss-detail-key" slot="THIRD" alt="An old brass room key with a leather tag beside a patterned teacup" grain={true} /><p>Wi-Fi: weak. Views: strong.</p><figcaption class="lbl">Social · 4:5</figcaption></figure>
+          <figure class="ss-mail"><span class="lbl">Email · returning guests</span><p class="ss-mail-h">Your platform is ready.</p><p>A direct-booking perk for guests who come back — no aggregator needed.</p></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="ss-grow wrap" aria-labelledby="ss-gr-h">
+      <p class="lbl">GROW · direct bookings</p><h2 class="ss-h2" id="ss-gr-h">Search, social, <em>return.</em></h2>
+      <dl class="ss-three"><div><dt>Search</dt><dd>Be found by people searching for a quiet hill stay — on Google and maps.</dd></div><div><dt>Social</dt><dd>Slow, beautiful content that makes people save the post and plan the trip.</dd></div><div><dt>Return</dt><dd>Email and WhatsApp that bring guests back, booked direct.</dd></div></dl>
+    </section>
+
+    <ConceptEnd measures={['Direct booking share', 'Cost per booking', 'Repeat stays', 'Saves & shares']} disclaimer="A plan, not a result — this hotel is fictional." prev={{ href: '/work/cold-cut-chai/', title: 'Cold Cut Chai' }} next={{ href: '/work/nine-monsoons/', title: 'Nine Monsoons' }} cta={{ q: 'Running a real stay?', label: 'Talk about your project', href: '/contact/' }} tone={{ bg: '#1F4D3A', ink: '#F3EEE4', accent: '#FFB38A' }} />
+  </div>
+</SiteLayout>
+<script>import '../../islands/concepts.ts';</script>
+
+<style>
+  .ss { --pine: #1F4D3A; --peach: #FFB38A; --paper: #F3EEE4; --rail: #C8402B; --ink: #12241C; --dusk: 0; background: var(--paper); color: var(--ink); }
+  .ss em { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: var(--rail); }
+  .ss-hero { position: relative; min-height: calc(100svh - 132px); overflow: clip; display: flex; align-items: center; }
+  /* dawn → dusk with the page (--dusk 0 → 1) */
+  .ss-sky { position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, #FFB38A calc(100% - var(--dusk) * 100%), #1F4D3A) 0%, color-mix(in srgb, #F3EEE4 calc(100% - var(--dusk) * 100%), #C8402B) 100%); }
+  .ss-mtn { position: absolute; left: 0; right: 0; bottom: -6%; height: 70%; opacity: .55; mix-blend-mode: multiply; }
+  .ss-mtn :global(.pic), .ss-mtn :global(picture), .ss-mtn :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .ss-hero-grid { position: relative; z-index: 2; display: grid; gap: 28px; align-items: center; padding-block: 40px; }
+  @media (min-width: 1024px) { .ss-hero-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--gut); } }
+  .ss-ticket { position: relative; background: var(--paper); border: 2px solid var(--ink); padding: clamp(20px, 2.6vw, 36px); display: grid; gap: 12px; box-shadow: 10px 10px 0 var(--pine); border-left: 3px dashed var(--ink); }
+  .ss-tk-row { display: flex; justify-content: space-between; gap: 12px; margin: 0; border-bottom: 1px dashed var(--ink); padding-bottom: 10px; }
+  .ss-tk-times { border-bottom: 0; border-top: 1px dashed var(--ink); padding-top: 10px; padding-bottom: 0; }
+  .ss-no { color: var(--rail); font-size: 18px; }
+  .ss-title { font-family: var(--f-serif); font-weight: 400; font-size: clamp(60px, calc(60px + 64 * (100vw - 390px) / 1050), 124px); line-height: .86; letter-spacing: -0.03em; margin: 0; color: var(--pine); }
+  .ss-sub { font-family: var(--f-serif); font-style: italic; font-size: clamp(20px, 1.7vw, 26px); line-height: 1.2; margin: 0; }
+  .ss-facts { display: grid; gap: 8px; margin: 4px 0 0; } .ss-facts div { display: grid; grid-template-columns: 5.5rem 1fr; gap: 8px; } .ss-facts dd { margin: 0; font-weight: 600; }
+  .ss-punch { position: absolute; right: 22%; top: -2px; width: 22px; height: 12px; border-radius: 0 0 12px 12px; background: var(--peach); border: 2px solid var(--ink); border-top: 0; }
+  .ss-hotel { margin: 0; } .ss-hotel :global(.pic) { border: 2px solid var(--ink); }
+  .ss-stamp { position: absolute; z-index: 3; right: var(--m); bottom: 24px; width: 104px; }
+
+  .ss-story { display: grid; gap: clamp(28px, 4vw, 56px); padding-block: clamp(96px, 11vw, 180px); }
+  .ss-col { margin: 0; display: grid; gap: 8px; max-width: 34ch; line-height: 1.65; font-size: 16px; }
+  .ss-col::first-letter { font-family: var(--f-serif); font-size: 3em; float: left; line-height: .8; padding: 6px 8px 0 0; color: var(--rail); }
+  .ss-col .lbl { display: block; }
+  .ss-insight { margin: 0; font-family: var(--f-serif); font-size: clamp(32px, calc(32px + 30 * (100vw - 390px) / 1050), 62px); line-height: 1.05; letter-spacing: -0.02em; max-width: 20ch; }
+  .ss-insight .lbl { display: block; font-family: var(--f-mono); font-size: 13px; letter-spacing: .06em; margin-bottom: 12px; }
+  .ss-train { margin: 0; } .ss-train :global(.pic) { border: 2px solid var(--ink); }
+  @media (min-width: 1024px) { .ss-story { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); } .ss-col:nth-child(1) { grid-column: 1 / span 3; } .ss-insight { grid-column: 4 / span 6; } .ss-col:nth-child(3) { grid-column: 10 / span 3; } .ss-train { grid-column: 2 / span 10; } }
+
+  .ss-h2 { font-family: var(--f-serif); font-weight: 400; font-size: clamp(40px, calc(40px + 40 * (100vw - 390px) / 1050), 80px); line-height: .95; letter-spacing: -0.025em; margin: 8px 0 18px; max-width: 14ch; color: var(--pine); }
+  .ss-identity { background: var(--pine); color: var(--paper); padding-block: clamp(96px, 11vw, 170px); }
+  .ss-identity .ss-h2 { color: var(--paper); } .ss-identity em { color: var(--peach); }
+  .ss-id-grid { display: grid; gap: 40px; align-items: center; }
+  @media (min-width: 1024px) { .ss-id-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--gut); } }
+  .ss-sw { list-style: none; padding: 0; margin: 0 0 18px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .ss-sw li { font-family: var(--f-mono); font-size: 11px; display: grid; gap: 6px; } .ss-sw li::before { content: ""; height: 48px; background: var(--c); border: 1px solid rgb(243 238 228 / .4); }
+  .ss-type { display: grid; gap: 6px; margin: 0; } .ss-type-serif { font-family: var(--f-serif); font-size: 30px; }
+  .ss-board { margin: 0; background: var(--ink); color: var(--paper); padding: 18px; border: 2px solid var(--paper); }
+  .ss-board-h { display: flex; justify-content: space-between; margin: 0 0 12px; color: var(--peach); }
+  .ss-board table { width: 100%; border-collapse: collapse; font-family: var(--f-mono); font-size: clamp(14px, 1.3vw, 19px); text-transform: uppercase; letter-spacing: .06em; }
+  .ss-board td { padding: 12px 8px; border-top: 1px solid rgb(243 238 228 / .25); }
+  .ss-board td:first-child { color: var(--peach); width: 5ch; }
+  .ss-board .ok { color: var(--paper); font-weight: 600; } .ss-board .no { color: var(--peach); text-decoration: line-through; text-decoration-color: var(--rail); text-decoration-thickness: 2px; }
+  .ss-board figcaption { margin-top: 12px; color: rgb(243 238 228 / .9); }
+
+  .ss-book { padding-block: clamp(96px, 11vw, 170px); background: color-mix(in srgb, var(--paper) calc(100% - var(--dusk) * 40%), var(--peach)); }
+  .ss-bk-grid { display: grid; gap: 32px; align-items: center; }
+  @media (min-width: 1024px) { .ss-bk-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--gut); } }
+  .ss-site { background: #F7F3EC; border: 2px solid var(--ink); border-radius: 6px; overflow: hidden; display: grid; gap: 14px; padding-bottom: 16px; box-shadow: 12px 12px 0 var(--pine); }
+  .ss-bar { display: flex; gap: 6px; align-items: center; padding: 10px 14px; border-bottom: 2px solid var(--ink); background: var(--paper); } .ss-bar i { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--ink); } .ss-bar .lbl { margin-left: 8px; }
+  .ss-site-top { display: flex; justify-content: space-between; align-items: baseline; padding: 0 16px; } .ss-site-name { font-family: var(--f-serif); font-size: 24px; color: var(--pine); }
+  .ss-site-h { font-family: var(--f-serif); font-size: clamp(32px, 3.4vw, 54px); margin: 0; padding: 0 16px; line-height: 1; color: var(--pine); }
+  .ss-fields { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px; } .ss-fields span { border: 2px solid var(--ink); padding: 10px 12px; } .ss-check { background: var(--rail); color: #F7F3EC; border-color: var(--rail) !important; }
+  .ss-step { margin: 0; padding: 0 16px; color: var(--pine); }
+  .ss-rooms { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 16px; }
+  .ss-rooms figure { margin: 0; display: grid; gap: 6px; } .ss-rooms figcaption { display: grid; } .ss-rooms strong { font-family: var(--f-serif); font-weight: 400; font-size: 22px; }
+  .ss-continue { justify-self: end; margin-right: 16px; background: var(--pine); color: var(--paper); padding: 12px 22px; border-radius: 99px; font-weight: 700; }
+
+  .ss-camp { background: var(--peach); padding-block: clamp(96px, 11vw, 170px); }
+  .ss-cp-grid { display: grid; gap: 22px; margin-top: 20px; }
+  @media (min-width: 1024px) { .ss-cp-grid { grid-template-columns: 5fr 4fr 3fr; align-items: start; } .ss-social { margin-top: 12%; } }
+  .ss-cp-grid figure { margin: 0; }
+  .ss-poster { background: var(--pine); color: var(--paper); aspect-ratio: 3 / 4; padding: 24px; display: grid; align-content: space-between; border: 2px solid var(--ink); }
+  .ss-poster-h { font-family: var(--f-serif); font-size: clamp(40px, 4vw, 68px); line-height: .95; margin: 0; }
+  .ss-poster figcaption { color: var(--peach); }
+  .ss-social { background: var(--paper); border: 2px solid var(--ink); padding: 12px; display: grid; gap: 10px; } .ss-social p { margin: 0; font-family: var(--f-serif); font-size: 26px; line-height: 1.05; }
+  .ss-mail { background: #F7F3EC; border: 2px solid var(--ink); padding: 18px; display: grid; gap: 8px; } .ss-mail-h { font-family: var(--f-serif); font-size: 30px; margin: 0; line-height: 1; color: var(--pine); } .ss-mail p { margin: 0; }
+
+  .ss-grow { padding-block: clamp(96px, 11vw, 170px); }
+  .ss-three { display: grid; gap: 0; margin: 0; border-top: 2px solid var(--ink); }
+  @media (min-width: 834px) { .ss-three { grid-template-columns: repeat(3, 1fr); } .ss-three div + div { border-left: 2px solid var(--ink); } }
+  .ss-three div { padding: 20px clamp(0px, 1.4vw, 22px); display: grid; gap: 8px; align-content: start; }
+  .ss-three dt { font-family: var(--f-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--rail); } .ss-three dd { margin: 0; font-family: var(--f-serif); font-size: 24px; line-height: 1.2; }
+</style>

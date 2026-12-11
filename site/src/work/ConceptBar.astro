@@ -1,0 +1,16 @@
+---
+// Fictional-concept disclosure (M5). Every concept page carries BOTH:
+//  1. the full statement bar at the top (approved 3B wording), and
+//  2. a fixed chip that stays visible the whole time ("Fictional concept"), so the status is never scrolled away.
+interface Props { line: string; tone?: { bg: string; ink: string } }
+const { line, tone = { bg: '#121212', ink: '#EDE6DA' } } = Astro.props;
+---
+<p class="cbar lbl" style={`--cb-bg:${tone.bg};--cb-ink:${tone.ink}`} data-concept-bar><span class="cbar-dot" aria-hidden="true">✱</span> {line}</p>
+<p class="cchip lbl" style={`--cb-bg:${tone.bg};--cb-ink:${tone.ink}`} aria-hidden="true" data-concept-chip>✱ Fictional concept</p>
+
+<style>
+  .cbar { position: relative; z-index: 41; margin: 0; background: var(--cb-bg); color: var(--cb-ink); padding: 9px var(--m); text-align: center; line-height: 1.45; }
+  .cbar-dot { color: inherit; }
+  .cchip { position: fixed; z-index: 35; left: 14px; bottom: 14px; margin: 0; background: var(--cb-bg); color: var(--cb-ink); padding: 7px 12px; border-radius: 999px; border: 2px solid var(--cb-ink); pointer-events: none; }
+  @media (max-width: 833px) { .cchip { bottom: calc(84px + env(safe-area-inset-bottom)); left: 10px; } }
+</style>

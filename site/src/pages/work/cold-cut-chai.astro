@@ -1,0 +1,205 @@
+---
+// M5 · COLD CUT CHAI — a fictional D2C cold chai (approved 3B copy). Art direction: colourful, tactile, playful.
+// Hot orange × cream × ice blue; the logo has a cut in it (and so does the page); flavour switcher; splash joins;
+// a product page and a reel storyboard. Labelled fictional throughout. No WebGL.
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Picture from '../../components/Picture.astro';
+import ConceptStamp from '../../components/ConceptStamp.astro';
+import ConceptBar from '../../work/ConceptBar.astro';
+import ConceptEnd from '../../work/ConceptEnd.astro';
+const FLAVOURS = [
+  { id: 'elaichi', name: 'Elaichi', note: 'cardamom', band: '#3E7B3A' },
+  { id: 'masala', name: 'Masala', note: 'chai brown', band: '#5A2E1A' },
+  { id: 'ginger', name: 'Ginger', note: 'cream', band: '#FFE14D' },
+];
+---
+<SiteLayout title="Cold Cut Chai — a PREBOLA concept (fictional)" description="A fictional ready-to-drink cold chai brand by PREBOLA: identity, packaging, store and launch plan. Not a real business; not for sale." current="/work/" world="coldcutchai">
+  <div class="cc" data-concept="cold-cut-chai">
+    <ConceptBar line="PREBOLA concept · a fictional brand created to show how we think · not a real business · not for sale" tone={{ bg: '#5A2E1A', ink: '#FFF4E2' }} />
+
+    <header class="cc-hero">
+      <div class="wrap cc-hero-grid">
+        <div class="cc-hero-copy">
+          <p class="lbl">Concept 02 · D2C / e-commerce</p>
+          <h1 class="cc-h1" data-bounce>Chai, but make it <span class="cc-cold">cold.</span></h1>
+          <p class="cc-sub">A ready-to-drink cold chai, launched online for people who miss their chai break when it's 38° outside.</p>
+          <dl class="cc-facts"><div><dt class="lbl">Client</dt><dd>Fictional D2C brand</dd></div><div><dt class="lbl">Scope</dt><dd>Identity · pack · store · launch</dd></div></dl>
+        </div>
+        <div class="cc-hero-art">
+          <p class="cc-logo" role="img" aria-label="Cold Cut logo"><span class="cc-top" data-t="COLD"></span><span class="cc-bot" data-t="CUT"></span></p>
+          <div class="cc-bottle" transition:name="concept-cold-cut-chai"><Picture id="ccc-hero-bottle" slot="HALF" alt="A glass bottle of iced chai with a blank label on ice, against hot orange" priority grain={false} /></div>
+          <p class="cc-sticker lbl" aria-hidden="true">Hot take: chai is better cold</p>
+          <span class="cc-stamp"><ConceptStamp concept="cold-cut-chai" tone="#5A2E1A" /></span>
+        </div>
+      </div>
+      <svg class="cc-splash-edge" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C 140 0, 260 120, 420 70 S 700 10, 860 80 S 1180 120, 1300 50 S 1420 30, 1440 60 V120 H0 Z" /></svg>
+    </header>
+
+    <section class="cc-story" aria-label="Brief, insight and idea">
+      <div class="wrap cc-story-grid">
+        <div class="cc-card cc-brief"><p class="lbl">The brief</p><p>Launch a cold chai online for 18–30-year-olds in hot cities. Win the first 90 days on a startup budget.</p></div>
+        <div class="cc-card cc-insight"><p class="lbl">The insight</p><p class="cc-big" data-bounce>Chai isn't a drink. It's a <em>break.</em></p><p>Summer steals it — nobody wants a hot cup at 3 p.m. in May.</p></div>
+        <div class="cc-card cc-idea"><p class="lbl">The idea</p><p>Cold Cut: the chai break, chilled. A cutting-chai glass meets a soda can — familiar taste, new ritual.</p></div>
+        <figure class="cc-splashpic"><Picture id="ccc-splash" slot="THIRD" alt="Cold chai splashing up out of a cluster of bottles on ice, against pale blue" grain={false} /></figure>
+      </div>
+    </section>
+
+    <section class="cc-pack" aria-labelledby="cc-pk-h" data-flavours>
+      <div class="wrap cc-pack-grid">
+        <div class="cc-pack-copy">
+          <p class="lbl">Identity &amp; packaging</p>
+          <h2 class="cc-h2" id="cc-pk-h" data-bounce>The logo has a <span class="cc-cutword">cut</span> in it.</h2>
+          <p>Three flavours · one system. Cold chai · est. never (it's a concept).</p>
+          <div class="cc-flav" role="radiogroup" aria-label="Choose a flavour">
+            {FLAVOURS.map((f, i) => <button type="button" role="radio" aria-checked={i === 1 ? 'true' : 'false'} data-flavour={f.id} data-band={f.band}><span>{f.name}</span><span class="lbl">{f.note}</span></button>)}
+          </div>
+        </div>
+        <div class="cc-can" style={`--band:${FLAVOURS[1].band}`} data-can>
+          <div class="cc-can-body">
+            <p class="cc-can-logo" aria-hidden="true"><span>COLD</span><span>CUT</span></p>
+            <p class="cc-can-flav" data-can-name>Masala</p>
+            <span class="cc-can-band" aria-hidden="true"></span>
+            <p class="lbl cc-can-ml">250 ml · cold chai</p>
+          </div>
+          <p class="visually-hidden" aria-live="polite" data-can-say>Masala selected</p>
+        </div>
+        <figure class="cc-flat"><Picture id="ccc-flatlay" slot="THIRD" alt="Three bottles of cold chai on cream with ice, cardamom, star anise and ginger" grain={false} /></figure>
+      </div>
+    </section>
+
+    <section class="cc-store" aria-labelledby="cc-st-h">
+      <svg class="cc-splash-edge cc-splash-top" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C 180 120, 320 0, 520 60 S 860 120, 1040 50 S 1300 0, 1440 70 V0 H0 Z" /></svg>
+      <div class="wrap cc-store-grid">
+        <div><p class="lbl">Store &amp; product page</p><h2 class="cc-h2" id="cc-st-h" data-bounce>Three taps to your <em>first sip.</em></h2></div>
+        <div class="cc-pdp" role="group" aria-label="An illustrative product page for the fictional Cold Cut Chai">
+          <div class="cc-pdp-bar"><i></i><i></i><i></i><span class="lbl">coldcut.concept/masala</span></div>
+          <div class="cc-pdp-body">
+            <Picture id="ccc-ecom-packshot" slot="THIRD" alt="A single bottle of cold chai with a blank label on a cream background" grain={false} />
+            <div class="cc-pdp-info">
+              <p class="lbl">Masala · 250 ml · pack of 6</p>
+              <p class="cc-pdp-h">Masala, chilled.</p>
+              <p>Strong. Spiced. Cold enough for May.</p>
+              <p class="cc-price">₹ [price set by the client]</p>
+              <span class="cc-add">Add to cart</span>
+              <p class="cc-tag lbl">Your chai called. It's chilling.</p>
+            </div>
+          </div>
+        </div>
+        <figure class="cc-box"><Picture id="ccc-unboxing" slot="THIRD" alt="An open orange box holding six bottles of cold chai" grain={false} /></figure>
+      </div>
+    </section>
+
+    <section class="cc-camp" aria-labelledby="cc-cp-h">
+      <div class="wrap">
+        <p class="lbl">Launch campaign</p>
+        <h2 class="cc-h2" id="cc-cp-h" data-bounce>38° outside. <span class="cc-cold">4° inside.</span></h2>
+        <ol class="cc-reel" role="list" tabindex="0" aria-label="Reel storyboard, four frames">
+          <li class="cc-frame f1"><Picture id="ccc-summer-street" slot="THIRD" alt="A bottle of cold chai on a sun-baked orange wall" grain={false} /><p><span class="lbl">Reel · frame 1</span>3 p.m. Heatwave.</p></li>
+          <li class="cc-frame f2"><p class="cc-frame-logo" aria-hidden="true"><span>COLD</span><span>CUT</span></p><p><span class="lbl">Frame 2</span>Crack. Fizz-free. Chai.</p></li>
+          <li class="cc-frame f3"><Picture id="ccc-ice-texture" slot="THIRD" alt="Chai poured over crushed ice, seen from above" grain={false} /><p><span class="lbl">Frame 3</span>The break you lost in summer, back.</p></li>
+          <li class="cc-frame f4"><p class="cc-end">Cold Cut.<br />Chai's summer job.</p><p><span class="lbl">End card</span></p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="cc-grow wrap" aria-labelledby="cc-gr-h">
+      <p class="lbl">GROW · first 90 days</p>
+      <h2 class="cc-h2" id="cc-gr-h" data-bounce>Seed, drop, <em>scale.</em></h2>
+      <ol class="cc-steps" role="list">
+        <li><h3>01 Seed</h3><p>Creators in hot cities taste it first; their reactions become the ads.</p></li>
+        <li><h3>02 Drop</h3><p>A limited first batch with a waitlist — scarcity that's real, not invented.</p></li>
+        <li><h3>03 Scale</h3><p>Paid social and search on the creatives that earned the most heat.</p></li>
+      </ol>
+    </section>
+
+    <ConceptEnd measures={['Add-to-cart rate', 'Cost per customer', 'Repeat orders', 'Creator content saves']} disclaimer="A plan, not a result — this brand is fictional." prev={{ href: '/work/nine-monsoons/', title: 'Nine Monsoons' }} next={{ href: '/work/slow-station/', title: 'Slow Station' }} cta={{ q: 'Launching something real?', label: 'Start a brand project', href: '/contact/' }} tone={{ bg: '#5A2E1A', ink: '#FFF4E2', accent: '#FF7A1A' }} />
+  </div>
+</SiteLayout>
+<script>import '../../islands/concepts.ts';</script>
+
+<style>
+  .cc { --orange: #FF7A1A; --cream: #FFF4E2; --ice: #CDEBFF; --green: #3E7B3A; --brown: #5A2E1A; background: var(--cream); color: var(--brown); }
+  .cc em { font-family: var(--f-serif); font-style: italic; font-weight: 400; }
+  .cc-cold { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-spacing: -0.02em; }
+  .cc-hero { background: var(--orange); position: relative; padding-block: clamp(56px, 7vw, 110px) clamp(110px, 12vw, 180px); overflow: clip; }
+  .cc-hero-grid { display: grid; gap: 32px; align-items: center; }
+  @media (min-width: 1024px) { .cc-hero-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--gut); } }
+  .cc-hero-copy { display: grid; gap: 16px; position: relative; z-index: 2; }
+  .cc-h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(48px, calc(48px + 56 * (100vw - 390px) / 1050), 104px); line-height: .9; letter-spacing: -0.055em; margin: 0; }
+  .cc-sub { margin: 0; max-width: 34ch; font-weight: 600; font-size: clamp(17px, 1.3vw, 20px); line-height: 1.45; }
+  .cc-facts { display: flex; gap: 12px 36px; flex-wrap: wrap; margin: 0; } .cc-facts div { display: grid; gap: 4px; } .cc-facts dd { margin: 0; font-weight: 700; }
+  .cc-hero-art { position: relative; min-height: clamp(360px, 46vw, 640px); }
+  .cc-logo { position: absolute; inset: 0; z-index: 0; margin: 0; display: grid; align-content: center; font-family: var(--f-display); font-weight: 800; font-size: clamp(96px, 12.5vw, 200px); line-height: .78; letter-spacing: -0.07em; color: var(--brown); justify-items: center; }
+  .cc-top::before, .cc-bot::before { content: attr(data-t); }
+  .cc-top { clip-path: polygon(0 0, 100% 0, 100% 72%, 0 94%); }
+  .cc-bot { transform: translate(.1em, -.02em); clip-path: polygon(0 6%, 100% -16%, 100% 100%, 0 100%); color: var(--cream); -webkit-text-stroke: 3px var(--brown); }
+  .cc-bottle { position: relative; z-index: 1; width: min(52%, 360px); margin: 0 auto; transform: rotate(6deg); }
+  .cc-bottle :global(.pic) { background: transparent; border-radius: 14px; overflow: hidden; box-shadow: 14px 14px 0 var(--brown); }
+  .cc-sticker { position: absolute; z-index: 2; left: 2%; bottom: 6%; background: var(--ice); color: var(--brown); padding: 10px 14px; border: 3px solid var(--brown); transform: rotate(-6deg); }
+  .cc-stamp { position: absolute; z-index: 2; right: 2%; top: 0; width: 100px; }
+  .cc-splash-edge { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: clamp(50px, 7vw, 110px); }
+  .cc-splash-edge path { fill: var(--cream); }
+
+  .cc-story { padding-block: clamp(80px, 9vw, 140px); }
+  .cc-story-grid { display: grid; gap: 22px; }
+  @media (min-width: 1024px) { .cc-story-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); align-items: start; } .cc-brief { grid-column: 1 / span 4; transform: rotate(-2deg); } .cc-insight { grid-column: 5 / span 5; margin-top: 60px; } .cc-idea { grid-column: 2 / span 4; transform: rotate(1.5deg); margin-top: -10px; } .cc-splashpic { grid-column: 9 / span 4; grid-row: 2 / span 2; } }
+  .cc-card { background: #fff; border: 3px solid var(--brown); box-shadow: 8px 8px 0 var(--brown); padding: clamp(18px, 2vw, 28px); display: grid; gap: 10px; }
+  .cc-card p { margin: 0; line-height: 1.5; font-weight: 600; }
+  .cc-insight { background: var(--ice); }
+  .cc-big { font-family: var(--f-display); font-weight: 800 !important; font-size: clamp(34px, 3.6vw, 60px); line-height: .95 !important; letter-spacing: -0.05em; }
+  .cc-splashpic { margin: 0; } .cc-splashpic :global(.pic) { border-radius: 18px; overflow: hidden; border: 3px solid var(--brown); }
+
+  .cc-h2 { font-family: var(--f-display); font-weight: 800; font-size: clamp(38px, calc(38px + 40 * (100vw - 390px) / 1050), 78px); line-height: .92; letter-spacing: -0.055em; margin: 6px 0 16px; max-width: 13ch; }
+  /* the word is literally cut: a diagonal slice of the section colour runs through it */
+  .cc-cutword { display: inline-block; position: relative; color: var(--orange); -webkit-text-stroke: 2px var(--brown); }
+  .cc-cutword::after { content: ""; position: absolute; left: -6%; right: -6%; top: 50%; height: .09em; background: var(--ice); transform: rotate(-9deg); }
+  .cc-pack { background: var(--ice); padding-block: clamp(96px, 11vw, 170px); }
+  .cc-pack-grid { display: grid; gap: 32px; align-items: center; }
+  @media (min-width: 1024px) { .cc-pack-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr); column-gap: var(--gut); } }
+  .cc-pack-copy { display: grid; gap: 12px; } .cc-pack-copy > p { margin: 0; font-weight: 600; }
+  .cc-flav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .cc-flav button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; gap: 2px; min-height: 52px; padding: 8px 18px; border: 3px solid var(--brown); border-radius: 999px; background: var(--cream); font-family: var(--f-display); font-weight: 800; }
+  .cc-flav button[aria-checked="true"] { background: var(--brown); color: var(--cream); }
+  .cc-flav button:focus-visible { box-shadow: 0 0 0 3px var(--ice), 0 0 0 6px var(--brown); }
+  .cc-can { perspective: 900px; }
+  .cc-can-body { width: min(78%, 260px); aspect-ratio: 1 / 1.9; margin: 0 auto; border-radius: 34px 34px 26px 26px; background: linear-gradient(90deg, #e9dcc6, var(--cream) 30%, #fff 46%, var(--cream) 62%, #d9c6a6); border: 3px solid var(--brown); display: grid; align-content: center; justify-items: center; gap: 8px; position: relative; overflow: hidden; transition: transform .5s var(--ease-out); }
+  .cc-can-logo { margin: 0; display: grid; font-family: var(--f-display); font-weight: 800; font-size: 54px; line-height: .8; letter-spacing: -0.07em; }
+  .cc-can-logo span:last-child { color: var(--cream); -webkit-text-stroke: 2px var(--brown); transform: translateX(.08em); }
+  .cc-can-flav { margin: 0; font-family: var(--f-serif); font-style: italic; font-size: 34px; }
+  .cc-can-band { position: absolute; left: 0; right: 0; bottom: 20%; height: 18%; background: var(--band); transition: background .3s var(--ease-out); }
+  .cc-can-ml { position: absolute; bottom: 6%; }
+  .cc-flat { margin: 0; } .cc-flat :global(.pic) { border-radius: 18px; overflow: hidden; border: 3px solid var(--brown); }
+
+  .cc-store { background: var(--orange); position: relative; padding-block: clamp(120px, 13vw, 200px) clamp(96px, 11vw, 160px); }
+  .cc-splash-top { top: -1px; bottom: auto; } .cc-splash-top path { fill: var(--ice); }
+  .cc-store-grid { display: grid; gap: 32px; }
+  @media (min-width: 1024px) { .cc-store-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) minmax(0, 2.4fr); column-gap: var(--gut); align-items: center; } }
+  .cc-pdp { background: var(--cream); border: 3px solid var(--brown); border-radius: 12px; overflow: hidden; box-shadow: 14px 14px 0 var(--brown); }
+  .cc-pdp-bar { display: flex; gap: 6px; align-items: center; padding: 10px 14px; border-bottom: 3px solid var(--brown); } .cc-pdp-bar i { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--brown); } .cc-pdp-bar .lbl { margin-left: 8px; }
+  .cc-pdp-body { display: grid; gap: 16px; padding: 16px; }
+  @media (min-width: 600px) { .cc-pdp-body { grid-template-columns: 1fr 1fr; } }
+  .cc-pdp-body :global(.pic) { border-radius: 8px; overflow: hidden; }
+  .cc-pdp-info { display: grid; gap: 8px; align-content: center; } .cc-pdp-info p { margin: 0; }
+  .cc-pdp-h { font-family: var(--f-display); font-weight: 800; font-size: 34px; letter-spacing: -0.04em; }
+  .cc-price { font-family: var(--f-mono); font-size: 13px; }
+  .cc-add { justify-self: start; background: var(--brown); color: var(--cream); padding: 12px 22px; border-radius: 99px; font-weight: 800; }
+  .cc-tag { background: var(--ice); padding: 6px 10px; justify-self: start; transform: rotate(-2deg); }
+  .cc-box { margin: 0; } .cc-box :global(.pic) { border-radius: 14px; overflow: hidden; border: 3px solid var(--brown); transform: rotate(3deg); }
+
+  .cc-camp { padding-block: clamp(96px, 11vw, 170px); }
+  .cc-reel { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 1fr); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
+  .cc-reel:focus-visible { box-shadow: var(--focus); }
+  .cc-frame { scroll-snap-align: start; aspect-ratio: 9 / 16; border: 3px solid var(--brown); border-radius: 18px; overflow: hidden; position: relative; display: grid; align-content: end; background: var(--orange); }
+  .cc-frame :global(.pic) { position: absolute; inset: 0; } .cc-frame :global(img), .cc-frame :global(picture) { height: 100%; object-fit: cover; }
+  .cc-frame > p:last-child { position: relative; margin: 0; padding: 14px; background: linear-gradient(0deg, rgb(90 46 26 / .9), transparent); color: var(--cream); font-family: var(--f-display); font-weight: 800; font-size: 22px; letter-spacing: -0.03em; display: grid; gap: 4px; }
+  .f2 { background: var(--brown); } .f2 .cc-frame-logo { position: absolute; inset: 0; margin: 0; display: grid; place-content: center; font-family: var(--f-display); font-weight: 800; font-size: 74px; line-height: .8; color: var(--orange); letter-spacing: -0.07em; }
+  .f4 { background: var(--ice); color: var(--brown); align-content: center; } .cc-end { margin: 0; padding: 18px; font-family: var(--f-display); font-weight: 800; font-size: 32px; line-height: .95; letter-spacing: -0.05em; }
+  .f4 > p:last-child { background: none; color: var(--brown); }
+
+  .cc-grow { padding-block: clamp(40px, 6vw, 96px) clamp(96px, 11vw, 160px); }
+  .cc-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  @media (min-width: 834px) { .cc-steps { grid-template-columns: repeat(3, 1fr); } }
+  .cc-steps li { background: #fff; border: 3px solid var(--brown); padding: 20px; display: grid; gap: 8px; }
+  .cc-steps li:nth-child(2) { background: var(--ice); transform: rotate(-1.5deg); } .cc-steps li:nth-child(3) { background: var(--orange); }
+  .cc-steps h3 { font-family: var(--f-display); font-weight: 800; font-size: 28px; letter-spacing: -0.04em; margin: 0; } .cc-steps p { margin: 0; font-weight: 600; line-height: 1.5; }
+</style>

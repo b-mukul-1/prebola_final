@@ -1,0 +1,177 @@
+---
+// M5 · NINE MONSOONS — a fictional luxury development (approved 3B copy). Art direction: cinematic, atmospheric, slow.
+// Monsoon teal · rain grey · mist · lamp amber; Instrument Serif headlines; the page "gets wetter as you scroll"
+// (CSS rain, transform-only — no WebGL). Mist wipes reveal each chapter. Labelled fictional throughout.
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Picture from '../../components/Picture.astro';
+import ConceptStamp from '../../components/ConceptStamp.astro';
+import ConceptBar from '../../work/ConceptBar.astro';
+import ConceptEnd from '../../work/ConceptEnd.astro';
+const FLOORS = [3, 5, 7, 9];
+---
+<SiteLayout title="Nine Monsoons — a PREBOLA concept (fictional)" description="A fictional luxury residential concept by PREBOLA: 36 sea-facing residences that listen to the rain. Not a real project; not for sale." current="/work/" world="ninemonsoons">
+  <div class="nm" data-concept="nine-monsoons">
+    <ConceptBar line="PREBOLA concept · a fictional development created to show how we think · not a real project · not for sale" tone={{ bg: '#0A3440', ink: '#EEF2F1' }} />
+    <div class="nm-rainfield" aria-hidden="true" data-nm-rain><i></i><i></i><i></i></div>
+
+    <header class="nm-hero">
+      <div class="nm-hero-img" transition:name="concept-nine-monsoons"><Picture id="nm-hero-cliff" slot="FULL" mobileAlt="nm-hero-cliff-mobile" alt="Stepped terraces of a fictional residence on a green cliff above a monsoon sea" priority grain={true} /></div>
+      <div class="nm-hero-tint" aria-hidden="true"></div>
+      <div class="wrap nm-hero-copy">
+        <p class="lbl">Concept 01 · Luxury real estate</p>
+        <h1 class="nm-title" data-rise>Nine Monsoons</h1>
+        <p class="nm-sub">36 sea-facing residences that listen to the rain.</p>
+        <dl class="nm-facts"><div><dt class="lbl">Client</dt><dd>Fictional developer</dd></div><div><dt class="lbl">Setting</dt><dd>A coastal Indian city</dd></div><div><dt class="lbl">Scope</dt><dd>Brand · site · launch · NRI</dd></div></dl>
+      </div>
+      <span class="nm-stamp"><ConceptStamp concept="nine-monsoons" tone="#EEF2F1" /></span>
+    </header>
+
+    <section class="nm-story wrap" aria-label="Brief, insight and idea" data-mist>
+      <div class="nm-step"><p class="lbl">01 · The brief</p><p>Launch 36 sea-facing residences to HNI and NRI buyers — without sounding like every other tower on the coast.</p></div>
+      <div class="nm-step nm-insight"><p class="lbl">02 · The insight</p><p class="nm-big">Every luxury tower sells the view. None sells the <em>weather</em> — the one thing that makes this city feel like home.</p></div>
+      <div class="nm-step"><p class="lbl">03 · The idea</p><p>A residence designed around the monsoon: covered terraces, rain gardens, the sound of rain. The brand calendar follows the seasons.</p></div>
+      <figure class="nm-coast"><Picture id="nm-coast" slot="WIDE" alt="A rocky green coastline under monsoon cloud, waves breaking" grain={true} /></figure>
+    </section>
+
+    <section class="nm-identity" aria-labelledby="nm-id-h" data-mist>
+      <div class="wrap nm-id-grid">
+        <div class="nm-id-copy"><p class="lbl">Identity</p><h2 class="nm-h2" id="nm-id-h">A quiet brand that <em>listens.</em></h2><p>Headlines in serif, body in Manrope, labels in mono. The rain-line pattern is the only graphic.</p></div>
+        <figure class="nm-plate" aria-label="Identity system: monogram, wordmark, palette and type">
+          <div class="nm-mono" aria-hidden="true">IX</div>
+          <p class="nm-word">Nine Monsoons <span class="lbl">Residences · by the sea</span></p>
+          <ul class="nm-sw" role="list"><li style="--c:#0F4C5C">Monsoon teal</li><li style="--c:#A9B7BD">Rain grey</li><li style="--c:#EEF2F1">Mist</li><li style="--c:#FFB547">Lamp amber</li></ul>
+          <p class="nm-type"><span>Aa</span> Instrument Serif</p>
+          <span class="nm-lines" aria-hidden="true"></span>
+          <figcaption class="lbl">Fig. — identity system</figcaption>
+        </figure>
+        <figure class="nm-mat"><Picture id="nm-materials" slot="THIRD" alt="Material samples: slate, terrazzo, dark wood and a brass square" grain={true} /></figure>
+      </div>
+    </section>
+
+    <section class="nm-digital" aria-labelledby="nm-dx-h" data-mist>
+      <div class="wrap nm-dx-grid">
+        <div class="nm-dx-copy"><p class="lbl">Digital experience</p><h2 class="nm-h2" id="nm-dx-h">The site gets <em>wetter</em> as you scroll.</h2><p class="lbl">Signature: rain shader + unit selector</p></div>
+        <div class="nm-site" role="group" aria-label="An illustrative concept website for Nine Monsoons">
+          <div class="nm-bar"><i></i><i></i><i></i><span class="lbl">ninemonsoons.concept</span></div>
+          <div class="nm-site-hero"><Picture id="nm-interior-rain" slot="HALF" alt="A dim living room with floor-to-ceiling glass onto a rain-grey sea, a lamp lit" grain={false} />
+            <div class="nm-site-copy"><span class="lbl">Nine Monsoons</span><span class="lbl nm-site-nav">Residences · Terraces · Visit</span><p class="nm-site-h">Hear it rain, at home.</p><span class="nm-site-cta">Request a private preview</span></div>
+          </div>
+          <div class="nm-units">
+            <p class="lbl">Choose a floor</p>
+            <div class="nm-floors" role="radiogroup" aria-label="Choose a floor">{FLOORS.map((f, i) => <button type="button" role="radio" aria-checked={i === 3 ? 'true' : 'false'} data-floor-pick={f}>{f}</button>)}</div>
+            <p class="nm-unit" aria-live="polite" data-floor-out>Floor 9 · terrace</p>
+            <p class="small nm-inv">Illustrative only: availability would come from the developer's live inventory.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="nm-campaign" aria-labelledby="nm-cp-h" data-mist>
+      <div class="wrap">
+        <p class="lbl">Campaign</p><h2 class="nm-h2" id="nm-cp-h">The view changes. <em>The rain stays.</em></h2>
+        <div class="nm-cp-grid">
+          <figure class="nm-ooh"><Picture id="nm-campaign-window" slot="THIRD" alt="A figure stands at an open glass door, looking out at the monsoon sea" grain={true} /><div class="nm-ooh-copy"><p>The view changes. The rain stays.</p><span class="lbl">RERA No. [placeholder] · QR · authority site</span></div><figcaption class="lbl">OOH · portrait</figcaption></figure>
+          <figure class="nm-social"><Picture id="nm-pool-rain" slot="THIRD" alt="A rain-dimpled infinity pool on a terrace above the sea" grain={true} /><div class="nm-social-copy"><p>Monsoon preview. By invitation.</p><span class="lbl">ninemonsoons · RSVP</span></div><figcaption class="lbl">Social · 4:5</figcaption></figure>
+          <figure class="nm-mail"><div class="nm-mail-body"><span class="lbl">NRI email · Gulf &amp; UK</span><p class="nm-mail-h">From Dubai, hear it rain at home.</p><p>A video walkthrough at your time zone, with a call slot that suits you.</p></div><Picture id="nm-rain-macro" slot="THIRD" alt="Raindrops on glass over a teal sea, one warm lamp blurred behind" grain={false} /></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="nm-plan wrap" aria-labelledby="nm-pl-h" data-mist>
+      <p class="lbl">Launch plan · from site plan to site visit</p>
+      <h2 class="nm-h2" id="nm-pl-h">Invite, reveal, <em>sustain.</em></h2>
+      <ol class="nm-steps" role="list">
+        <li><span class="nm-n">01</span><h3>Teaser</h3><p>Rain-sound films and a private-preview list. No price, no floor plans — just the feeling.</p></li>
+        <li><span class="nm-n">02</span><h3>Reveal</h3><p>Invitation-only previews at the sales gallery, timed with the first monsoon week.</p></li>
+        <li><span class="nm-n">03</span><h3>Sustain</h3><p>Seasonal stories through construction; NRI walkthroughs by time zone.</p></li>
+      </ol>
+    </section>
+
+    <ConceptEnd measures={['Preview RSVPs', 'Qualified enquiries', 'Site visits', 'Bookings']} disclaimer="No results shown — this project is fictional. Real numbers come only from real clients." next={{ href: '/work/cold-cut-chai/', title: 'Cold Cut Chai' }} cta={{ q: 'Have a real project launching?', label: 'Plan a project launch', href: '/real-estate/#start' }} tone={{ bg: '#0A3440', ink: '#EEF2F1', accent: '#FFB547' }} />
+  </div>
+</SiteLayout>
+<script>import '../../islands/concepts.ts';</script>
+
+<style>
+  .nm { --teal: #0A3440; --teal-2: #0F4C5C; --grey: #A9B7BD; --mist: #EEF2F1; --amber: #FFB547; --wet: 0; background: var(--teal); color: var(--mist); position: relative; }
+  .nm em { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: var(--amber); }
+  /* rain: three transform-only layers; density follows --wet (0 → 1 down the page) */
+  .nm-rainfield { position: fixed; inset: 0; z-index: 3; pointer-events: none; opacity: calc(.18 + var(--wet) * .5); }
+  .nm-rainfield i { position: absolute; inset: -100% 0 0; background: repeating-linear-gradient(100deg, transparent 0 20px, rgb(238 242 241 / .22) 20px 21px, transparent 21px 58px); background-size: 180px 180px; animation: nm-fall .9s linear infinite; will-change: transform; }
+  .nm-rainfield i:nth-child(2) { background-size: 120px 140px; animation-duration: .6s; opacity: calc(var(--wet) * 1.2); }
+  .nm-rainfield i:nth-child(3) { background-size: 260px 220px; animation-duration: 1.3s; opacity: .6; }
+  @keyframes nm-fall { to { transform: translate3d(-6%, 50%, 0); } }
+  @media (prefers-reduced-motion: reduce) { .nm-rainfield i { animation: none; } }
+  :global(html[data-motion="reduced"]) .nm-rainfield i { animation: none; }
+
+  .nm-hero { position: relative; min-height: calc(100svh - 132px); display: flex; align-items: flex-end; overflow: clip; }
+  .nm-hero-img { position: absolute; inset: 0; }
+  .nm-hero-img :global(.pic), .nm-hero-img :global(picture), .nm-hero-img :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .nm-hero-tint { position: absolute; inset: 0; background: linear-gradient(0deg, rgb(10 52 64 / .95), rgb(10 52 64 / .1) 60%, rgb(10 52 64 / .4)); }
+  .nm-hero-copy { position: relative; z-index: 4; display: grid; gap: 14px; padding-bottom: clamp(32px, 5vw, 72px); }
+  .nm-title { font-family: var(--f-serif); font-weight: 400; font-size: clamp(72px, calc(72px + 120 * (100vw - 390px) / 1050), 192px); line-height: .82; letter-spacing: -0.035em; margin: 0; }
+  .nm-sub { font-family: var(--f-serif); font-style: italic; font-size: clamp(22px, 2vw, 32px); margin: 0; max-width: 26ch; }
+  .nm-facts { display: flex; flex-wrap: wrap; gap: 12px 40px; margin: 10px 0 0; }
+  .nm-facts div { display: grid; gap: 4px; } .nm-facts dd { margin: 0; font-weight: 600; }
+  .nm-facts dt { color: var(--amber); }
+  .nm-stamp { position: absolute; z-index: 4; right: var(--m); top: clamp(110px, 16vh, 160px); width: 110px; }
+
+  .nm-story { display: grid; gap: clamp(32px, 5vw, 72px); padding-block: clamp(96px, 12vw, 200px); position: relative; z-index: 4; }
+  .nm-step { display: grid; gap: 10px; max-width: 46ch; } .nm-step p { margin: 0; line-height: 1.6; font-size: clamp(16px, 1.2vw, 19px); }
+  .nm-step .lbl { color: var(--amber); }
+  .nm-big { font-family: var(--f-serif); font-size: clamp(32px, calc(32px + 30 * (100vw - 390px) / 1050), 62px) !important; line-height: 1.05 !important; letter-spacing: -0.02em; }
+  .nm-insight .nm-big { max-width: 22ch; }
+  .nm-coast :global(.pic) { border-radius: 2px; overflow: hidden; }
+  .nm-coast { margin: 0; }
+  @media (min-width: 1024px) { .nm-story { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); } .nm-step:nth-child(1) { grid-column: 1 / span 4; } .nm-insight { grid-column: 3 / span 9; } .nm-step:nth-child(3) { grid-column: 8 / span 4; } .nm-coast { grid-column: 1 / span 9; } }
+
+  .nm-h2 { font-family: var(--f-serif); font-weight: 400; font-size: clamp(40px, calc(40px + 44 * (100vw - 390px) / 1050), 84px); line-height: .95; letter-spacing: -0.03em; margin: 8px 0 18px; max-width: 14ch; }
+  .nm-identity { background: var(--mist); color: var(--teal); padding-block: clamp(96px, 11vw, 180px); position: relative; z-index: 4; }
+  .nm-identity em { color: var(--teal-2); }
+  .nm-id-grid { display: grid; gap: clamp(28px, 4vw, 56px); }
+  @media (min-width: 1024px) { .nm-id-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); } .nm-id-copy { grid-column: 1 / span 4; } .nm-plate { grid-column: 5 / span 5; } .nm-mat { grid-column: 10 / span 3; align-self: end; } }
+  .nm-plate { margin: 0; background: var(--teal); color: var(--mist); padding: clamp(24px, 3vw, 44px); display: grid; gap: 18px; position: relative; overflow: hidden; }
+  .nm-mono { font-family: var(--f-serif); font-size: 96px; line-height: .8; color: var(--amber); }
+  .nm-word { font-family: var(--f-serif); font-size: 38px; margin: 0; display: grid; gap: 4px; }
+  .nm-sw { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .nm-sw li { font-family: var(--f-mono); font-size: 11px; display: grid; gap: 6px; } .nm-sw li::before { content: ""; height: 44px; background: var(--c); border: 1px solid rgb(238 242 241 / .3); }
+  .nm-type { margin: 0; font-family: var(--f-mono); font-size: 12px; } .nm-type span { font-family: var(--f-serif); font-size: 44px; margin-right: 10px; }
+  .nm-lines { position: absolute; inset: 0; background: repeating-linear-gradient(100deg, transparent 0 26px, rgb(238 242 241 / .08) 26px 27px); pointer-events: none; }
+  .nm-mat { margin: 0; } .nm-mat :global(.pic) { border-radius: 2px; overflow: hidden; }
+
+  .nm-digital { padding-block: clamp(96px, 11vw, 180px); position: relative; z-index: 4; }
+  .nm-dx-grid { display: grid; gap: clamp(28px, 4vw, 56px); align-items: center; }
+  @media (min-width: 1024px) { .nm-dx-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--gut); } }
+  .nm-site { background: var(--mist); color: var(--teal); border-radius: 8px; overflow: hidden; box-shadow: 0 30px 80px rgb(0 0 0 / .35); }
+  .nm-bar { display: flex; gap: 6px; align-items: center; padding: 10px 14px; background: var(--grey); } .nm-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--teal-2); } .nm-bar .lbl { margin-left: 10px; }
+  .nm-site-hero { position: relative; }
+  .nm-site-hero :global(.pic) { display: block; }
+  .nm-site-copy { position: absolute; inset: 0; display: grid; align-content: space-between; padding: 18px; color: var(--mist); background: linear-gradient(0deg, rgb(10 52 64 / .8), transparent 60%); }
+  .nm-site-nav { justify-self: end; margin-top: -18px; }
+  .nm-site-h { font-family: var(--f-serif); font-size: clamp(30px, 3.4vw, 56px); margin: 0; line-height: 1; }
+  .nm-site-cta { justify-self: start; background: var(--amber); color: var(--teal); font-weight: 700; padding: 10px 18px; border-radius: 99px; }
+  .nm-units { padding: 18px; display: grid; gap: 10px; }
+  .nm-floors { display: flex; gap: 8px; }
+  .nm-floors button { all: unset; box-sizing: border-box; cursor: pointer; width: 48px; height: 48px; display: grid; place-items: center; border: 2px solid var(--teal); font-weight: 800; border-radius: 4px; }
+  .nm-floors button[aria-checked="true"] { background: var(--teal); color: var(--mist); }
+  .nm-floors button:focus-visible { box-shadow: 0 0 0 3px var(--amber); }
+  .nm-unit { font-family: var(--f-serif); font-size: 26px; margin: 0; }
+  .nm-inv { margin: 0; color: var(--teal-2); }
+
+  .nm-campaign { background: var(--teal-2); padding-block: clamp(96px, 11vw, 180px); position: relative; z-index: 4; }
+  .nm-cp-grid { display: grid; gap: clamp(20px, 3vw, 40px); margin-top: 24px; }
+  @media (min-width: 1024px) { .nm-cp-grid { grid-template-columns: 4fr 4fr 4fr; align-items: start; } .nm-social { margin-top: 18%; } .nm-mail { margin-top: 6%; } }
+  .nm-cp-grid figure { margin: 0; display: grid; gap: 10px; position: relative; }
+  .nm-ooh, .nm-social { position: relative; }
+  .nm-ooh :global(.pic), .nm-social :global(.pic) { border-radius: 2px; overflow: hidden; }
+  .nm-ooh-copy, .nm-social-copy { position: absolute; left: 0; right: 0; bottom: 34px; padding: 18px; display: grid; gap: 10px; background: linear-gradient(0deg, rgb(10 52 64 / .9), transparent); }
+  .nm-ooh-copy p, .nm-social-copy p { font-family: var(--f-serif); font-size: clamp(24px, 2.2vw, 34px); line-height: 1.05; margin: 0; }
+  .nm-mail { background: var(--mist); color: var(--teal); padding: 18px; }
+  .nm-mail-body { display: grid; gap: 8px; } .nm-mail-h { font-family: var(--f-serif); font-size: 30px; line-height: 1; margin: 0; } .nm-mail-body p { margin: 0; }
+
+  .nm-plan { padding-block: clamp(96px, 11vw, 180px); position: relative; z-index: 4; }
+  .nm-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; border-top: 1px solid rgb(238 242 241 / .4); }
+  @media (min-width: 834px) { .nm-steps { grid-template-columns: repeat(3, 1fr); } .nm-steps li + li { border-left: 1px solid rgb(238 242 241 / .4); } }
+  .nm-steps li { padding: 22px clamp(0px, 1.4vw, 22px) 26px; display: grid; gap: 8px; align-content: start; }
+  .nm-n { font-family: var(--f-mono); color: var(--amber); } .nm-steps h3 { font-family: var(--f-serif); font-weight: 400; font-size: 40px; margin: 0; line-height: 1; } .nm-steps p { margin: 0; line-height: 1.55; max-width: 34ch; }
+</style>
