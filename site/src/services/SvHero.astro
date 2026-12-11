@@ -30,11 +30,11 @@ const VERBS = [
   .svh-h .it { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-spacing: -0.02em; }
   .svh-lead { max-width: 40ch; font-size: clamp(17px, 1.35vw, 21px); line-height: 1.45; font-weight: 500; margin: 0 0 clamp(120px, 26vh, 300px); }
   /* the index: four giant verbs along the bottom, the stage for the objects */
-  .svh-index { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.25fr); align-items: end; border-top: 2px solid var(--ink); margin-inline: calc(var(--m) * -0.25); }
+  .svh-index { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.05fr); align-items: end; border-top: 2px solid var(--ink); margin-inline: calc(var(--m) * -0.25); }
   .svh-verb { display: grid; gap: 6px; padding: 12px clamp(8px, 1vw, 16px) 0; text-decoration: none; color: var(--ink); min-height: 44px; }
   .svh-verb + .svh-verb { border-left: 2px solid var(--ink); }
   .svh-n { color: var(--signal-ink); }
-  .svh-w { font-family: var(--f-display); font-weight: 800; font-size: clamp(28px, 3.25vw, 60px); line-height: .82; letter-spacing: -0.06em; text-transform: uppercase; display: block; transition: color .2s; white-space: nowrap; }
+  .svh-w { font-family: var(--f-display); font-weight: 800; font-size: clamp(26px, 3.1vw, 58px); line-height: .82; letter-spacing: -0.06em; text-transform: uppercase; display: block; transition: color .2s; white-space: nowrap; }
   .svh-w--re { font-size: clamp(20px, 2.4vw, 42px); line-height: .9; color: #8A6A4A; white-space: normal; }
   .svh-verb:focus-visible { box-shadow: var(--focus); }
   @media (hover: hover) and (pointer: fine) { .svh-verb:hover .svh-w { color: var(--signal-ink); } .svh-re:hover .svh-w { color: var(--ink); } }
