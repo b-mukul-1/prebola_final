@@ -1,0 +1,29 @@
+@layer reset, tokens, base, type, layout, elements, components, utilities;
+
+@layer reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body, h1, h2, h3, h4, p, figure, blockquote, dl, dd, ul, ol { margin: 0; }
+  ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
+  img, picture, svg, video, canvas { display: block; max-width: 100%; }
+  img { height: auto; }
+  input, button, textarea, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+}
+
+@layer base {
+  html { background: var(--putty); color-scheme: light; scroll-behavior: auto; }
+  body {
+    background: var(--putty); color: var(--ink);
+    font-family: var(--f-body); font-size: clamp(16px, calc(16px + 1 * (100vw - 390px) / 1050), 17px); line-height: 1.6;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  :focus-visible { outline: none; box-shadow: var(--focus); border-radius: 6px; }
+  ::selection { background: var(--lemon); color: var(--ink); }
+  .skip { position: absolute; left: var(--m); top: -100px; z-index: 100; background: var(--ink); color: var(--putty); padding: 12px 18px; border-radius: var(--pill); font-family: var(--f-mono); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
+  .skip:focus { top: 12px; }
+  .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+}

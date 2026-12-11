@@ -1,0 +1,9 @@
+---
+// Unconfirmed fact. Development: visible TBC marker (data-tbc). Production: renders nothing (the item is omitted).
+// The release gate fails a production build if any data-tbc survives.
+import data from '../data/assets.generated.json';
+interface Props { what: string }
+const { what } = Astro.props;
+const dev = data.mode !== 'production';
+---
+{dev && <span class="tbc" data-tbc={what} title={`To be confirmed by PREBOLA: ${what}`}>TBC</span>}

@@ -1,0 +1,11 @@
+---
+// Hand-drawn arrow that ALWAYS points at something specific (3B §5). `annotates` is required.
+interface Props { annotates: string; direction?: 'right' | 'left' | 'down' | 'up'; class?: string }
+const { annotates, direction = 'right', class: cls = '' } = Astro.props;
+if (!annotates) throw new Error('<Arrow> needs `annotates` (it must point at something specific).');
+const rot = { right: 0, down: 90, left: 180, up: 270 }[direction];
+---
+<svg class={`arrow ${cls}`} viewBox="0 0 88 64" data-annotates={annotates} aria-hidden="true" style={`transform:rotate(${rot}deg)`}>
+  <path d="M4 50 C 20 18, 46 10, 78 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+  <path d="M64 18 L 79 28 L 63 36" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

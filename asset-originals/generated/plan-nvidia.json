@@ -1,0 +1,72 @@
+[
+ {
+  "id": "build-device-desk",
+  "aspect": "16:9",
+  "variations": 2,
+  "dest": "services/build",
+  "prompt": "PREBOLA studio world: editorial still-life and set-design photography, medium-format camera, sculptural composition with generous negative space. Palette held strictly to warm putty beige (#EDE6DA), signal red-orange (#FF4A1C), cobalt blue (#2B3DFF), a small accent of lemon yellow (#FFE14D) and soft black. Matte plaster and glossy lacquer surfaces, chrome accents. Hard directional daylight with soft-edged shadows, occasional coloured gel light.\n\nMinimal premium device photograph: only one open laptop and one smartphone on a clean honed beige limestone desk, both screens glowing plain white and blank, a single cobalt ceramic cup, nothing else on the desk, soft morning window light, calm negative space.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "re-tower-monsoon-dusk",
+  "aspect": "16:9",
+  "variations": 2,
+  "dest": "real-estate",
+  "prompt": "PREBOLA real estate world: architectural photography of contemporary Indian residential and commercial architecture. Warm sandstone, board-formed concrete, teak, brass, deep shaded balconies, jaali screens, generous planting on terraces. Fictional buildings — no recognisable real landmarks. Shot with a tilt-shift architectural lens, corrected verticals, refined cinematic grade, warm highlights and calm shadows.\n\nCinematic dusk photograph of a contemporary sandstone residential tower just after heavy monsoon rain: the entrance plaza is soaked and mirror-like with puddles reflecting the warm lit windows, dripping trees, deep blue sky with breaking storm clouds, two tiny figures with umbrellas, faces not visible.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "re-township-aerial",
+  "aspect": "16:9",
+  "variations": 2,
+  "dest": "real-estate",
+  "prompt": "PREBOLA real estate world: architectural photography of contemporary Indian residential and commercial architecture. Warm sandstone, board-formed concrete, teak, brass, deep shaded balconies, jaali screens, generous planting on terraces. Fictional buildings — no recognisable real landmarks. Shot with a tilt-shift architectural lens, corrected verticals, refined cinematic grade, warm highlights and calm shadows.\n\nHigh-altitude drone photograph looking steeply down on a contemporary Indian township in morning haze: mid-rise residential blocks arranged around a large central park with a lake, tree-lined boulevards, sports courts and a clubhouse, orderly and green, warm low sun casting long shadows.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "re-site-dawn",
+  "aspect": "16:9",
+  "variations": 2,
+  "dest": "real-estate",
+  "prompt": "PREBOLA real estate world: architectural photography of contemporary Indian residential and commercial architecture. Warm sandstone, board-formed concrete, teak, brass, deep shaded balconies, jaali screens, generous planting on terraces. Fictional buildings — no recognisable real landmarks. Shot with a tilt-shift architectural lens, corrected verticals, refined cinematic grade, warm highlights and calm shadows.\n\nA completely empty, undeveloped plot of bare red laterite earth at dawn — no buildings anywhere on it — with wooden survey stakes and taut white string lines marking out a rectangular footprint on the ground, wild grass at the edges, distant trees in haze, long low shadows.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "ccc-summer-street",
+  "aspect": "4:5",
+  "variations": 2,
+  "dest": "concepts/cold-cut-chai",
+  "prompt": "A ready-to-drink iced chai sold online in India: bold, sunny, graphic product photography. Palette: chai brown (#5A2E1A), milky cream (#FFF4E2), hot orange (#FF7A1A), ice blue (#CDEBFF), cardamom green (#3E7B3A) used sparingly. Hard summer sun, crisp shadows, condensation and ice, playful but premium consumer-brand campaign quality. Bottles are clean, symmetrical, with completely plain blank cream labels and plain caps — no printing of any kind.\n\nCampaign photograph: a single sweating glass bottle of iced chai with a plain unprinted cream label resting on a sun-bleached concrete ledge, harsh noon shadows, a weathered hot-orange wall behind, heat haze, shallow depth of field.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "ccc-ice-texture",
+  "aspect": "1:1",
+  "variations": 2,
+  "dest": "textures",
+  "prompt": "Full-frame overhead macro photograph of crushed ice with milky iced tea trickling through the gaps, warm brown and cream liquid with ice-blue highlights. Only ice and liquid fill the frame — no bottles, no containers, no packaging.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "ss-detail-key",
+  "aspect": "1:1",
+  "variations": 2,
+  "dest": "concepts/slow-station",
+  "prompt": "A twelve-room boutique hotel at the end of a slow hill train in the Indian Himalayan foothills: warm, unhurried hospitality photography. Stone and timber, wool, brass, enamel, pine forest and mist. Palette: warm cream (#F3EEE4), deep forest green (#12241C, #1F4D3A), peach morning light (#FFB38A), terracotta (#C8402B). Film-like softness, gentle grain, human warmth without showing faces.\n\nA heavy antique brass room key on a plain smooth terracotta leather fob (completely plain, unstamped, unembossed) resting on cream linen beside a cup of tea and a sprig of pine, soft window light, shallow depth of field.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "bg-paper-fibre",
+  "aspect": "1:1",
+  "variations": 2,
+  "dest": "backgrounds",
+  "prompt": "Full-frame flat macro photograph of the surface of handmade warm beige cotton paper, visible fibres and tiny inclusions, evenly lit, nothing else in frame — only the paper surface filling the entire image.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "bg-leaf-shadow-wall",
+  "aspect": "16:9",
+  "variations": 2,
+  "dest": "backgrounds",
+  "prompt": "Full-frame photograph of a bare warm beige lime-plaster wall with soft dappled shadows of leaves cast by afternoon sun. Only the wall and the shadows — no objects, no furniture, no floor, no plants visible.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "bg-gel-sweep",
+  "aspect": "16:9",
+  "variations": 2,
+  "dest": "backgrounds",
+  "prompt": "Full-frame photograph of a smooth matte wall washed by two coloured gel lights: warm red-orange light pooling from the left, deep cobalt blue light from the right, meeting softly in the middle with a subtle violet blend, faint film grain. Empty wall only.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ }
+]

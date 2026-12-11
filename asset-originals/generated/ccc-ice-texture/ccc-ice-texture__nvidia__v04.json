@@ -1,0 +1,11 @@
+{
+ "slot": "ccc-ice-texture",
+ "provider": "nvidia",
+ "model": "black-forest-labs/flux-3-image-klein",
+ "costUSD": 0,
+ "seed": null,
+ "size": "1024x1024",
+ "aspect": "1:1",
+ "prompt": "Full-frame overhead macro photograph of crushed ice with milky iced tea trickling through the gaps, warm brown and cream liquid with ice-blue highlights. Only ice and liquid fill the frame — no bottles, no containers, no packaging.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.",
+ "generated": "2026-12-10T15:52:58.327Z"
+}

@@ -1,0 +1,7 @@
+---
+import Stamp from './Stamp.astro';
+interface Props { concept: 'nine-monsoons' | 'cold-cut-chai' | 'slow-station'; class?: string; tone?: string }
+const { concept, class: cls, tone } = Astro.props;
+const LAST = { 'nine-monsoons': 'NOT FOR SALE', 'cold-cut-chai': 'NOT FOR SALE', 'slow-station': 'NOT BOOKABLE' }[concept];
+---
+<span data-concept-stamp={concept}><Stamp text={`PREBOLA CONCEPT · FICTIONAL · ${LAST} · `} class={cls} tone={tone} /></span>

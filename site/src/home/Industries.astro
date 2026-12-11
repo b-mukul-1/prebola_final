@@ -1,0 +1,69 @@
+---
+// "02 — Who we build for · Ambitious brands, any industry." (3B Home) · H-18 stage swap.
+// D2C copy is the approved 3B text. Other industries: capability statements (what we would do) — no results, no clients.
+import Picture from '../components/Picture.astro';
+const IND = [
+  { id: 'startups', label: 'Startups & tech', bg: '#EDE6DA', ink: '#121212', img: 'mobile-phone', head: 'Version one, made to look inevitable.', body: 'Positioning, product websites and launch campaigns for teams that need to look ready before they are big.', tags: ['Positioning', 'Product site', 'Launch campaign'], link: null },
+  { id: 'd2c', label: 'D2C & e-commerce', bg: '#FF4A1C', ink: '#121212', img: 'make-bottle-signal', head: 'Products people want to hold.', body: 'Packaging that stops thumbs, launch campaigns that sell out, product pages that close the deal — and the paid media that keeps it moving.', tags: ['Packaging', 'Launch ads', 'Product page'], link: { href: '/work/cold-cut-chai/', label: 'See it in practice: Cold Cut Chai (concept) →' } },
+  { id: 'hospitality', label: 'Hospitality', bg: '#2B3DFF', ink: '#EDE6DA', img: 'key-hospitality-cobalt', head: 'Places people want to stay.', body: 'Brand worlds, direct-booking websites and seasonal campaigns, so more guests book with you and fewer through aggregators.', tags: ['Brand world', 'Booking site', 'Seasonal campaigns'], link: { href: '/work/slow-station/', label: 'See it in practice: Slow Station (concept) →' } },
+  { id: 'lifestyle', label: 'Lifestyle', bg: '#0B0A0A', ink: '#FFF6E5', img: 'grow-bag-heat', head: 'Taste, made visible.', body: 'Identities, content and social that give a lifestyle brand a point of view — then the performance work that turns attention into orders.', tags: ['Identity', 'Content', 'Social + paid'], link: null },
+  { id: 'established', label: 'Established brands', bg: '#FFE14D', ink: '#121212', img: 'think-exploded-system', head: 'Taken apart. Put back sharper.', body: 'Strategy and creative direction for brands that are known, but not wanted the way they used to be.', tags: ['Brand strategy', 'Refresh', 'Campaign'], link: null },
+  { id: 'realestate', label: 'Real estate', star: true, bg: '#0A1030', ink: '#EDE6DA', img: 'tower-dusk-lit', head: 'From site plan to site visit.', body: 'Our deepest specialisation: project positioning, launch campaigns, digital experiences and the lead flow that ends at your sales gallery.', tags: ['Positioning', 'Launch', 'Lead flow'], link: { href: '/real-estate/', label: 'Explore Real Estate →' } },
+];
+const first = 1;   // D2C first, as in the approved 3B frame
+---
+<section class="ind sec" aria-labelledby="ind-h" data-industries>
+  <div class="wrap">
+    <p class="lbl">02 — Who we build for</p>
+    <h2 class="dl ind-h" id="ind-h">Ambitious brands, <span class="it">any</span> industry.</h2>
+    <p class="lbl ind-hint">Tap an industry — the stage rebuilds</p>
+    <div class="ind-tabs" role="tablist" aria-label="Industries">
+      {IND.map((d, i) => (
+        <button class={`chip ind-tab ${d.star ? 'ind-tab--star' : ''}`} role="tab" id={`tab-${d.id}`} aria-controls={`panel-${d.id}`} aria-selected={i === first ? 'true' : 'false'} tabindex={i === first ? 0 : -1} data-ind={i}>{d.label}{d.star && <span aria-hidden="true"> ✱</span>}</button>
+      ))}
+    </div>
+    <div class="ind-stage" data-stage style={`--bg:${IND[first].bg};--ink:${IND[first].ink}`}>
+      <span class="ind-wipe" data-wipe aria-hidden="true"></span>
+      {IND.map((d, i) => (
+        <div class="ind-panel" role="tabpanel" id={`panel-${d.id}`} aria-labelledby={`tab-${d.id}`} hidden={i !== first} data-panel={i} data-bg={d.bg} data-ink={d.ink} tabindex="0">
+          <div class="ind-copy">
+            <p class="lbl">Stage · {d.label}</p>
+            <h3 class="dl ind-head">{d.head}</h3>
+            <p class="lead ind-body">{d.body}</p>
+            <ul class="ind-tags" role="list">{d.tags.map(t => <li>{t}</li>)}</ul>
+            {d.link && <a class="ind-link lbl" href={d.link.href}>{d.link.label}</a>}
+          </div>
+          <div class="ind-obj"><Picture id={d.img} slot="HALF" alt="" decorative grain={false} loading={i === first ? 'eager' : 'lazy'} /></div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .ind-h { margin: 14px 0 10px; max-width: 14ch; }
+  .ind-hint { color: var(--muted); margin-bottom: 22px; }
+  .ind-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .ind-tab--star[aria-selected="false"] { background: var(--lemon); border-color: var(--ink); }
+  .ind-tab[aria-selected="true"] { background: var(--ink); color: var(--putty); border-color: var(--ink); }
+  .ind-stage { position: relative; overflow: hidden; border-radius: clamp(20px, 2.4vw, 32px); background: var(--bg); color: var(--ink); min-height: clamp(520px, 44vw, 640px); transition: background .01s .45s, color .01s .45s; isolation: isolate; }
+  .ind-wipe { position: absolute; inset: 0; z-index: 0; background: var(--next, var(--bg)); clip-path: circle(0 at var(--wx, 50%) var(--wy, 0%)); pointer-events: none; }
+  .ind-panel[hidden] { display: none; }
+  .ind-panel { position: relative; z-index: 1; display: grid; gap: 24px; padding: clamp(24px, 4vw, 56px); align-items: center; min-height: inherit; }
+  .ind-panel:focus-visible { box-shadow: inset 0 0 0 4px var(--cobalt); border-radius: inherit; }
+  @media (min-width: 834px) { .ind-panel { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); } }
+  .ind-copy { display: flex; flex-direction: column; gap: 16px; }
+  .ind-head { max-width: 14ch; }
+  .ind-body { max-width: 34ch; }
+  .ind-tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; }
+  .ind-tags li { font-family: var(--f-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; padding: 6px 12px; border: 2px solid currentColor; border-radius: 999px; }
+  .ind-link { align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; color: inherit; border-bottom: 2px solid; text-decoration: none; }
+  .ind-obj { justify-self: center; width: min(100%, 440px); }
+  .ind-obj :global(.pic) { background: transparent; -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); }
+  @media (max-width: 599px) {
+    .ind-tabs { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--m) * -1); padding-inline: var(--m); scrollbar-width: none; }
+    .ind-tabs::-webkit-scrollbar { display: none; }
+    .ind-tab { flex: 0 0 auto; }
+    .ind-obj { order: -1; width: 72%; }
+  }
+</style>

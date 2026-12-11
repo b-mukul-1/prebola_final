@@ -1,0 +1,41 @@
+/* PREBOLA · CSS backgrounds that replace two AI images (Stage 4.5 visual QA, 2026-12-10)
+   home-hero-backdrop → .bg-putty-daylight   ·   bg-gel-sweep → .bg-gel-wash
+   Colours are the approved 3B tokens only. Grain reuses textures/grain-tile-256.webp. ~1 KB instead of ~20 KB of images. */
+:root {
+  --putty: #EDE6DA; --paper: #F7F3EC; --putty-2: #E0D6C5;
+  --signal: #FF4A1C; --cobalt: #2B3DFF;
+}
+
+/* Seamless putty sweep with soft daylight from the upper left and a faint floor curve (sits behind the live 3D hero) */
+.bg-putty-daylight {
+  position: relative;
+  background:
+    radial-gradient(110% 85% at 10% -10%, var(--paper) 0%, rgb(247 243 236 / 0) 62%),
+    radial-gradient(140% 40% at 50% 104%, rgb(224 214 197 / .9) 0%, rgb(224 214 197 / 0) 70%),
+    linear-gradient(100deg, var(--putty) 0%, #E8E0D2 100%);
+  isolation: isolate;
+}
+
+/* Photographic two-gel wash: signal from the left, cobalt from the right, soft blend in the middle */
+.bg-gel-wash {
+  position: relative;
+  background:
+    radial-gradient(130% 120% at 50% 45%, rgb(18 18 18 / 0) 45%, rgb(18 18 18 / .32) 100%),   /* lens falloff */
+    radial-gradient(80% 140% at 8% 60%, rgb(255 140 90 / .35) 0%, rgb(255 140 90 / 0) 60%),     /* hot spot of the left gel */
+    radial-gradient(80% 140% at 94% 40%, rgb(120 140 255 / .3) 0%, rgb(120 140 255 / 0) 60%),   /* hot spot of the right gel */
+    linear-gradient(90deg, var(--signal) 0%, #D9532F 22%, #9A5A7A 48%, #5A5AD0 70%, var(--cobalt) 100%);
+  isolation: isolate;
+}
+
+/* Shared film grain so CSS surfaces sit with the photography */
+.bg-putty-daylight::after,
+.bg-gel-wash::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: url("../textures/grain-tile-256.webp") repeat;
+  background-size: 256px; mix-blend-mode: overlay; opacity: .14;
+}
+.bg-gel-wash::after { opacity: .28; }
+
+@media (prefers-reduced-transparency: reduce) {
+  .bg-putty-daylight::after, .bg-gel-wash::after { display: none; }
+}

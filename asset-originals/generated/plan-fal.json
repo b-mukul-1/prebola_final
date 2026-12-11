@@ -1,0 +1,380 @@
+[
+ {
+  "id": "home-studio-wide",
+  "aspect": "21:9",
+  "variations": 4,
+  "dest": "homepage",
+  "prompt": "PREBOLA studio world: editorial still-life and set-design photography, medium-format camera, sculptural composition with generous negative space. Palette held strictly to warm putty beige (#EDE6DA), signal red-orange (#FF4A1C), cobalt blue (#2B3DFF), a small accent of lemon yellow (#FFE14D) and soft black. Matte plaster and glossy lacquer surfaces, chrome accents. Hard directional daylight with soft-edged shadows, occasional coloured gel light.\n\nWide cinematic interior of a sunlit creative studio in a converted warehouse: putty plaster walls, tall steel windows throwing long hard light beams, enormous seamless paper sweeps hanging from the ceiling in signal red-orange, cobalt and lemon, sculptural props on clay plinths, a long work table, no people. Calm, ordered, art-directed.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "home-studio-wide-mobile",
+  "aspect": "9:16",
+  "variations": 3,
+  "dest": "mobile-fallbacks",
+  "prompt": "PREBOLA studio world: editorial still-life and set-design photography, medium-format camera, sculptural composition with generous negative space. Palette held strictly to warm putty beige (#EDE6DA), signal red-orange (#FF4A1C), cobalt blue (#2B3DFF), a small accent of lemon yellow (#FFE14D) and soft black. Matte plaster and glossy lacquer surfaces, chrome accents. Hard directional daylight with soft-edged shadows, occasional coloured gel light.\n\nVertical view in a sunlit warehouse studio: one tall cobalt paper sweep hanging from high above, a signal red-orange plinth in front, hard window light raking across a putty plaster wall, no people.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "home-still-life-colourblock",
+  "aspect": "4:5",
+  "variations": 4,
+  "dest": "homepage",
+  "prompt": "PREBOLA studio world: editorial still-life and set-design photography, medium-format camera, sculptural composition with generous negative space. Palette held strictly to warm putty beige (#EDE6DA), signal red-orange (#FF4A1C), cobalt blue (#2B3DFF), a small accent of lemon yellow (#FFE14D) and soft black. Matte plaster and glossy lacquer surfaces, chrome accents. Hard directional daylight with soft-edged shadows, occasional coloured gel light.\n\nEditorial still life: a stack of three sculptural forms — a glossy signal red-orange cylinder, a matte putty sphere, a cobalt lacquer arch — balanced on stepped clay plinths, hard sunlight casting long crisp shadows across a putty wall, one small chrome ball resting on top.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "home-abstract-campaign",
+  "aspect": "16:9",
+  "variations": 4,
+  "dest": "homepage",
+  "prompt": "PREBOLA studio world: editorial still-life and set-design photography, medium-format camera, sculptural composition with generous negative space. Palette held strictly to warm putty beige (#EDE6DA), signal red-orange (#FF4A1C), cobalt blue (#2B3DFF), a small accent of lemon yellow (#FFE14D) and soft black. Matte plaster and glossy lacquer surfaces, chrome accents. Hard directional daylight with soft-edged shadows, occasional coloured gel light.\n\nAbstract set-design photograph: giant torn sheets of coloured paper in signal red-orange and cobalt overlapping like a collage in physical space, a polished chrome sphere reflecting both colours, a single lemon-yellow gel light from the right, soft haze, deep negative space on the left.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "home-hero-backdrop",
+  "aspect": "21:9",
+  "variations": 4,
+  "dest": "backgrounds",
+  "prompt": "PREBOLA studio world: editorial still-life and set-design photography, medium-format camera, sculptural composition with generous negative space. Palette held strictly to warm putty beige (#EDE6DA), signal red-orange (#FF4A1C), cobalt blue (#2B3DFF), a small accent of lemon yellow (#FFE14D) and soft black. Matte plaster and glossy lacquer surfaces, chrome accents. Hard directional daylight with soft-edged shadows, occasional coloured gel light.\n\nCompletely empty seamless putty-beige paper sweep studio backdrop, very soft daylight gradient from upper left fading to the right, subtle paper texture, faint floor curve, no objects, no props, minimal and calm.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "home-lookdev-lacquer",
+  "aspect": "1:1",
+  "variations": 3,
+  "dest": "brand",
+  "prompt": "PREBOLA studio world: editorial still-life and set-design photography, medium-format camera, sculptural composition with generous negative space. Palette held strictly to warm putty beige (#EDE6DA), signal red-orange (#FF4A1C), cobalt blue (#2B3DFF), a small accent of lemon yellow (#FFE14D) and soft black. Matte plaster and glossy lacquer surfaces, chrome accents. Hard directional daylight with soft-edged shadows, occasional coloured gel light.\n\nProduct lighting reference: three inflated, rounded glossy lacquer objects (signal red-orange, cobalt, lemon) and one chrome ring on a putty floor, large softbox key light from the upper left, warm orange rim light from behind right, subtle blue bounce from below, soft coloured contact shadows.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "home-editorial-figure",
+  "aspect": "4:5",
+  "variations": 3,
+  "dest": "homepage",
+  "prompt": "PREBOLA studio world: editorial still-life and set-design photography, medium-format camera, sculptural composition with generous negative space. Palette held strictly to warm putty beige (#EDE6DA), signal red-orange (#FF4A1C), cobalt blue (#2B3DFF), a small accent of lemon yellow (#FFE14D) and soft black. Matte plaster and glossy lacquer surfaces, chrome accents. Hard directional daylight with soft-edged shadows, occasional coloured gel light.\n\nFashion-editorial photograph: a person in a tailored cobalt suit seen from behind, standing against a signal red-orange painted wall, holding a lemon-yellow paper sheet at their side, hard midday sun casting a sharp diagonal shadow, face not visible.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "home-proof-table",
+  "aspect": "3:2",
+  "variations": 3,
+  "dest": "homepage",
+  "prompt": "PREBOLA studio world: editorial still-life and set-design photography, medium-format camera, sculptural composition with generous negative space. Palette held strictly to warm putty beige (#EDE6DA), signal red-orange (#FF4A1C), cobalt blue (#2B3DFF), a small accent of lemon yellow (#FFE14D) and soft black. Matte plaster and glossy lacquer surfaces, chrome accents. Hard directional daylight with soft-edged shadows, occasional coloured gel light.\n\nOverhead photograph of a studio work table: blank colour swatches in signal, cobalt, lemon and putty, a brass loupe, blank folded packaging nets, cut paper shapes, a pencil, all neatly arranged on putty linen, soft window light, no writing on anything.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "think-strategy-wall",
+  "aspect": "4:5",
+  "variations": 4,
+  "dest": "services/think",
+  "prompt": "PREBOLA studio world: editorial still-life and set-design photography, medium-format camera, sculptural composition with generous negative space. Palette held strictly to warm putty beige (#EDE6DA), signal red-orange (#FF4A1C), cobalt blue (#2B3DFF), a small accent of lemon yellow (#FFE14D) and soft black. Matte plaster and glossy lacquer surfaces, chrome accents. Hard directional daylight with soft-edged shadows, occasional coloured gel light.\n\nA putty plaster wall with blank cards in cobalt, signal and lemon pinned in a precise grid, connected by taut signal-red threads, raking afternoon sunlight casting thread shadows, blank cards with nothing written on them.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "think-maze-aerial",
+  "aspect": "4:5",
+  "variations": 3,
+  "dest": "services/think",
+  "prompt": "PREBOLA studio world: editorial still-life and set-design photography, medium-format camera, sculptural composition with generous negative space. Palette held strictly to warm putty beige (#EDE6DA), signal red-orange (#FF4A1C), cobalt blue (#2B3DFF), a small accent of lemon yellow (#FFE14D) and soft black. Matte plaster and glossy lacquer surfaces, chrome accents. Hard directional daylight with soft-edged shadows, occasional coloured gel light.\n\nTop-down photograph of a small architectural maze built from putty-coloured plaster walls, one clear path through it painted lemon yellow, low sun casting long shadows, miniature-model feel.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "think-prism-light",
+  "aspect": "3:2",
+  "variations": 3,
+  "dest": "services/think",
+  "prompt": "PREBOLA studio world: editorial still-life and set-design photography, medium-format camera, sculptural composition with generous negative space. Palette held strictly to warm putty beige (#EDE6DA), signal red-orange (#FF4A1C), cobalt blue (#2B3DFF), a small accent of lemon yellow (#FFE14D) and soft black. Matte plaster and glossy lacquer surfaces, chrome accents. Hard directional daylight with soft-edged shadows, occasional coloured gel light.\n\nA clear glass prism on putty paper splitting hard sunlight into a band of colour that lands on a cobalt card, dark soft shadow, macro detail, calm and precise.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "make-packaging-system",
+  "aspect": "4:5",
+  "variations": 4,
+  "dest": "services/make",
+  "prompt": "PREBOLA studio world: editorial still-life and set-design photography, medium-format camera, sculptural composition with generous negative space. Palette held strictly to warm putty beige (#EDE6DA), signal red-orange (#FF4A1C), cobalt blue (#2B3DFF), a small accent of lemon yellow (#FFE14D) and soft black. Matte plaster and glossy lacquer surfaces, chrome accents. Hard directional daylight with soft-edged shadows, occasional coloured gel light.\n\nUnbranded packaging family arranged as a sculpture: a tall box, a pouch, a jar and a tube, each solid-coloured in signal red-orange, cobalt, lemon or putty, stacked on stepped plinths, hard sunlight, crisp shadows, every surface blank.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "make-product-splash",
+  "aspect": "4:5",
+  "variations": 3,
+  "dest": "services/make",
+  "prompt": "PREBOLA studio world: editorial still-life and set-design photography, medium-format camera, sculptural composition with generous negative space. Palette held strictly to warm putty beige (#EDE6DA), signal red-orange (#FF4A1C), cobalt blue (#2B3DFF), a small accent of lemon yellow (#FFE14D) and soft black. Matte plaster and glossy lacquer surfaces, chrome accents. Hard directional daylight with soft-edged shadows, occasional coloured gel light.\n\nHigh-speed product photograph: a plain unbranded glossy cobalt bottle frozen mid-air with a crown of milky liquid splashing around it, against a seamless signal red-orange backdrop, crisp studio strobe lighting.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "make-set-stairs",
+  "aspect": "16:9",
+  "variations": 3,
+  "dest": "services/make",
+  "prompt": "PREBOLA studio world: editorial still-life and set-design photography, medium-format camera, sculptural composition with generous negative space. Palette held strictly to warm putty beige (#EDE6DA), signal red-orange (#FF4A1C), cobalt blue (#2B3DFF), a small accent of lemon yellow (#FFE14D) and soft black. Matte plaster and glossy lacquer surfaces, chrome accents. Hard directional daylight with soft-edged shadows, occasional coloured gel light.\n\nSurreal advertising set: a giant staircase built from signal red-orange blocks in a putty studio, a single small product box on the top step, long shadows from hard sun, lots of negative space.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "build-device-desk",
+  "aspect": "16:9",
+  "variations": 4,
+  "dest": "services/build",
+  "prompt": "PREBOLA studio world: editorial still-life and set-design photography, medium-format camera, sculptural composition with generous negative space. Palette held strictly to warm putty beige (#EDE6DA), signal red-orange (#FF4A1C), cobalt blue (#2B3DFF), a small accent of lemon yellow (#FFE14D) and soft black. Matte plaster and glossy lacquer surfaces, chrome accents. Hard directional daylight with soft-edged shadows, occasional coloured gel light.\n\nPremium device photography: a modern smartphone and an open laptop resting on honed putty limestone, screens evenly lit plain white (blank, for later UI insertion), soft morning window light, a cobalt ceramic cup at the edge, shallow depth of field.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "build-glass-layers",
+  "aspect": "4:5",
+  "variations": 3,
+  "dest": "services/build",
+  "prompt": "PREBOLA studio world: editorial still-life and set-design photography, medium-format camera, sculptural composition with generous negative space. Palette held strictly to warm putty beige (#EDE6DA), signal red-orange (#FF4A1C), cobalt blue (#2B3DFF), a small accent of lemon yellow (#FFE14D) and soft black. Matte plaster and glossy lacquer surfaces, chrome accents. Hard directional daylight with soft-edged shadows, occasional coloured gel light.\n\nLayered translucent frosted-glass panels standing in rows like an interface turned into architecture, lit by cobalt and lemon gel lights, soft reflections on a polished floor, calm and futuristic.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "build-chrome-macro",
+  "aspect": "3:2",
+  "variations": 3,
+  "dest": "services/build",
+  "prompt": "PREBOLA studio world: editorial still-life and set-design photography, medium-format camera, sculptural composition with generous negative space. Palette held strictly to warm putty beige (#EDE6DA), signal red-orange (#FF4A1C), cobalt blue (#2B3DFF), a small accent of lemon yellow (#FFE14D) and soft black. Matte plaster and glossy lacquer surfaces, chrome accents. Hard directional daylight with soft-edged shadows, occasional coloured gel light.\n\nMacro photograph of the polished chrome edge of a phone and its side button, reflecting a signal red-orange and putty studio, razor-thin depth of field.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "grow-thermal-market",
+  "aspect": "16:9",
+  "variations": 4,
+  "dest": "services/grow",
+  "prompt": "PREBOLA HEAT world for performance marketing: night-time and thermal atmosphere. Palette from near-black (#0B0A0A) and cold slate (#2E3A46) through ember red (#E8341C), flame orange (#FF7A00) and hot yellow (#FFD23F) to white-hot cream. High contrast, cinematic, attention drawn to one hot point.\n\nThermal-imaging style photograph of a busy Indian night market seen from above at an angle, crowd rendered as glowing heat signatures in ember, flame and white-hot against cold slate streets, one stall glowing hottest at the centre.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "grow-billboard-night",
+  "aspect": "16:9",
+  "variations": 4,
+  "dest": "services/grow",
+  "prompt": "PREBOLA HEAT world for performance marketing: night-time and thermal atmosphere. Palette from near-black (#0B0A0A) and cold slate (#2E3A46) through ember red (#E8341C), flame orange (#FF7A00) and hot yellow (#FFD23F) to white-hot cream. High contrast, cinematic, attention drawn to one hot point.\n\nA large blank glowing billboard above a busy Indian city street at night, long-exposure traffic trails in flame orange and red, the billboard face a plain warm white rectangle (blank, artwork added later), cinematic.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "grow-ember-abstract",
+  "aspect": "4:5",
+  "variations": 3,
+  "dest": "services/grow",
+  "prompt": "PREBOLA HEAT world for performance marketing: night-time and thermal atmosphere. Palette from near-black (#0B0A0A) and cold slate (#2E3A46) through ember red (#E8341C), flame orange (#FF7A00) and hot yellow (#FFD23F) to white-hot cream. High contrast, cinematic, attention drawn to one hot point.\n\nAbstract macro photograph of heat shimmer and drifting ember particles over a black surface, one bright hot core, deep cold-slate shadows around it.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "re-tower-golden-hour",
+  "aspect": "4:5",
+  "variations": 4,
+  "dest": "real-estate",
+  "prompt": "PREBOLA real estate world: architectural photography of contemporary Indian residential and commercial architecture. Warm sandstone, board-formed concrete, teak, brass, deep shaded balconies, jaali screens, generous planting on terraces. Fictional buildings — no recognisable real landmarks. Shot with a tilt-shift architectural lens, corrected verticals, refined cinematic grade, warm highlights and calm shadows.\n\nLow-angle architectural photograph of a slender luxury residential tower in an Indian city at golden hour: warm sandstone vertical fins, deep balconies with trailing planting, slim bronze window frames, a landscaped forecourt with palms, clear sky with high thin clouds.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "re-tower-golden-hour-mobile",
+  "aspect": "9:16",
+  "variations": 3,
+  "dest": "mobile-fallbacks",
+  "prompt": "PREBOLA real estate world: architectural photography of contemporary Indian residential and commercial architecture. Warm sandstone, board-formed concrete, teak, brass, deep shaded balconies, jaali screens, generous planting on terraces. Fictional buildings — no recognisable real landmarks. Shot with a tilt-shift architectural lens, corrected verticals, refined cinematic grade, warm highlights and calm shadows.\n\nVertical architectural photograph looking up a slender sandstone residential tower with deep planted balconies at golden hour, warm light on the fins, clear sky.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "re-tower-monsoon-dusk",
+  "aspect": "16:9",
+  "variations": 4,
+  "dest": "real-estate",
+  "prompt": "PREBOLA real estate world: architectural photography of contemporary Indian residential and commercial architecture. Warm sandstone, board-formed concrete, teak, brass, deep shaded balconies, jaali screens, generous planting on terraces. Fictional buildings — no recognisable real landmarks. Shot with a tilt-shift architectural lens, corrected verticals, refined cinematic grade, warm highlights and calm shadows.\n\nCinematic dusk photograph of a contemporary residential tower after monsoon rain: wet reflective plaza, warm lit windows, deep blue sky with breaking clouds, a few blurred people walking under umbrellas at small scale, faces not visible.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "re-township-aerial",
+  "aspect": "16:9",
+  "variations": 4,
+  "dest": "real-estate",
+  "prompt": "PREBOLA real estate world: architectural photography of contemporary Indian residential and commercial architecture. Warm sandstone, board-formed concrete, teak, brass, deep shaded balconies, jaali screens, generous planting on terraces. Fictional buildings — no recognisable real landmarks. Shot with a tilt-shift architectural lens, corrected verticals, refined cinematic grade, warm highlights and calm shadows.\n\nDrone photograph of a contemporary Indian township in morning haze: mid-rise residential blocks around a large central park with a lake, tree-lined boulevards, a school and clubhouse, orderly and green, warm low sun.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "re-interior-living",
+  "aspect": "3:2",
+  "variations": 4,
+  "dest": "real-estate",
+  "prompt": "PREBOLA real estate world: architectural photography of contemporary Indian residential and commercial architecture. Warm sandstone, board-formed concrete, teak, brass, deep shaded balconies, jaali screens, generous planting on terraces. Fictional buildings — no recognisable real landmarks. Shot with a tilt-shift architectural lens, corrected verticals, refined cinematic grade, warm highlights and calm shadows.\n\nLuxury apartment living room with a double-height window to a hazy city skyline: terrazzo floor, low teak furniture, linen sofa, brass floor lamp, a single large plant, soft late-afternoon light.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "re-commercial-fins",
+  "aspect": "4:5",
+  "variations": 3,
+  "dest": "real-estate",
+  "prompt": "PREBOLA real estate world: architectural photography of contemporary Indian residential and commercial architecture. Warm sandstone, board-formed concrete, teak, brass, deep shaded balconies, jaali screens, generous planting on terraces. Fictional buildings — no recognisable real landmarks. Shot with a tilt-shift architectural lens, corrected verticals, refined cinematic grade, warm highlights and calm shadows.\n\nContemporary commercial office building with rhythmic vertical terracotta fins and a shaded ground-floor plaza with trees, photographed at blue hour with warm interior light, corrected verticals.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "re-architectural-model",
+  "aspect": "3:2",
+  "variations": 4,
+  "dest": "real-estate",
+  "prompt": "PREBOLA real estate world: architectural photography of contemporary Indian residential and commercial architecture. Warm sandstone, board-formed concrete, teak, brass, deep shaded balconies, jaali screens, generous planting on terraces. Fictional buildings — no recognisable real landmarks. Shot with a tilt-shift architectural lens, corrected verticals, refined cinematic grade, warm highlights and calm shadows.\n\nA white architectural concept model of a residential tower and landscaped podium on a plywood base, soft directional studio light, shallow depth of field, one tiny signal red-orange element marking the entrance.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "re-site-dawn",
+  "aspect": "16:9",
+  "variations": 3,
+  "dest": "real-estate",
+  "prompt": "PREBOLA real estate world: architectural photography of contemporary Indian residential and commercial architecture. Warm sandstone, board-formed concrete, teak, brass, deep shaded balconies, jaali screens, generous planting on terraces. Fictional buildings — no recognisable real landmarks. Shot with a tilt-shift architectural lens, corrected verticals, refined cinematic grade, warm highlights and calm shadows.\n\nAn empty plot of red laterite earth at dawn with survey stakes and taut string lines marking a building footprint, distant trees in haze, long low shadows.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "re-material-board",
+  "aspect": "1:1",
+  "variations": 3,
+  "dest": "textures",
+  "prompt": "PREBOLA real estate world: architectural photography of contemporary Indian residential and commercial architecture. Warm sandstone, board-formed concrete, teak, brass, deep shaded balconies, jaali screens, generous planting on terraces. Fictional buildings — no recognisable real landmarks. Shot with a tilt-shift architectural lens, corrected verticals, refined cinematic grade, warm highlights and calm shadows.\n\nOverhead photograph of an architectural material board: sandstone, terrazzo, teak, brushed brass and board-formed concrete samples arranged on putty linen, soft daylight.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "nm-hero-cliff",
+  "aspect": "16:9",
+  "variations": 4,
+  "dest": "concepts/nine-monsoons",
+  "prompt": "NINE MONSOONS (fictional luxury coastal residences on the Konkan coast of India): moody monsoon atmosphere, rain, mist, slate sea, wet black basalt, laterite stone, teak and linen. Palette: deep sea teal (#0A3440, #0F4C5C), mist white (#EEF2F1), soft slate (#A9B7BD), with warm lamp-amber (#FFB547) light as the only warm accent. Quiet, cinematic, luxurious, never glossy-brochure.\n\nCinematic photograph of a slim, elegant residential building of stepped terraces on a green Konkan cliff above a slate sea, laterite stone base, deep overhangs, warm amber windows, heavy monsoon clouds and a curtain of rain moving in from the sea.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "nm-hero-cliff-mobile",
+  "aspect": "9:16",
+  "variations": 3,
+  "dest": "mobile-fallbacks",
+  "prompt": "NINE MONSOONS (fictional luxury coastal residences on the Konkan coast of India): moody monsoon atmosphere, rain, mist, slate sea, wet black basalt, laterite stone, teak and linen. Palette: deep sea teal (#0A3440, #0F4C5C), mist white (#EEF2F1), soft slate (#A9B7BD), with warm lamp-amber (#FFB547) light as the only warm accent. Quiet, cinematic, luxurious, never glossy-brochure.\n\nVertical view of stepped residential terraces on a green cliff above a slate sea, rain curtain, amber windows, heavy monsoon sky.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "nm-coast",
+  "aspect": "21:9",
+  "variations": 4,
+  "dest": "concepts/nine-monsoons",
+  "prompt": "NINE MONSOONS (fictional luxury coastal residences on the Konkan coast of India): moody monsoon atmosphere, rain, mist, slate sea, wet black basalt, laterite stone, teak and linen. Palette: deep sea teal (#0A3440, #0F4C5C), mist white (#EEF2F1), soft slate (#A9B7BD), with warm lamp-amber (#FFB547) light as the only warm accent. Quiet, cinematic, luxurious, never glossy-brochure.\n\nKonkan coastline in full monsoon: black basalt rocks, white surf, a lush green headland, rain sweeping across the sea, a small amber light far away on the cliff.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "nm-interior-rain",
+  "aspect": "4:5",
+  "variations": 4,
+  "dest": "concepts/nine-monsoons",
+  "prompt": "NINE MONSOONS (fictional luxury coastal residences on the Konkan coast of India): moody monsoon atmosphere, rain, mist, slate sea, wet black basalt, laterite stone, teak and linen. Palette: deep sea teal (#0A3440, #0F4C5C), mist white (#EEF2F1), soft slate (#A9B7BD), with warm lamp-amber (#FFB547) light as the only warm accent. Quiet, cinematic, luxurious, never glossy-brochure.\n\nA calm living room facing the sea through floor-to-ceiling glass streaked with rain, teal dusk outside, linen sofa, teak floor, a single warm amber lamp, reflections in the glass.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "nm-rain-macro",
+  "aspect": "3:2",
+  "variations": 3,
+  "dest": "concepts/nine-monsoons",
+  "prompt": "NINE MONSOONS (fictional luxury coastal residences on the Konkan coast of India): moody monsoon atmosphere, rain, mist, slate sea, wet black basalt, laterite stone, teak and linen. Palette: deep sea teal (#0A3440, #0F4C5C), mist white (#EEF2F1), soft slate (#A9B7BD), with warm lamp-amber (#FFB547) light as the only warm accent. Quiet, cinematic, luxurious, never glossy-brochure.\n\nMacro photograph of rain droplets on glass with a blurred teal sea and a single amber light behind, cinematic bokeh.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "nm-campaign-window",
+  "aspect": "4:5",
+  "variations": 4,
+  "dest": "concepts/nine-monsoons",
+  "prompt": "NINE MONSOONS (fictional luxury coastal residences on the Konkan coast of India): moody monsoon atmosphere, rain, mist, slate sea, wet black basalt, laterite stone, teak and linen. Palette: deep sea teal (#0A3440, #0F4C5C), mist white (#EEF2F1), soft slate (#A9B7BD), with warm lamp-amber (#FFB547) light as the only warm accent. Quiet, cinematic, luxurious, never glossy-brochure.\n\nCampaign photograph: a person in a cream linen shirt seen from behind, standing at an open terrace door watching rain fall over the sea, teal tones, warm lamp light inside, face not visible.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "nm-pool-rain",
+  "aspect": "16:9",
+  "variations": 3,
+  "dest": "concepts/nine-monsoons",
+  "prompt": "NINE MONSOONS (fictional luxury coastal residences on the Konkan coast of India): moody monsoon atmosphere, rain, mist, slate sea, wet black basalt, laterite stone, teak and linen. Palette: deep sea teal (#0A3440, #0F4C5C), mist white (#EEF2F1), soft slate (#A9B7BD), with warm lamp-amber (#FFB547) light as the only warm accent. Quiet, cinematic, luxurious, never glossy-brochure.\n\nAn infinity-edge terrace pool in light rain merging visually with the slate sea, laterite stone deck, rain rings on the water, mist on the horizon.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "nm-materials",
+  "aspect": "1:1",
+  "variations": 3,
+  "dest": "concepts/nine-monsoons",
+  "prompt": "NINE MONSOONS (fictional luxury coastal residences on the Konkan coast of India): moody monsoon atmosphere, rain, mist, slate sea, wet black basalt, laterite stone, teak and linen. Palette: deep sea teal (#0A3440, #0F4C5C), mist white (#EEF2F1), soft slate (#A9B7BD), with warm lamp-amber (#FFB547) light as the only warm accent. Quiet, cinematic, luxurious, never glossy-brochure.\n\nOverhead photograph of wet laterite stone, dark teak, wet slate and aged brass samples on mist-white linen with a few raindrops, soft overcast light.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "ccc-hero-bottle",
+  "aspect": "4:5",
+  "variations": 4,
+  "dest": "concepts/cold-cut-chai",
+  "prompt": "COLD CUT CHAI (fictional ready-to-drink cold chai brand, Indian D2C): bold, sunny, graphic product photography. Palette: chai brown (#5A2E1A), milky cream (#FFF4E2), hot orange (#FF7A1A), ice blue (#CDEBFF), cardamom green (#3E7B3A) used sparingly. Hard summer sun, crisp shadows, condensation and ice, playful but premium consumer-brand campaign quality. Bottles are clean, symmetrical, with a plain blank label area (label artwork is added later).\n\nHero product photograph: a clear glass bottle of creamy iced chai with a blank cream label band, heavy condensation, on a cube of ice in front of a hot orange backdrop, hard summer sun casting a crisp shadow, a few cardamom pods scattered.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "ccc-splash",
+  "aspect": "4:5",
+  "variations": 4,
+  "dest": "concepts/cold-cut-chai",
+  "prompt": "COLD CUT CHAI (fictional ready-to-drink cold chai brand, Indian D2C): bold, sunny, graphic product photography. Palette: chai brown (#5A2E1A), milky cream (#FFF4E2), hot orange (#FF7A1A), ice blue (#CDEBFF), cardamom green (#3E7B3A) used sparingly. Hard summer sun, crisp shadows, condensation and ice, playful but premium consumer-brand campaign quality. Bottles are clean, symmetrical, with a plain blank label area (label artwork is added later).\n\nHigh-speed photograph of milky chai splashing over tumbling ice cubes, frozen in motion, against a pale ice-blue backdrop, crisp strobe light, droplets sharp.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "ccc-flatlay",
+  "aspect": "1:1",
+  "variations": 4,
+  "dest": "concepts/cold-cut-chai",
+  "prompt": "COLD CUT CHAI (fictional ready-to-drink cold chai brand, Indian D2C): bold, sunny, graphic product photography. Palette: chai brown (#5A2E1A), milky cream (#FFF4E2), hot orange (#FF7A1A), ice blue (#CDEBFF), cardamom green (#3E7B3A) used sparingly. Hard summer sun, crisp shadows, condensation and ice, playful but premium consumer-brand campaign quality. Bottles are clean, symmetrical, with a plain blank label area (label artwork is added later).\n\nGraphic overhead flat lay: three identical glass chai bottles with blank labels laid diagonally on a cream surface, surrounded by cardamom pods, cinnamon sticks, star anise, fresh ginger and ice cubes, hard sun shadows.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "ccc-ecom-packshot",
+  "aspect": "1:1",
+  "variations": 4,
+  "dest": "concepts/cold-cut-chai",
+  "prompt": "COLD CUT CHAI (fictional ready-to-drink cold chai brand, Indian D2C): bold, sunny, graphic product photography. Palette: chai brown (#5A2E1A), milky cream (#FFF4E2), hot orange (#FF7A1A), ice blue (#CDEBFF), cardamom green (#3E7B3A) used sparingly. Hard summer sun, crisp shadows, condensation and ice, playful but premium consumer-brand campaign quality. Bottles are clean, symmetrical, with a plain blank label area (label artwork is added later).\n\nClean e-commerce pack shot: one glass bottle of creamy iced chai with a blank label, perfectly front-on and symmetrical, on a seamless milky-cream background, soft even light, subtle reflection and shadow.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "ccc-summer-street",
+  "aspect": "4:5",
+  "variations": 3,
+  "dest": "concepts/cold-cut-chai",
+  "prompt": "COLD CUT CHAI (fictional ready-to-drink cold chai brand, Indian D2C): bold, sunny, graphic product photography. Palette: chai brown (#5A2E1A), milky cream (#FFF4E2), hot orange (#FF7A1A), ice blue (#CDEBFF), cardamom green (#3E7B3A) used sparingly. Hard summer sun, crisp shadows, condensation and ice, playful but premium consumer-brand campaign quality. Bottles are clean, symmetrical, with a plain blank label area (label artwork is added later).\n\nCampaign photograph: a sweating bottle of iced chai with a blank label on a sun-bleached concrete ledge in a hot Indian summer street, harsh noon shadows, an orange wall behind, heat in the air.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "ccc-unboxing",
+  "aspect": "3:2",
+  "variations": 3,
+  "dest": "concepts/cold-cut-chai",
+  "prompt": "COLD CUT CHAI (fictional ready-to-drink cold chai brand, Indian D2C): bold, sunny, graphic product photography. Palette: chai brown (#5A2E1A), milky cream (#FFF4E2), hot orange (#FF7A1A), ice blue (#CDEBFF), cardamom green (#3E7B3A) used sparingly. Hard summer sun, crisp shadows, condensation and ice, playful but premium consumer-brand campaign quality. Bottles are clean, symmetrical, with a plain blank label area (label artwork is added later).\n\nA plain hot-orange shipping box opened to reveal six glass chai bottles with blank labels nested in cream paper, overhead, hard sunlight.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "ccc-ice-texture",
+  "aspect": "1:1",
+  "variations": 3,
+  "dest": "textures",
+  "prompt": "COLD CUT CHAI (fictional ready-to-drink cold chai brand, Indian D2C): bold, sunny, graphic product photography. Palette: chai brown (#5A2E1A), milky cream (#FFF4E2), hot orange (#FF7A1A), ice blue (#CDEBFF), cardamom green (#3E7B3A) used sparingly. Hard summer sun, crisp shadows, condensation and ice, playful but premium consumer-brand campaign quality. Bottles are clean, symmetrical, with a plain blank label area (label artwork is added later).\n\nMacro texture of crushed ice with milky chai poured through it, warm brown and cream tones with ice-blue highlights.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "ss-hotel-exterior",
+  "aspect": "16:9",
+  "variations": 4,
+  "dest": "concepts/slow-station",
+  "prompt": "SLOW STATION (fictional twelve-room boutique hotel at the end of a slow hill train in the Indian Himalayan foothills): warm, unhurried hospitality photography. Stone and timber, wool, brass, enamel, pine forest and mist. Palette: warm cream (#F3EEE4), deep forest green (#12241C, #1F4D3A), peach morning light (#FFB38A), terracotta (#C8402B). Film-like softness, gentle grain, human warmth without showing faces.\n\nA small stone and timber hill-station building converted into a boutique hotel beside a quiet narrow-gauge platform, pine forest behind, evening mist, warm windows glowing, a single lantern on the platform, no people.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "ss-hotel-exterior-mobile",
+  "aspect": "9:16",
+  "variations": 3,
+  "dest": "mobile-fallbacks",
+  "prompt": "SLOW STATION (fictional twelve-room boutique hotel at the end of a slow hill train in the Indian Himalayan foothills): warm, unhurried hospitality photography. Stone and timber, wool, brass, enamel, pine forest and mist. Palette: warm cream (#F3EEE4), deep forest green (#12241C, #1F4D3A), peach morning light (#FFB38A), terracotta (#C8402B). Film-like softness, gentle grain, human warmth without showing faces.\n\nVertical view of a stone and timber boutique hotel among tall pines in evening mist, warm windows glowing, a lantern by the door.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "ss-mountains",
+  "aspect": "21:9",
+  "variations": 4,
+  "dest": "concepts/slow-station",
+  "prompt": "SLOW STATION (fictional twelve-room boutique hotel at the end of a slow hill train in the Indian Himalayan foothills): warm, unhurried hospitality photography. Stone and timber, wool, brass, enamel, pine forest and mist. Palette: warm cream (#F3EEE4), deep forest green (#12241C, #1F4D3A), peach morning light (#FFB38A), terracotta (#C8402B). Film-like softness, gentle grain, human warmth without showing faces.\n\nLayered Himalayan foothill ridges receding into morning mist in deep greens fading to pale blue, peach sunrise light on the highest ridge, a thin line of a railway curving along one slope.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "ss-room",
+  "aspect": "4:5",
+  "variations": 4,
+  "dest": "concepts/slow-station",
+  "prompt": "SLOW STATION (fictional twelve-room boutique hotel at the end of a slow hill train in the Indian Himalayan foothills): warm, unhurried hospitality photography. Stone and timber, wool, brass, enamel, pine forest and mist. Palette: warm cream (#F3EEE4), deep forest green (#12241C, #1F4D3A), peach morning light (#FFB38A), terracotta (#C8402B). Film-like softness, gentle grain, human warmth without showing faces.\n\nBoutique hotel room: timber-panelled walls, a bed with a thick cream wool blanket and terracotta throw, a brass reading lamp, an enamel tea set on a window seat, peach morning light through a window framing pines.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "ss-lounge",
+  "aspect": "3:2",
+  "variations": 4,
+  "dest": "concepts/slow-station",
+  "prompt": "SLOW STATION (fictional twelve-room boutique hotel at the end of a slow hill train in the Indian Himalayan foothills): warm, unhurried hospitality photography. Stone and timber, wool, brass, enamel, pine forest and mist. Palette: warm cream (#F3EEE4), deep forest green (#12241C, #1F4D3A), peach morning light (#FFB38A), terracotta (#C8402B). Film-like softness, gentle grain, human warmth without showing faces.\n\nA small hotel lounge and dining room in the evening: stone fireplace with a low fire, deep green walls, terracotta and cream textiles, a long wooden table set simply, warm lamps, cosy and quiet, no people.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "ss-train-curve",
+  "aspect": "16:9",
+  "variations": 3,
+  "dest": "concepts/slow-station",
+  "prompt": "SLOW STATION (fictional twelve-room boutique hotel at the end of a slow hill train in the Indian Himalayan foothills): warm, unhurried hospitality photography. Stone and timber, wool, brass, enamel, pine forest and mist. Palette: warm cream (#F3EEE4), deep forest green (#12241C, #1F4D3A), peach morning light (#FFB38A), terracotta (#C8402B). Film-like softness, gentle grain, human warmth without showing faces.\n\nA small vintage narrow-gauge train in deep green and cream rounding a misty mountain curve through pines, soft morning light, generic with no markings.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "ss-detail-key",
+  "aspect": "1:1",
+  "variations": 3,
+  "dest": "concepts/slow-station",
+  "prompt": "SLOW STATION (fictional twelve-room boutique hotel at the end of a slow hill train in the Indian Himalayan foothills): warm, unhurried hospitality photography. Stone and timber, wool, brass, enamel, pine forest and mist. Palette: warm cream (#F3EEE4), deep forest green (#12241C, #1F4D3A), peach morning light (#FFB38A), terracotta (#C8402B). Film-like softness, gentle grain, human warmth without showing faces.\n\nA heavy brass room key with a terracotta leather tag resting on cream linen beside a cup of tea and a sprig of pine, soft window light, shallow depth of field, no writing.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "bg-paper-fibre",
+  "aspect": "1:1",
+  "variations": 3,
+  "dest": "backgrounds",
+  "prompt": "PREBOLA studio world: editorial still-life and set-design photography, medium-format camera, sculptural composition with generous negative space. Palette held strictly to warm putty beige (#EDE6DA), signal red-orange (#FF4A1C), cobalt blue (#2B3DFF), a small accent of lemon yellow (#FFE14D) and soft black. Matte plaster and glossy lacquer surfaces, chrome accents. Hard directional daylight with soft-edged shadows, occasional coloured gel light.\n\nFlat macro texture of handmade putty-beige cotton paper with visible fibres, perfectly even soft lighting, no shadows, seamless-looking.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "bg-leaf-shadow-wall",
+  "aspect": "16:9",
+  "variations": 3,
+  "dest": "backgrounds",
+  "prompt": "PREBOLA studio world: editorial still-life and set-design photography, medium-format camera, sculptural composition with generous negative space. Palette held strictly to warm putty beige (#EDE6DA), signal red-orange (#FF4A1C), cobalt blue (#2B3DFF), a small accent of lemon yellow (#FFE14D) and soft black. Matte plaster and glossy lacquer surfaces, chrome accents. Hard directional daylight with soft-edged shadows, occasional coloured gel light.\n\nA warm putty plaster wall with soft dappled shadows of leaves from afternoon sun, minimal, lots of empty space.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ },
+ {
+  "id": "bg-gel-sweep",
+  "aspect": "16:9",
+  "variations": 3,
+  "dest": "backgrounds",
+  "prompt": "PREBOLA studio world: editorial still-life and set-design photography, medium-format camera, sculptural composition with generous negative space. Palette held strictly to warm putty beige (#EDE6DA), signal red-orange (#FF4A1C), cobalt blue (#2B3DFF), a small accent of lemon yellow (#FFE14D) and soft black. Matte plaster and glossy lacquer surfaces, chrome accents. Hard directional daylight with soft-edged shadows, occasional coloured gel light.\n\nAn empty paper sweep lit by two coloured gel lights, signal red-orange from the left blending into cobalt on the right, smooth photographic gradient, faint grain, no objects.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.\n\nAvoid: text, letters, typography, logo, brand name, watermark, signage, distorted or impossible architecture, warped verticals, melted geometry, asymmetrical product shapes, extra fingers, malformed hands, visible faces in close-up, plastic skin, over-processed HDR, heavy lens flare, generic stock-photo look, clutter."
+ }
+]

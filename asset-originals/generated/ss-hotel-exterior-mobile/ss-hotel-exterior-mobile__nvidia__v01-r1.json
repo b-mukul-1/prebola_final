@@ -1,0 +1,32 @@
+{
+ "slot": "ss-hotel-exterior-mobile",
+ "retouchedFrom": "asset-originals/generated/ss-hotel-exterior-mobile/ss-hotel-exterior-mobile__nvidia__v01.jpg",
+ "operations": [
+  {
+   "op": "median",
+   "rect": [
+    0.3,
+    0.494,
+    0.338,
+    0.524
+   ],
+   "size": 25,
+   "feather": 3,
+   "why": "pseudo-lettering on the small board beside the left window"
+  },
+  {
+   "op": "median",
+   "rect": [
+    0.805,
+    0.44,
+    0.85,
+    0.492
+   ],
+   "size": 25,
+   "feather": 3,
+   "why": "pseudo-lettering on the wall plaque, right edge"
+  }
+ ],
+ "tool": "asset-studio/tools/retouch.js (sharp median/clone/blur with feathered masks)",
+ "date": "2026-12-10T17:12:50.118Z"
+}

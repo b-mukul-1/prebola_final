@@ -1,0 +1,48 @@
+---
+import Wordmark from './Wordmark.astro';
+import Button from './Button.astro';
+import ObjectIcon from './ObjectIcon.astro';
+import Tbc from './Tbc.astro';
+import { NAV, CONTACT, whatsappHref } from '../config/site';
+interface Props { current?: string }
+const path = Astro.props.current ?? Astro.url.pathname;
+const isCurrent = (href: string) => path === href || (href !== '/' && path.startsWith(href));
+const ICONS = { '/work/': 'bag', '/services/': 'bottle', '/real-estate/': 'tower', '/studio/': 'phone' } as const;
+---
+<header class="site-nav" data-nav transition:animate="none">
+  <div class="nav-inner">
+    <Wordmark href="/" size="clamp(24px, 2.2vw, 30px)" class="nav-logo" />
+    <nav class="nav-desktop" aria-label="Main">
+      <ul role="list">
+        {NAV.map(l => (
+          <li><a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}><sup>{l.index}</sup>{l.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <Button label="Talk about your project" href={CONTACT.contactPage} class="nav-cta" />
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-open>
+      <span class="visually-hidden">Open menu</span><i></i><i></i>
+    </button>
+  </div>
+</header>
+
+<div id="site-menu" class="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden data-menu transition:animate="none">
+  <div class="menu-top">
+    <Wordmark href="/" size="26px" o="var(--ink)" />
+    <button class="menu-close" type="button" data-menu-close><span class="visually-hidden">Close menu</span><i></i><i></i></button>
+  </div>
+  <nav aria-label="Main (menu)" class="menu-nav">
+    <ol role="list">
+      <li style="--i:0"><a href="/" aria-current={path === '/' ? 'page' : undefined}><ObjectIcon kind="key" /><span class="menu-idx">00</span><span class="menu-word">Home</span></a></li>
+      {NAV.map((l, i) => (
+        <li style={`--i:${i + 1}`}><a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}><ObjectIcon kind={ICONS[l.href]} /><span class="menu-idx">{l.index}</span><span class="menu-word">{l.label}</span></a></li>
+      ))}
+    </ol>
+  </nav>
+  <div class="menu-foot" style="--i:6">
+    <Button label="Talk about your project" href={CONTACT.contactPage} variant="primary" magnetic={false} />
+    {CONTACT.whatsapp
+      ? <Button label="WhatsApp" href={whatsappHref(CONTACT.whatsapp)} variant="ghost" magnetic={false} />
+      : <span class="menu-wa lbl">WhatsApp <Tbc what="WhatsApp Business number" /></span>}
+  </div>
+</div>

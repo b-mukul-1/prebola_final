@@ -1,0 +1,19 @@
+{
+ "_legend": "verdict = what QA found (PASS / FIX / REGENERATE). resolution = what was done. All alternatives and untouched candidates are kept.",
+ "ccc-hero-bottle":          { "verdict": "FIX", "resolution": "Retouched: pseudo-lettering on both label edges and a face-like foam squiggle removed (median, feathered). r3 selected.", "notes": "" },
+ "ss-room":                  { "verdict": "PASS", "resolution": "Checked at 100%: the teapot mark is a green floral glaze, not text. No change.", "notes": "" },
+ "ss-hotel-exterior":        { "verdict": "FIX", "resolution": "Retouched: lettering on the gable signboard replaced with the board's own colour; frame kept. r3 selected. Hero: interim 2× upscale.", "hero": true },
+ "ss-hotel-exterior-mobile": { "verdict": "FIX", "resolution": "Retouched: lettering on two boards replaced with plain board colour. r3 selected." },
+ "make-set-stairs":          { "verdict": "FIX", "resolution": "Retouched: stray chrome tool on the floor removed (clone + blend). r4 selected." },
+ "grow-billboard-night":     { "verdict": "REGENERATE", "resolution": "Regenerated with a no-signage brief (v04), then a photographic depth-of-field blur on the shopfront band to soften residual shop signs; billboard kept sharp. r2 selected." },
+ "grow-thermal-market":      { "verdict": "REGENERATE", "resolution": "Regenerated with a no-signboards brief; v04 selected (no lettered stall signs)." },
+ "ss-train-curve":           { "verdict": "REGENERATE", "resolution": "Regenerated with plain unlettered carriages; v03 selected." },
+ "re-material-board":        { "verdict": "REGENERATE", "resolution": "Regenerated as a pure flat-lay on linen (old pick had a street scene behind the samples); v03 selected." },
+ "make-product-splash":      { "verdict": "REGENERATE", "resolution": "Regenerated with one bottle, one plinth, no props (old pick had random AI clutter); v04 selected." },
+ "home-lookdev-lacquer":     { "verdict": "FIX", "resolution": "Marked INTERNAL: removed from public/assets; web copies live in asset-studio/internal-refs only. Lighting reference for the 3D artist." },
+ "home-hero-backdrop":       { "verdict": "FIX", "resolution": "Replaced by CSS .bg-putty-daylight (public/assets/backgrounds/prebola-backgrounds.css). Image retired, original kept." },
+ "bg-gel-sweep":             { "verdict": "FIX", "resolution": "Replaced by CSS .bg-gel-wash (signal → cobalt, grain). Image retired, original kept." },
+ "home-studio-wide":         { "verdict": "PASS", "resolution": "Hero check at 1440 CSS px: composition and colour pass; native width suffices at 1×. Interim 2× upscale for retina; AI upscale recommended before launch.", "hero": true },
+ "nm-hero-cliff":            { "verdict": "PASS", "resolution": "Hero check at 1440 CSS px: passes; native is 7% short at 1×. Interim 2× upscale; AI upscale recommended before launch.", "hero": true },
+ "re-tower-golden-hour":     { "verdict": "PASS", "resolution": "Hero check at ~720 CSS px (half column): passes at 1×. Interim 2× upscale for retina; AI upscale recommended before launch.", "hero": true }
+}

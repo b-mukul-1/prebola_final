@@ -1,0 +1,181 @@
+---
+// "01 — What we do · Four verbs. One agency." (3B Home) · identities H-14…H-17 · mobile: swipe strip (Stage 4 mobile plan §2)
+import Picture from '../components/Picture.astro';
+import Sticker from '../components/Sticker.astro';
+import Spark from '../components/Spark.astro';
+import Tbc from '../components/Tbc.astro';
+const tags = (list: string[]) => list;
+---
+<section class="verbs sec" id="what-we-do" aria-labelledby="verbs-h">
+  <div class="wrap verbs-head">
+    <p class="lbl">01 — What we do</p>
+    <h2 class="dxl" id="verbs-h">Four verbs. <span class="it">One</span> agency.</h2>
+    <div class="verbs-sub">
+      <p class="lead">Pick one. Or all four.</p>
+      <a class="lbl verbs-all" href="/services/">All services →</a>
+    </div>
+  </div>
+
+  <div class="verbs-track" data-verbs-track tabindex="0" role="region" aria-label="Four verbs: think, make, build, grow">
+    <!-- THINK -->
+    <article class="verb verb--think bg-lemon" aria-labelledby="v-think" data-verb="think">
+      <div class="verb-text">
+        <span class="big-num verb-num" aria-hidden="true">01</span>
+        <h3 class="verb-word" id="v-think">THINK</h3>
+        <p class="lead verb-line">Strategy before pixels. We find what makes you worth wanting.</p>
+        <ul class="verb-tags" role="list">{tags(['Digital marketing strategy', 'Brand strategy', 'Creative direction']).map(t => <li class="chip">{t}</li>)}</ul>
+      </div>
+      <div class="verb-art think-art" data-think-lens data-cursor="view" data-cursor-label="Look">
+        <Picture id="think-exploded-system" slot="HALF" alt="Every PREBOLA object taken apart and laid out from above, on lemon" grain={false} class="think-under" />
+        <div class="think-over" data-lens-layer aria-hidden="true"><Picture id="think-strategy-wall" slot="HALF" decorative grain={false} /></div>
+        <span class="think-hint lbl" aria-hidden="true">Move to look underneath</span>
+        <Sticker annotates="the strategy wall revealed by the lens" rotate={-5} class="think-sticker">The plan before the make</Sticker>
+      </div>
+    </article>
+
+    <!-- MAKE -->
+    <article class="verb verb--make bg-signal" aria-labelledby="v-make" data-verb="make">
+      <div class="verb-text">
+        <span class="big-num verb-num" aria-hidden="true">02</span>
+        <h3 class="verb-word" id="v-make">MAKE</h3>
+        <p class="lead verb-line">Identities, campaigns and content you can see, hold and share.</p>
+        <ul class="verb-tags" role="list">{tags(['Brand identity', 'Campaign production', 'Social content']).map(t => <li class="chip">{t}</li>)}<li class="chip">Video <Tbc what="video production capability" /></li></ul>
+      </div>
+      <div class="verb-art make-art" data-make-tilt>
+        <div class="make-print"><Picture id="home-abstract-campaign" slot="WIDE" alt="Torn signal and cobalt paper with a chrome sphere: an abstract campaign set" grain={true} /></div>
+        <div class="make-bottle"><Picture id="make-bottle-signal" slot="THIRD" alt="The cobalt PREBOLA bottle on a signal plinth" grain={false} /></div>
+        <span class="spark make-spark" aria-hidden="true"></span>
+      </div>
+    </article>
+
+    <!-- BUILD -->
+    <article class="verb verb--build bg-cobalt" aria-labelledby="v-build" data-verb="build">
+      <div class="verb-text">
+        <span class="big-num verb-num" aria-hidden="true">03</span>
+        <h3 class="verb-word" id="v-build">BUILD</h3>
+        <p class="lead verb-line">Websites and landing pages that feel like places, not pamphlets.</p>
+        <ul class="verb-tags" role="list">{tags(['Websites', 'Landing pages']).map(t => <li class="chip">{t}</li>)}<li class="chip">3D &amp; interactive <Tbc what="3D capability in-house or partner" /></li></ul>
+      </div>
+      <div class="verb-art build-art" data-build>
+        <div class="browser" aria-hidden="true">
+          <div class="browser-bar"><i></i><i></i><i></i><span class="lbl">yourbrand.com</span></div>
+          <div class="browser-body">
+            <span class="bb bb-nav"></span>
+            <span class="bb bb-hero"><Picture id="build-device-desk" slot="HALF" decorative grain={false} /></span>
+            <span class="bb bb-h1"></span><span class="bb bb-p"></span><span class="bb bb-btn"></span>
+            <span class="bb bb-c1"></span><span class="bb bb-c2"></span><span class="bb bb-c3"></span>
+          </div>
+        </div>
+        <div class="build-phone"><Picture id="build-phone-cobalt" slot="THIRD" alt="The chrome PREBOLA phone, partly taken apart, on cobalt" grain={false} /></div>
+      </div>
+    </article>
+
+    <!-- GROW (HEAT) -->
+    <article class="verb verb--grow bg-night" aria-labelledby="v-grow" data-verb="grow" data-world="heat">
+      <canvas class="grow-heat" data-heat aria-hidden="true"></canvas>
+      <div class="verb-text">
+        <span class="big-num verb-num" aria-hidden="true">04</span>
+        <h3 class="verb-word grow-word" id="v-grow" data-heat-word>GROW</h3>
+        <p class="lead verb-line">Attention, turned into customers. Measured honestly.</p>
+        <ul class="verb-tags" role="list">{tags(['Performance & paid', 'Social media', 'SEO']).map(t => <li class="chip">{t}</li>)}<li class="chip">Automation &amp; CRO <Tbc what="automation and CRO capability" /></li></ul>
+        <div class="heat-scale" aria-hidden="true"><div class="hs-bar"></div><span class="hs-needle" data-heat-needle></span><div class="hs-labels lbl"><span>Cold</span><span>Noticed</span><span>Wanted</span></div></div>
+      </div>
+      <div class="verb-art grow-art">
+        <div class="grow-cam"><Picture id="grow-thermal-market" slot="WIDE" alt="A thermal view of a busy night market: crowds as heat signatures" grain={false} /><span class="lbl grow-rec" aria-hidden="true">● Attention map</span></div>
+        <div class="grow-bag"><Picture id="grow-bag-heat" slot="THIRD" alt="The signal PREBOLA bag under hot, ember light" grain={false} /></div>
+      </div>
+    </article>
+  </div>
+  <p class="wrap lbl verbs-swipe" aria-hidden="true"><Spark size={12} /> Swipe the verbs</p>
+</section>
+
+<style>
+  .verbs-head { display: grid; gap: 18px; margin-bottom: clamp(40px, 5vw, 72px); }
+  .verbs-head h2 { max-width: 11ch; }
+  .verbs-sub { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; }
+  .verbs-all { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; border-bottom: 2px solid; }
+  .verbs-track { display: grid; gap: clamp(16px, 2vw, 24px); padding-inline: var(--m); max-width: calc(var(--content-max) + 2 * var(--m)); margin-inline: auto; }
+  .verb { position: relative; overflow: hidden; border-radius: clamp(20px, 2.4vw, 32px); display: grid; gap: 32px; padding: clamp(24px, 4vw, 64px); min-height: clamp(560px, 46vw, 720px); align-items: center; isolation: isolate; }
+  @media (min-width: 1024px) { .verb { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } .verb:nth-child(even) .verb-text { order: 2; } }
+  .verb-text { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 18px; }
+  .verb-num { font-size: clamp(80px, 8vw, 132px); color: transparent; -webkit-text-stroke: 2px var(--vstroke, var(--ink)); }
+  .verb--build, .verb--grow { --vstroke: var(--putty); }
+  .verb-word { font-family: var(--f-display); font-weight: 800; font-size: clamp(56px, 7.4vw, 108px); line-height: .86; letter-spacing: -0.05em; margin: -.1em 0 0; }
+  .verb-line { max-width: 28ch; }
+  .verb-tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 6px 0 0; }
+  .verb-tags .chip { min-height: 36px; font-size: 11px; padding: 6px 14px; }
+  .verb-art { position: relative; z-index: 1; min-height: clamp(320px, 32vw, 560px); }
+  .verb-art :global(.pic) { background: transparent; }
+  /* baked render backgrounds feather into the tile, never a hard box */
+  .make-bottle :global(.pic), .build-phone :global(.pic), .grow-bag :global(.pic) { -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%); mask-image: radial-gradient(closest-side, #000 62%, transparent 100%); }
+
+  /* THINK — x-ray lens */
+  .think-art { border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 4.2; max-height: 600px; justify-self: center; width: min(100%, 560px); border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); }
+  .think-art :global(.pic), .think-art :global(img), .think-art :global(picture) { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .think-over { position: absolute; inset: 0; clip-path: circle(var(--r, 0px) at var(--lx, 50%) var(--ly, 50%)); transition: clip-path 60ms linear; }
+  .think-over::after { content: ""; position: absolute; inset: 0; background: url('/assets/textures/blueprint-grid-2048.webp') center / 320px; mix-blend-mode: multiply; opacity: .7; }
+  .think-hint { position: absolute; left: 16px; bottom: 16px; background: var(--ink); color: var(--lemon); padding: 5px 10px; border-radius: var(--pill); }
+  .think-art :global(.think-sticker) { position: absolute; right: 14px; top: 16px; z-index: 3; }
+
+  /* MAKE — tilting print + bottle */
+  .make-art { perspective: 1200px; display: grid; place-items: center; }
+  .make-print { width: min(84%, 600px); justify-self: start; transform: rotate(-3deg); transform-style: preserve-3d; border: 2px solid var(--ink); box-shadow: 10px 10px 0 var(--ink); border-radius: 18px; overflow: hidden; background: var(--paper); transition: box-shadow .3s; will-change: transform; }
+  .make-bottle { position: absolute; width: clamp(160px, 16vw, 270px); right: -2%; bottom: -10%; transform: rotate(6deg); will-change: transform; }
+  .make-bottle :global(img) { mix-blend-mode: multiply; }
+  .make-spark { position: absolute; width: 56px; height: 56px; left: 6%; top: 4%; background: var(--lemon); }
+
+  /* BUILD — browser assembles */
+  .build-art { display: grid; place-items: center; }
+  .browser { width: min(100%, 620px); background: var(--paper); color: var(--ink); border: 2px solid var(--ink); border-radius: 18px; overflow: hidden; box-shadow: 10px 10px 0 var(--ink); }
+  .browser-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 2px solid var(--ink); background: var(--putty); }
+  .browser-bar i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--ink); }
+  .browser-bar .lbl { margin-left: 10px; font-size: 11px; opacity: .7; }
+  .browser-body { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 14px; gap: 10px; padding: 18px; }
+  .bb { border-radius: 6px; border: 2px dashed var(--cobalt); background: transparent; transition: background .5s var(--ease-out), border-color .5s, transform .6s var(--ease-back); transition-delay: calc(var(--d, 0) * 70ms); overflow: hidden; position: relative; }
+  .bb-nav { grid-column: 1 / -1; grid-row: span 1; }
+  .bb-hero { grid-column: 1 / -1; grid-row: span 12; }
+  .bb-hero :global(.pic) { position: absolute; inset: 0; opacity: 0; transition: opacity .6s .35s; }
+  .bb-hero :global(img), .bb-hero :global(picture) { height: 100%; }
+  .bb-h1 { grid-column: 1 / 5; grid-row: span 2; } .bb-p { grid-column: 1 / 4; } .bb-btn { grid-column: 5 / 7; grid-row: span 2; border-radius: 999px; }
+  .bb-c1, .bb-c2, .bb-c3 { grid-column: span 2; grid-row: span 4; }
+  .build-art.is-built .bb { border-style: solid; border-color: transparent; }
+  .build-art.is-built .bb-nav { background: var(--ink); --d: 0; } .build-art.is-built .bb-hero { background: var(--putty-2); --d: 1; } .build-art.is-built .bb-hero :global(.pic) { opacity: 1; }
+  .build-art.is-built .bb-h1 { background: var(--ink); --d: 2; } .build-art.is-built .bb-p { background: var(--putty-2); --d: 3; } .build-art.is-built .bb-btn { background: var(--signal); --d: 4; }
+  .build-art.is-built .bb-c1 { background: var(--lemon); --d: 5; } .build-art.is-built .bb-c2 { background: var(--signal); --d: 6; } .build-art.is-built .bb-c3 { background: var(--cobalt); --d: 7; }
+  .build-phone { position: absolute; width: clamp(150px, 15vw, 250px); left: -6%; bottom: -16%; transform: rotate(-7deg); }
+  .build-phone :global(img) { border-radius: 16px; }
+
+  /* GROW — HEAT inside this tile only */
+  .verb--grow { color: var(--white-hot); }
+  .grow-heat { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+  .grow-word { color: var(--cold); transition: color .2s; text-shadow: 0 0 0 transparent; }
+  .heat-scale { position: relative; margin-top: 14px; max-width: 360px; }
+  .hs-bar { height: 10px; border-radius: 99px; background: linear-gradient(90deg, var(--cold), #5B6B78 22%, var(--ember) 52%, var(--flame) 70%, var(--hot) 86%, var(--white-hot)); }
+  .hs-needle { position: absolute; top: -6px; left: var(--heat, 0px); width: 4px; height: 22px; background: var(--white-hot); border-radius: 2px; box-shadow: 0 0 0 2px var(--night); transition: left .12s linear; }
+  :global(.grow-static) { background: radial-gradient(60% 70% at 70% 40%, var(--flame), var(--ember) 30%, var(--cold) 70%, var(--night)) !important; }
+  .hs-labels { display: flex; justify-content: space-between; margin-top: 10px; color: rgb(255 246 229 / .75); }
+  .grow-art { display: grid; place-items: center; }
+  .grow-cam { width: min(100%, 640px); border-radius: 18px; overflow: hidden; border: 2px solid rgb(255 246 229 / .5); position: relative; mix-blend-mode: screen; }
+  .grow-rec { position: absolute; left: 12px; top: 12px; color: var(--hot); background: rgb(11 10 10 / .6); padding: 4px 10px; border-radius: 99px; }
+  .grow-bag { position: absolute; width: clamp(160px, 16vw, 260px); right: -4%; bottom: -18%; }
+  .grow-bag :global(img) { mix-blend-mode: normal; }
+
+  .verbs-swipe { display: none; margin-top: 14px; align-items: center; gap: 8px; }
+  @media (max-width: 1023px) {
+    .verbs-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-inline: var(--m); scroll-padding-inline: var(--m); scrollbar-width: none; overscroll-behavior-x: contain; }
+    .verbs-track::-webkit-scrollbar { display: none; }
+    .verb { flex: 0 0 86vw; max-width: 560px; scroll-snap-align: start; min-height: 0; grid-template-rows: auto 1fr; align-content: start; }
+    .verb-art { min-height: 0; order: -1; height: 64vw; max-height: 400px; }
+    .think-art { width: 100%; aspect-ratio: auto; height: 64vw; max-height: 400px; box-shadow: 5px 5px 0 var(--ink); }
+    .build-art { height: auto; max-height: none; }
+    .browser-body { grid-auto-rows: 9px; gap: 7px; padding: 12px; }
+    .bb-hero { grid-row: span 11; }
+    .build-phone { display: none; }
+    .heat-scale { max-width: 100%; }
+    .verb-word { font-size: clamp(56px, 15vw, 96px); }
+    .verb-num { display: none; }
+    .verbs-swipe { display: flex; }
+    .make-print, .browser, .grow-cam { box-shadow: 5px 5px 0 var(--ink); }
+    .heat-scale { margin-top: 4px; }
+  }
+</style>

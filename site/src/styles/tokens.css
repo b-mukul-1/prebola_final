@@ -1,0 +1,43 @@
+/* PREBOLA tokens — values copied verbatim from the approved 3B design system (design/stage-3b-canvas/prebola.css, STAGE_3B_DESIGN_SYSTEM.md §2–4).
+   Do not add colours here. New colours require a design decision. */
+@layer tokens {
+  :root {
+    /* core */
+    --putty: #EDE6DA; --paper: #F7F3EC; --putty-2: #E0D6C5; --clay: #CDBFA8;
+    --ink: #121212; --ink-2: #2A2723; --muted: #4F4941;
+    --signal: #FF4A1C; --signal-ink: #C2320B; --cobalt: #2B3DFF; --cobalt-ink: #1E2DCC; --lemon: #FFE14D;
+    /* HEAT sub-palette — GROW and performance sections only */
+    --night: #0B0A0A; --cold: #2E3A46; --ember: #E8341C; --flame: #FF7A00; --hot: #FFD23F; --white-hot: #FFF6E5;
+
+    /* type families */
+    --f-display: 'Syne', 'Syne Fallback', sans-serif;
+    --f-serif: 'Instrument Serif', 'Instrument Serif Fallback', serif;
+    --f-body: 'Manrope', 'Manrope Fallback', sans-serif;
+    --f-mono: 'DM Mono', ui-monospace, monospace;
+
+    /* spacing scale (px): 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 140 · 200 */
+    --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 140px; --s-11: 200px;
+    /* section padding: 140 desktop / 72 mobile, fluid between */
+    --sec: clamp(72px, calc(72px + 68 * (100vw - 390px) / 1050), 140px);
+    --sec-loud: clamp(96px, calc(96px + 104 * (100vw - 390px) / 1050), 200px);
+
+    /* grid: mobile 4 · 16 · 20  → tablet 8 · 20 · 32 → desktop 12 · 24 · 56 (content max 1600) */
+    --cols: 4; --gut: 16px; --m: 20px; --content-max: 1600px;
+
+    /* shape and motion */
+    --radius: 16px; --radius-s: 10px; --pill: 999px; --line: 2px;
+    --ease-out: cubic-bezier(.16, 1, .3, 1); --ease-back: cubic-bezier(.34, 1.56, .64, 1);
+    --dur-micro: 120ms; --dur-ui: 280ms;
+    --focus: 0 0 0 3px var(--paper), 0 0 0 6px var(--cobalt);
+  }
+  @media (min-width: 600px)  { :root { --cols: 8;  --gut: 20px; --m: 32px; } }
+  @media (min-width: 1024px) { :root { --cols: 12; --gut: 24px; --m: 56px; } }
+
+  /* Six visual worlds — scoped palettes. Pages switch world with data-world, never with one-off colours. */
+  [data-world="prebola"]      { --w-1: var(--putty);  --w-2: var(--signal); --w-3: var(--cobalt); --w-4: var(--lemon); --w-ink: var(--ink); }
+  [data-world="heat"]         { --w-1: var(--night);  --w-2: var(--ember);  --w-3: var(--flame);  --w-4: var(--hot);   --w-ink: var(--white-hot); }
+  [data-world="realestate"]   { --w-1: #D9C3A0;       --w-2: #8A6A4A;       --w-3: #5B6B5A;       --w-4: var(--putty); --w-ink: #22262B; }
+  [data-world="ninemonsoons"] { --w-1: #0A3440;       --w-2: #0F4C5C;       --w-3: #A9B7BD;       --w-4: #FFB547;      --w-ink: #EEF2F1; }
+  [data-world="coldcutchai"]  { --w-1: #FFF4E2;       --w-2: #FF7A1A;       --w-3: #CDEBFF;       --w-4: #3E7B3A;      --w-ink: #5A2E1A; }
+  [data-world="slowstation"]  { --w-1: #F3EEE4;       --w-2: #1F4D3A;       --w-3: #FFB38A;       --w-4: #C8402B;      --w-ink: #12241C; }
+}

@@ -1,0 +1,436 @@
+---
+// M0 — Design-system specimen. Everything here is a real component or token, not a drawing of one.
+import Button from '../components/Button.astro';
+import Chip from '../components/Chip.astro';
+import Spark from '../components/Spark.astro';
+import Sticker from '../components/Sticker.astro';
+import Burst from '../components/Burst.astro';
+import Stamp from '../components/Stamp.astro';
+import Squiggle from '../components/Squiggle.astro';
+import Ring from '../components/Ring.astro';
+import Arrow from '../components/Arrow.astro';
+import Wordmark from '../components/Wordmark.astro';
+import ConceptLabel from '../components/ConceptLabel.astro';
+import ConceptStamp from '../components/ConceptStamp.astro';
+import Picture from '../components/Picture.astro';
+import slotData from '../data/slots.generated.json';
+import data from '../data/assets.generated.json';
+
+// WCAG contrast, computed at build time from the tokens
+const hex = (h: string) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(c => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+const lum = (h: string) => { const [r, g, b] = hex(h); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+const ratio = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+const grade = (r: number) => (r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : r >= 3 ? 'AA large' : 'decor only');
+
+const CORE = [
+  ['putty', '#EDE6DA', 'Primary ground · ~55%'], ['ink', '#121212', 'Type, dark sections · ~25%'], ['signal', '#FF4A1C', 'CTAs, key words · ~10%'],
+  ['cobalt', '#2B3DFF', 'Concept labels, links · ~7%'], ['lemon', '#FFE14D', 'Spark accent · ~3%'], ['paper', '#F7F3EC', 'Raised surfaces'],
+  ['putty-2', '#E0D6C5', 'Rules, plinth tops'], ['signal-ink', '#C2320B', 'Signal text < 24 px'], ['cobalt-ink', '#1E2DCC', 'Pressed / darker'],
+];
+const HEAT = [['night', '#0B0A0A'], ['cold', '#2E3A46'], ['ember', '#E8341C'], ['flame', '#FF7A00'], ['hot', '#FFD23F'], ['white-hot', '#FFF6E5']];
+const WORLDS = [
+  ['prebola', 'PREBOLA studio', ['#EDE6DA', '#FF4A1C', '#2B3DFF', '#FFE14D', '#121212']],
+  ['heat', 'HEAT · GROW', ['#0B0A0A', '#2E3A46', '#E8341C', '#FF7A00', '#FFD23F', '#FFF6E5']],
+  ['realestate', 'Real estate', ['#D9C3A0', '#8A6A4A', '#5B6B5A', '#EDE6DA', '#22262B']],
+  ['ninemonsoons', 'NINE MONSOONS · fictional', ['#0A3440', '#0F4C5C', '#A9B7BD', '#EEF2F1', '#FFB547']],
+  ['coldcutchai', 'COLD CUT CHAI · fictional', ['#5A2E1A', '#FFF4E2', '#FF7A1A', '#CDEBFF', '#3E7B3A']],
+  ['slowstation', 'SLOW STATION · fictional', ['#F3EEE4', '#12241C', '#1F4D3A', '#FFB38A', '#C8402B']],
+] as const;
+const PAIRS = [['ink on putty', '#121212', '#EDE6DA'], ['putty on ink', '#EDE6DA', '#121212'], ['signal-ink on putty', '#C2320B', '#EDE6DA'], ['signal on putty', '#FF4A1C', '#EDE6DA'], ['putty on cobalt', '#EDE6DA', '#2B3DFF'], ['ink on lemon', '#121212', '#FFE14D'], ['ink on signal', '#121212', '#FF4A1C'], ['white-hot on night', '#FFF6E5', '#0B0A0A']];
+
+const TYPE = [
+  ['dxxl', 'display-xxl', 'Syne 800', '76 → 200', 'Hero words'],
+  ['dxl', 'display-xl', 'Syne 800', '56 → 140', 'Section openers, verbs'],
+  ['dl', 'display-l', 'Syne 800', '44 → 88', 'Page titles'],
+  ['hd', 'heading', 'Syne 700', '30 → 44', 'Sub-sections'],
+  ['tt', 'title', 'Syne 700', '22 → 26', 'Item titles'],
+  ['lead', 'lead', 'Manrope 500', '19 → 24', 'Intros'],
+  ['body', 'body', 'Manrope 400', '16 → 17', 'Paragraphs, max 64ch'],
+  ['lbl', 'label', 'DM Mono 500', '12 → 13', 'Object labels, eyebrows'],
+];
+const SPACE = [4, 8, 12, 16, 24, 32, 48, 64, 96, 140, 200];
+const S = slotData.slots as Record<string, any>;
+const prod = data.mode === 'production';
+---
+<main id="main" class="spec">
+
+  <!-- ===== cover ===== -->
+  <header class="cover">
+    <div class="wrap">
+      <div class="cover-top">
+        <Wordmark size="clamp(26px, 3vw, 34px)" />
+        <p class="lbl readout" data-readout aria-live="polite">viewport — · grid —</p>
+      </div>
+      <h1 class="dxxl cover-title">Design<br /><span class="it">system</span><span class="sig">.</span></h1>
+      <p class="hd cover-sub">Specimen <span class="lbl cover-m0">M0 · for review</span></p>
+      <div class="cover-meta">
+        <p class="lead">Stage 5 · M0. Every colour, size and component on this page is the approved 3B system, rebuilt as real code. Nothing new was designed.</p>
+        <div class="cover-stickers">
+          <Sticker annotates="the source of every value on this page" rotate={-4}>Values: 3B, verbatim</Sticker>
+          <Stamp text="M0 · FOR REVIEW · STAGE 5 · PREBOLA · " rotate={12} class="cover-stamp" />
+        </div>
+      </div>
+    </div>
+    <span class="cut cut--circle cover-sun" style="--c: var(--signal)" aria-hidden="true"></span>
+  </header>
+
+  <!-- ===== 01 colour ===== -->
+  <section class="sec bg-paper" aria-labelledby="h-colour">
+    <div class="wrap">
+      <div class="sec-head"><span class="big-num" aria-hidden="true">01</span><h2 class="dl" id="h-colour">Colour</h2></div>
+      <ul class="swatches" role="list">
+        {CORE.map(([n, h, use]) => (
+          <li class="sw" style={`--c:${h}`}>
+            <span class="sw-chip" style={`color:${lum(h) > 0.4 ? '#121212' : '#EDE6DA'}`}><span class="lbl">{n}</span></span>
+            <span class="lbl">{h}</span><span class="small c-muted">{use}</span>
+          </li>
+        ))}
+      </ul>
+      <div class="heat bg-night">
+        <p class="lbl" style="color:var(--hot)">HEAT sub-palette · GROW and performance sections only</p>
+        <div class="heat-strip">{HEAT.map(([n, h]) => <span style={`--c:${h}`}><span class="lbl">{n}<br />{h}</span></span>)}</div>
+      </div>
+      <h3 class="hd sub">Six worlds, one studio</h3>
+      <ul class="worlds" role="list">
+        {WORLDS.map(([key, name, cols]) => (
+          <li data-world={key} class="world">
+            <span class="lbl">{name}</span>
+            <span class="world-cols">{cols.map(c => <i style={`background:${c}`} title={c}></i>)}</span>
+            <code class="lbl c-muted">data-world="{key}"</code>
+          </li>
+        ))}
+      </ul>
+      <h3 class="hd sub">Contrast, computed from the tokens</h3>
+      <ul class="pairs" role="list">
+        {PAIRS.map(([n, fg, bg]) => { const r = ratio(fg, bg); return (
+          <li style={`background:${bg};color:${fg}`}><span class="tt">Aa</span><span class="lbl">{n}</span><span class="lbl">{r.toFixed(2)} · {grade(r)}</span></li>
+        ); })}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 02 typography ===== -->
+  <section class="sec" aria-labelledby="h-type">
+    <div class="wrap">
+      <div class="sec-head"><span class="big-num" aria-hidden="true">02</span><h2 class="dl" id="h-type">Type</h2></div>
+      <p class="lead type-intro">Syne for display, <span class="it">Instrument Serif</span> for single accent words, Manrope for reading, DM Mono for labels. All sizes scale fluidly between the approved 390 px and 1440 px values.</p>
+      <ol class="type-list" role="list">
+        {TYPE.map(([cls, name, font, size, use]) => (
+          <li class="type-row">
+            <div class="type-meta"><span class="lbl">{name}</span><span class="small c-muted">{font} · {size} px · {use}</span><span class="lbl c-sig" data-measure={cls}>— px</span></div>
+            <div class="type-sample">
+              {cls === 'dxxl' && <p class="dxxl">Built<br /><span class="it">to be</span> <span class="it c-signal">wanted.</span></p>}
+              {cls === 'dxl' && <p class="dxl">THINK · <span class="ol">MAKE</span></p>}
+              {cls === 'dl' && <p class="dl">From site plan to <span class="it">site visit.</span></p>}
+              {cls === 'hd' && <p class="hd">Four verbs. One agency.</p>}
+              {cls === 'tt' && <p class="tt">Three brands that don't exist. Yet.</p>}
+              {cls === 'lead' && <p class="lead">We make brands, products and places wanted, then turn that want into visits, bookings and sales.</p>}
+              {cls === 'body' && <p class="body">Body copy stays at 16–17 px with a 64-character measure, so long reading is comfortable on every screen. It never drops below 16 px on mobile, and it is never set over busy imagery.</p>}
+              {cls === 'lbl' && <p class="lbl">Object label · 01 · Concept · Not for sale</p>}
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <h3 class="hd sub">The type kit</h3>
+      <div class="kit">
+        <div class="kit-cell"><span class="lbl c-muted">1 · Mixed line</span><p class="dl">Built <span class="it">to be</span> WANTED.</p></div>
+        <div class="kit-cell"><span class="lbl c-muted">2 · Outline + fill</span><p class="dl">FIND <span class="ol">SHOP</span> BOOK</p></div>
+        <div class="kit-cell"><span class="lbl c-muted">4 · Tilt (one per view)</span><p class="dl">Chai, but <span class="tilt-l c-signal">cold.</span></p></div>
+        <div class="kit-cell"><span class="lbl c-muted">7 · Text on a path</span><Stamp text="CONCEPT · NOT FOR SALE · CONCEPT · " rotate={-8} /></div>
+        <div class="kit-cell kit-nums"><span class="lbl c-muted">Oversized outline numbers</span><p><span class="big-num">01</span><span class="big-num" style="--stroke: var(--signal)">02</span></p></div>
+        <div class="kit-cell"><span class="lbl c-muted">8 · Hover swap (motion in M1)</span><p class="dl">wanted → <span class="it">loved</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 03 grid & spacing ===== -->
+  <section class="sec bg-ink" aria-labelledby="h-grid">
+    <div class="wrap">
+      <div class="sec-head"><span class="big-num" aria-hidden="true">03</span><h2 class="dl" id="h-grid">Grid</h2></div>
+      <p class="lead">12 columns · 24 gutter · 56 margin on desktop, 8 · 20 · 32 on tablet, 4 · 16 · 20 on mobile. Content stops at 1600 px.</p>
+      <p class="lbl grid-readout" data-grid-readout>—</p>
+      <div class="grid-demo" aria-hidden="true">
+        <div class="grid cols">{Array.from({ length: 12 }, (_, i) => <span class={`col c${i + 1}`}><b class="lbl">{i + 1}</b></span>)}</div>
+        <div class="grid spans">
+          <span class="d-8 t-8 sp sp-a"><b class="lbl">WIDE · 8 of 12</b></span><span class="d-4 t-4 sp sp-b"><b class="lbl">THIRD · 4</b></span>
+          <span class="d-6 t-4 sp sp-c"><b class="lbl">HALF · 6</b></span><span class="d-6 t-4 sp sp-d"><b class="lbl">HALF · 6</b></span>
+          <span class="d-4 portrait-cap sp sp-e"><b class="lbl">Portrait · max 6 of 8 on tablet</b></span>
+        </div>
+      </div>
+      <h3 class="hd sub">Spacing scale</h3>
+      <ul class="space" role="list">{SPACE.map(px => <li><span class="bar" style={`width:${px}px`}></span><span class="lbl">{px}</span></li>)}</ul>
+    </div>
+  </section>
+
+  <!-- ===== 04 buttons & chips ===== -->
+  <section class="sec" aria-labelledby="h-ui">
+    <div class="wrap">
+      <div class="sec-head"><span class="big-num" aria-hidden="true">04</span><h2 class="dl" id="h-ui">Buttons <span class="it">&amp;</span> chips</h2></div>
+      <div class="ui-grid">
+        <div class="ui-panel">
+          <span class="lbl c-muted">On putty</span>
+          <div class="cluster"><Button label="Talk about your project" /><Button label="See the work" variant="signal" /><Button label="How we work" variant="ghost" /></div>
+          <p class="small c-muted">Hover: magnetic pull ≤ 12 px, arrow-dot turns 45°. Press: scale 0.97. Keyboard focus: cobalt ring. Min height 56 px (52 on mobile).</p>
+        </div>
+        <div class="ui-panel bg-ink">
+          <span class="lbl" style="color:var(--lemon)">On ink and cobalt</span>
+          <div class="cluster"><Button label="Start a project" variant="lemon" /><Button label="WhatsApp" variant="ghost" /><Button label="Read more" variant="putty" /></div>
+        </div>
+        <div class="ui-panel">
+          <span class="lbl c-muted">Chips · industry switcher, filters, form choices</span>
+          <div class="cluster" role="group" aria-label="Industry (demo)">
+            <Chip label="Real estate" pressed group="ind" /><Chip label="D2C" group="ind" /><Chip label="Hospitality" group="ind" /><Chip label="Fintech" group="ind" />
+            <Arrow annotates="the selected chip state" direction="left" class="ui-arrow" />
+          </div>
+        </div>
+        <div class="ui-panel bg-cobalt">
+          <span class="lbl">Chips on cobalt</span>
+          <div class="cluster" role="group" aria-label="Budget (demo)"><Chip label="Launch" group="b" /><Chip label="Always-on" pressed group="b" /><Chip label="Not sure yet" group="b" /></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 05 labels ===== -->
+  <section class="sec bg-paper" aria-labelledby="h-labels">
+    <div class="wrap">
+      <div class="sec-head"><span class="big-num" aria-hidden="true">05</span><h2 class="dl" id="h-labels">Labels</h2></div>
+      <p class="lead">Concept labels are permanent on every concept page, word for word as approved. The concept layout refuses to build without them.</p>
+      <div class="labels">
+        <ConceptLabel concept="nine-monsoons" />
+        <ConceptLabel concept="cold-cut-chai" />
+        <ConceptLabel concept="slow-station" />
+      </div>
+      <div class="cluster label-row">
+        <ConceptStamp concept="nine-monsoons" tone="#0F4C5C" />
+        <ConceptStamp concept="cold-cut-chai" tone="#C2320B" />
+        <ConceptStamp concept="slow-station" tone="#1F4D3A" />
+        <div class="stack" style="--gap:12px">
+          <span class="lbl">Eyebrow label · 02 Services</span>
+          <span>Response time <span class="tbc">TBC</span></span>
+          <span class="small c-muted"><span class="tbc">TBC</span> = a fact PREBOLA must confirm. Visible in development builds, blocked in production.</span>
+        </div>
+        <span class="rot-label">Side label · Real estate</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 06 graphic kit ===== -->
+  <section class="sec bg-lemon kit-sec" aria-labelledby="h-kit">
+    <div class="wrap">
+      <div class="sec-head"><span class="big-num" aria-hidden="true">06</span><h2 class="dl" id="h-kit">Graphic <span class="it">kit</span></h2></div>
+      <p class="lead">The golden rule: every element <Squiggle>annotates</Squiggle> something. Stickers, bursts and arrows will not build without saying what they point at.</p>
+      <div class="kit-board">
+        <div class="kb kb-stickers">
+          <Sticker annotates="real estate expertise" rotate={-4}>Real estate? We speak it fluently.</Sticker>
+          <Sticker annotates="honesty rule" tone="putty" rotate={3}>No borrowed logos.</Sticker>
+          <Sticker annotates="concept work" tone="signal" rotate={-2}>Fictional, on purpose</Sticker>
+          <Sticker annotates="booking CTA" tone="cobalt" rotate={5}>Book a site visit</Sticker>
+        </div>
+        <div class="kb kb-bursts">
+          <Burst annotates="new section">New</Burst>
+          <Burst annotates="launch offer" tone="signal" rotate={-10}>Founding client</Burst>
+          <Burst annotates="concept" tone="cobalt" rotate={14}>Concept</Burst>
+        </div>
+        <div class="kb kb-sparks"><Spark tone="ink" size={32} /><Spark tone="signal" size={52} /><Spark tone="cobalt" size={28} /><span style="width:24px" aria-hidden="true"></span><Spark /><Spark tone="putty" size={44} /></div>
+        <div class="kb kb-words">
+          <p class="dl">Make it <Ring>wanted.</Ring></p>
+          <p class="hd">Clicks are cheap. <Squiggle>Visits</Squiggle> aren't.</p>
+        </div>
+        <div class="kb kb-stage">
+          <span class="cut cut--half" style="--c: var(--cobalt)" aria-hidden="true"></span>
+          <span class="cut cut--circle" style="--c: var(--signal)" aria-hidden="true"></span>
+          <span class="cut cut--slab" style="--c: var(--ink)" aria-hidden="true"></span>
+          <span class="obj tower stage-obj" role="img" aria-label="The PREBOLA tower object standing on a cobalt cut-out stage"><span class="crown"></span><span class="shaft"></span></span>
+          <p class="lbl stage-note">Cut-outs stage an object (3B stand-in; live 3D from M2).</p>
+        </div>
+      </div>
+    </div>
+    <div class="marquee-wrap bg-signal" aria-hidden="true">
+      <p class="marquee"><span>THINK</span><Spark tone="ink" /><span class="ol">MAKE</span><Spark tone="ink" /><span>BUILD</span><Spark tone="ink" /><span class="ol">GROW</span><Spark tone="ink" /><span>THINK</span><Spark tone="ink" /><span class="ol">MAKE</span></p>
+    </div>
+  </section>
+
+  <!-- ===== 07 images & the release gate ===== -->
+  <section class="sec" aria-labelledby="h-img">
+    <div class="wrap">
+      <div class="sec-head"><span class="big-num" aria-hidden="true">07</span><h2 class="dl" id="h-img">Images</h2></div>
+      <p class="lead">One component, <code class="lbl">&lt;Picture id slot&gt;</code>. It picks AVIF or WebP at the right width for the slot, reserves space so nothing jumps, and swaps in dedicated mobile compositions.</p>
+      <div class="grid img-grid">
+        <div class="d-6 t-4 portrait-cap">
+          <Picture id="tower-hero-putty" slot="HALF" alt="Lacquer tower with clay podium and chrome crown on putty" caption="Code-made render · cleared · HALF slot" />
+        </div>
+        <div class="d-6 t-4 stack" style="--gap:24px">
+          <Picture id="nm-hero-cliff" slot="WIDE" mobileAlt="nm-hero-cliff-mobile" alt="Stepped terraces of a fictional residence on a green cliff above a monsoon sea" caption="Trial image · development only · WIDE slot, 9:16 on mobile" />
+          <div class="gate">
+            <p class="lbl">Release gate · this build: <b>{prod ? 'production' : 'development'}</b></p>
+            <ul class="small" role="list">
+              <li>Development build: trial images show a <b>Dev image</b> mark and are reported after every build.</li>
+              <li>Production build: trial images are not copied to the site at all, and any page that asks for one fails to build.</li>
+              <li>Internal references, retired images and provenance data can never ship, in any mode. 8 automated tests cover this.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <h3 class="hd sub">Slot sizes (CSS px)</h3>
+      <div class="table-wrap">
+        <table class="slots">
+          <thead><tr><th>Slot</th><th>Desktop 1440</th><th>1920</th><th>Tablet 834</th><th>Mobile 390</th></tr></thead>
+          <tbody>{Object.entries(S).map(([k, v]) => <tr><th scope="row" class="lbl">{k}</th><td>{v.d}</td><td>{v.dw}</td><td>{k === 'HALF' ? `${v.t} · portrait ≤ 570` : v.t}</td><td>{v.m}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <h3 class="hd sub">CSS backgrounds</h3>
+      <div class="bgs">
+        <div class="bg-putty-daylight bg-tile"><span class="lbl">.bg-putty-daylight · behind the hero</span></div>
+        <div class="bg-gel-wash bg-tile"><span class="lbl">.bg-gel-wash · one per page</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== footer specimen ===== -->
+  <footer class="spec-foot bg-ink">
+    <div class="wrap">
+      <div class="cluster foot-row"><Button label="Talk about your project" variant="lemon" /><a class="lbl" href="/dev/lifecycle/">Lifecycle check →</a></div>
+      <p class="mega" role="img" aria-label="PREBOLA"><span aria-hidden="true">PREB</span><span class="o" aria-hidden="true"></span><span aria-hidden="true">LA</span></p>
+      <p class="lbl c-putty">No borrowed logos. No invented numbers.</p>
+    </div>
+  </footer>
+</main>
+
+<script>
+  import { onPage, listen } from '../lib/lifecycle';
+  onPage(() => {
+    const root = document.querySelector('.spec'); if (!root) return;
+    const readout = root.querySelector('[data-readout]'), gridOut = root.querySelector('[data-grid-readout]');
+    const measures = [...root.querySelectorAll<HTMLElement>('[data-measure]')];
+    const update = () => {
+      const cs = getComputedStyle(document.documentElement);
+      const cols = cs.getPropertyValue('--cols').trim(), gut = cs.getPropertyValue('--gut').trim(), m = cs.getPropertyValue('--m').trim();
+      if (readout) readout.textContent = `viewport ${innerWidth} px · ${cols} columns`;
+      if (gridOut) gridOut.textContent = `Now: ${cols} columns · gutter ${gut} · margin ${m} · viewport ${innerWidth} px`;
+      measures.forEach(el => { const t = root.querySelector(`.type-sample .${el.dataset.measure}`); if (t) el.textContent = `${Math.round(parseFloat(getComputedStyle(t).fontSize))} px now`; });
+    };
+    update();
+    const offResize = listen(window, 'resize', update);
+    // chip groups: single-select, real aria-pressed
+    const offChips = listen(root, 'click', (e: Event) => {
+      const chip = (e.target as HTMLElement).closest<HTMLButtonElement>('.chip[data-chip-group]'); if (!chip) return;
+      root.querySelectorAll<HTMLButtonElement>(`.chip[data-chip-group="${chip.dataset.chipGroup}"]`).forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
+    });
+    return () => { offResize(); offChips(); };
+  });
+</script>
+
+<style>
+  .spec code { font-family: var(--f-mono); }
+  .sig { color: var(--signal); }
+  .sec-head { display: flex; align-items: flex-end; gap: clamp(12px, 2vw, 28px); margin-bottom: clamp(28px, 4vw, 56px); flex-wrap: wrap; }
+  .sec-head .big-num { --stroke: var(--signal); }
+  .bg-ink .sec-head .big-num { --stroke: var(--lemon); }
+  .sub { margin: clamp(48px, 6vw, 96px) 0 24px; }
+
+  /* cover */
+  .cover { position: relative; overflow: hidden; padding: 28px 0 clamp(64px, 9vw, 140px); }
+  .cover-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .readout { padding: 8px 14px; border: 2px solid var(--ink); border-radius: var(--pill); }
+  .cover-title { margin-top: clamp(48px, 8vw, 120px); position: relative; z-index: 1; font-size: clamp(58px, calc(58px + 142 * (100vw - 390px) / 1050), 200px); }
+  .cover-sub { margin-top: 18px; position: relative; z-index: 1; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .cover-m0 { padding: 8px 14px; border-radius: var(--pill); background: var(--signal); color: var(--ink); }
+  .cover-meta { display: grid; gap: 32px; margin-top: clamp(28px, 4vw, 56px); align-items: end; position: relative; z-index: 1; }
+  @media (min-width: 1024px) { .cover-meta { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+  .cover-meta .lead { max-width: 38ch; }
+  .cover-stickers { display: flex; align-items: center; justify-content: flex-start; gap: 24px; flex-wrap: wrap; }
+  .cover-sun { position: absolute; width: clamp(220px, 34vw, 520px); right: calc(var(--m) * -1 - 6vw); top: clamp(80px, 10vw, 140px); z-index: 0; }
+  @media (max-width: 599px) { .cover-sun { width: 180px; right: -70px; top: 70px; opacity: .95; } }
+
+  /* colour */
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 16px; }
+  .sw { display: flex; flex-direction: column; gap: 6px; }
+  .sw-chip { aspect-ratio: 4 / 3; background: var(--c); border: 2px solid var(--ink); border-radius: var(--radius-s); display: flex; align-items: flex-end; padding: 10px; }
+  .heat { margin-top: 32px; padding: 20px; border-radius: var(--radius); }
+  .heat-strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: 14px; border-radius: var(--radius-s); overflow: hidden; }
+  .heat-strip > span { background: var(--c); min-height: 120px; display: flex; align-items: flex-end; padding: 8px; color: #121212; }
+  .heat-strip > span:nth-child(-n+2) { color: var(--white-hot); }
+  @media (max-width: 599px) { .heat-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } .heat-strip > span { min-height: 84px; } .heat-strip > span:nth-child(4) { color: #121212; } }
+  .worlds { display: grid; gap: 10px; }
+  .world { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 14px 0; border-top: 2px solid var(--ink); align-items: center; }
+  @media (min-width: 600px) { .world { grid-template-columns: 220px minmax(0, 1fr) 220px; } }
+  .world-cols { display: flex; height: 44px; border-radius: 8px; overflow: hidden; border: 2px solid var(--ink); }
+  .world-cols i { flex: 1; }
+  .pairs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 12px; }
+  .pairs li { display: flex; flex-direction: column; gap: 4px; padding: 16px; border-radius: var(--radius-s); border: 2px solid var(--ink); }
+
+  /* type */
+  .type-intro { max-width: 46ch; }
+  .type-list { margin-top: 32px; }
+  .type-row { display: grid; gap: 14px; padding: 26px 0; border-top: 2px solid var(--ink); }
+  @media (min-width: 1024px) { .type-row { grid-template-columns: 240px minmax(0, 1fr); gap: 32px; align-items: baseline; } }
+  .type-meta { display: flex; flex-direction: column; gap: 4px; }
+  .type-sample { min-width: 0; }
+  .kit { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 16px; }
+  .kit-cell { background: var(--paper); border: 2px solid var(--ink); border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; gap: 14px; justify-content: space-between; min-height: 200px; overflow: hidden; }
+  .kit-cell .dl { font-size: clamp(30px, calc(30px + 14 * (100vw - 390px) / 1050), 44px); }
+  .kit-nums p { display: flex; flex-wrap: wrap; gap: 12px; } .kit-nums .big-num { font-size: clamp(90px, 9vw, 140px); }
+
+  /* grid */
+  .grid-readout { margin: 18px 0 28px; color: var(--lemon); }
+  .grid-demo { display: grid; gap: 14px; }
+  .cols .col { height: 120px; background: rgb(255 74 28 / .22); border: 1px dashed var(--signal); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; grid-column: auto; }
+  .cols .col b { color: var(--signal); }
+  .cols .c5, .cols .c6, .cols .c7, .cols .c8, .cols .c9, .cols .c10, .cols .c11, .cols .c12 { display: none; }
+  @media (min-width: 600px) { .cols .c5, .cols .c6, .cols .c7, .cols .c8 { display: flex; } }
+  @media (min-width: 1024px) { .cols .c9, .cols .c10, .cols .c11, .cols .c12 { display: flex; } }
+  .spans .sp { min-height: 72px; border-radius: 8px; padding: 10px; display: flex; align-items: flex-end; color: var(--ink); }
+  .sp-a { background: var(--lemon); } .sp-b { background: var(--putty); } .sp-c { background: var(--signal); } .sp-d { background: var(--cobalt); color: var(--putty) !important; } .sp-e { background: var(--paper); min-height: 140px; }
+  .space { display: grid; gap: 10px; }
+  .space li { display: flex; align-items: center; gap: 14px; }
+  .space .bar { height: 18px; background: var(--signal); border-radius: 3px; max-width: calc(100% - 60px); }
+
+  /* ui */
+  .ui-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: 16px; }
+  .ui-panel { border: 2px solid var(--ink); border-radius: var(--radius); padding: clamp(20px, 3vw, 32px); display: flex; flex-direction: column; gap: 20px; position: relative; }
+  .ui-panel.bg-cobalt, .ui-panel.bg-ink { border-color: transparent; }
+  .ui-arrow { width: 64px; height: 46px; }
+
+  /* labels */
+  .labels { display: grid; gap: 10px; margin: 28px 0 36px; }
+  .label-row { --gap: 28px; align-items: center; }
+
+  /* kit */
+  .kit-sec { overflow: hidden; padding-bottom: 0; }
+  .kit-board { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); margin-top: 32px; }
+  .kb { background: var(--putty); border: 2px solid var(--ink); border-radius: var(--radius); padding: 28px; min-height: 240px; display: flex; flex-wrap: wrap; gap: 22px; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .kb-words { flex-direction: column; align-items: flex-start; justify-content: center; }
+  .kb-words .dl { font-size: clamp(38px, calc(38px + 14 * (100vw - 390px) / 1050), 52px); }
+  .kb-sparks { background: linear-gradient(90deg, var(--putty) 50%, var(--ink) 50%); }
+  .kb-stage { min-height: 380px; align-items: flex-end; }
+  .kb-stage .cut--half { position: absolute; width: 74%; left: 13%; bottom: 0; }
+  .kb-stage .cut--circle { position: absolute; width: 96px; right: 24px; top: 24px; }
+  .kb-stage .cut--slab { position: absolute; width: 38px; left: 24px; bottom: 0; }
+  .kb-stage .stage-obj { position: relative; z-index: 1; display: inline-flex; flex-direction: column; align-items: center; font-size: clamp(6px, .7vw, 9px); margin-bottom: 0; }
+  /* 3B CSS stand-in for the tower (design/stage-3b-canvas/prebola.css) */
+  .tower .crown { width: 6em; height: 3.2em; background: linear-gradient(90deg,#F3F3F3,#8C8C8C 35%,#FFFFFF 50%,#777 75%,#D5D5D5); clip-path: polygon(12% 100%,88% 100%,62% 0,38% 0); }
+  .tower .shaft { width: 12em; height: 30em; background-color: var(--signal); background-image: linear-gradient(90deg,rgba(0,0,0,.2) 0,rgba(0,0,0,0) 28%,rgba(255,255,255,.28) 46%,rgba(0,0,0,0) 62%,rgba(0,0,0,.22) 100%),repeating-linear-gradient(0deg,transparent 0 2.2em,rgba(18,18,18,.85) 2.2em 2.5em),repeating-linear-gradient(90deg,transparent 0 2.4em,rgba(237,230,218,.85) 2.4em 2.8em); border-radius: .5em .5em 0 0; }
+  .stage-note { position: absolute; left: 24px; top: 22px; max-width: 18ch; }
+  .marquee-wrap { margin-top: clamp(64px, 8vw, 120px); padding-block: 18px; overflow: hidden; }
+
+  /* images */
+  .img-grid { align-items: start; }
+  .gate { border: 2px solid var(--ink); border-radius: var(--radius); padding: 20px; background: var(--paper); }
+  .gate ul { display: grid; gap: 8px; margin-top: 10px; padding-left: 18px; list-style: disc; }
+  .table-wrap { overflow-x: auto; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--paper); }
+  .slots { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 15px; }
+  .slots th, .slots td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--putty-2); }
+  .slots thead th { font-family: var(--f-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; font-weight: 500; }
+  .bgs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 16px; }
+  .bg-tile { min-height: 220px; border-radius: var(--radius); border: 2px solid var(--ink); display: flex; align-items: flex-end; padding: 16px; }
+  .bg-tile .lbl { background: var(--paper); padding: 4px 10px; border-radius: var(--pill); }
+
+  /* footer */
+  .spec-foot { padding: clamp(64px, 8vw, 96px) 0 32px; overflow: hidden; }
+  .foot-row { justify-content: space-between; --gap: 20px; }
+  .foot-row a { min-height: 44px; display: inline-flex; align-items: center; }
+  .mega { font-family: var(--f-display); font-weight: 800; font-size: 12.4vw; line-height: .8; letter-spacing: -0.06em; display: flex; align-items: center; white-space: nowrap; margin: clamp(48px, 7vw, 96px) 0 28px; }
+  .mega .o { display: inline-block; width: .66em; height: .66em; border-radius: 50%; background: var(--signal); margin: 0 .02em; }
+</style>

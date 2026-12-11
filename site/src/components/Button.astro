@@ -1,0 +1,11 @@
+---
+// 3B button: Primary (ink) · signal · ghost · lemon · putty. Magnetic on desktop (islands/magnetic.ts).
+interface Props { label: string; href?: string; variant?: 'primary' | 'signal' | 'ghost' | 'lemon' | 'putty'; type?: 'button' | 'submit'; magnetic?: boolean; class?: string }
+const { label, href, variant = 'primary', type = 'button', magnetic = true, class: cls = '' } = Astro.props;
+const klass = `btn ${variant === 'primary' ? '' : 'btn--' + variant} ${cls}`.trim();
+const Tag = href ? 'a' : 'button';
+---
+<Tag class={klass} href={href} type={href ? undefined : type} data-magnetic={magnetic ? '' : undefined}>
+  <span>{label}</span>
+  <span class="dot" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 14 14 4M6 4h8v8"/></svg></span>
+</Tag>

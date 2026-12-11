@@ -1,0 +1,9 @@
+---
+// PREBOLA wordmark (3B §3): Syne 800, tight tracking, the O is a solid signal circle. Lockups via `o` and colour.
+interface Props { size?: string; o?: string; href?: string; class?: string }
+const { size = '30px', o, href, class: cls = '' } = Astro.props;
+const Tag = href ? 'a' : 'span';
+---
+<Tag class={`wordmark ${href ? 'wordmark--link' : ''} ${cls}`} href={href} style={`font-size:${size};${o ? '--o:' + o : ''}`}>
+  PREB<span class="o"><span class="visually-hidden">O</span></span>LA{href === '/' && <span class="visually-hidden"> — home</span>}
+</Tag>

@@ -1,0 +1,11 @@
+{
+ "slot": "re-interior-living",
+ "provider": "nvidia",
+ "model": "black-forest-labs/flux-3-image-klein",
+ "costUSD": 0,
+ "seed": null,
+ "size": "1216x832",
+ "aspect": "3:2",
+ "prompt": "PREBOLA real estate world: architectural photography of contemporary Indian residential and commercial architecture. Warm sandstone, board-formed concrete, teak, brass, deep shaded balconies, jaali screens, generous planting on terraces. Fictional buildings — no recognisable real landmarks. Shot with a tilt-shift architectural lens, corrected verticals, refined cinematic grade, warm highlights and calm shadows.\n\nLuxury apartment living room with a double-height window to a hazy city skyline: terrazzo floor, low teak furniture, linen sofa, brass floor lamp, a single large plant, soft late-afternoon light.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.",
+ "generated": "2026-12-10T15:41:07.723Z"
+}

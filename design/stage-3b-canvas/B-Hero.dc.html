@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HEAT homepage hero</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0A0A}
+a{color:#F3EDE4}a:hover{color:#FFD23F}
+</style>
+</helmet>
+<div style="position: relative; width: 100%; min-height: 900px; box-sizing: border-box; padding: 36px 56px 44px; background: #0B0A0A; color: #F3EDE4; font-family: 'Bricolage Grotesque', sans-serif; display: flex; flex-direction: column; gap: 40px; overflow: hidden">
+
+  <div aria-hidden="true" style="position: absolute; right: -6%; top: 26%; width: 820px; height: 820px; border-radius: 50%; background: radial-gradient(circle, #FFF6E5 0%, #FFD23F 10%, #FF7A00 26%, #E8341C 44%, rgba(232,52,28,0.25) 58%, rgba(11,10,10,0) 70%)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 8%; top: 4%; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(46,58,70,0.9) 0%, rgba(46,58,70,0.35) 45%, rgba(11,10,10,0) 70%)"></div>
+  <div aria-hidden="true" style="position: absolute; left: 30%; bottom: -12%; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(circle, #FF7A00 0%, #E8341C 30%, rgba(232,52,28,0.2) 55%, rgba(11,10,10,0) 70%)"></div>
+
+  <nav aria-label="Main" style="position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
+    <a href="#" style="font-weight: 800; font-size: 28px; letter-spacing: -0.03em; text-decoration: none">prebola<span style="color: #FF7A00">°</span></a>
+    <div style="display: flex; align-items: center; gap: 32px; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em">
+      <a href="#" style="text-decoration: none">Work</a>
+      <a href="#" style="text-decoration: none">Services</a>
+      <a href="#" style="text-decoration: none">Real Estate</a>
+      <a href="#" style="text-decoration: none">Studio</a>
+      <a href="#" style="text-decoration: none; background: #FF7A00; color: #0B0A0A; padding: 14px 22px; border-radius: 4px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; font-weight: 500">Talk about your project</a>
+    </div>
+  </nav>
+
+  <div style="position: relative; display: flex; flex-direction: column; margin-top: 40px">
+    <h1 style="margin: 0; font-weight: 800; font-size: 176px; line-height: 0.86; letter-spacing: -0.05em; color: #8FA3B3">Built to be</h1>
+    <p style="margin: 0; font-weight: 800; font-size: 176px; line-height: 0.86; letter-spacing: -0.05em; color: #FFF6E5; text-shadow: 0 0 48px #FF7A00, 0 0 12px #FFD23F">wanted.</p>
+  </div>
+
+  <div style="position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; flex-wrap: wrap; margin-top: auto">
+    <div style="display: flex; flex-direction: column; gap: 28px; max-width: 520px">
+      <p style="margin: 0; font-size: 21px; line-height: 1.45; color: #E9E2D8">A creative digital marketing agency. We find where attention is cold — and make your brand the hottest thing in the room.</p>
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <div aria-hidden="true" style="width: 440px; height: 10px; background: linear-gradient(90deg, #2E3A46 0%, #5B6B78 22%, #E8341C 52%, #FF7A00 70%, #FFD23F 86%, #FFF6E5 100%)"></div>
+        <div style="width: 440px; display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #B8C2CB">
+          <span>COLD</span><span>NOTICED</span><span>WANTED</span>
+        </div>
+      </div>
+    </div>
+    <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #0B0A0A; background: #FFF6E5; padding: 10px 14px">Heat = attention · move your cursor</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

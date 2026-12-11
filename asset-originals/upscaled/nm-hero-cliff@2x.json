@@ -1,0 +1,7 @@
+{
+ "slot": "nm-hero-cliff",
+ "from": "asset-originals/generated/nm-hero-cliff/nm-hero-cliff__nvidia__v02.jpg",
+ "method": "sharp lanczos3 ×2 + unsharp(sigma 0.9, m1 0.4, m2 1.2) — interim, non-AI",
+ "size": "2688x1536",
+ "date": "2026-12-10T17:19:53.793Z"
+}

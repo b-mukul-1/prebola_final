@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype 02 · Scroll-controlled tower</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/proto.css">
+<style>
+  .intro{background:var(--cobalt);color:var(--putty);min-height:70vh;padding:40px var(--m);display:flex;flex-direction:column;justify-content:flex-end}
+  .intro h1{font-family:var(--f-display);font-weight:800;font-size:min(9vw,140px);line-height:.88;letter-spacing:-0.045em;margin:16px 0 40px}
+  .intro h1 .it{color:var(--lemon)}
+  #story{position:relative;height:560vh}
+  .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+  canvas#c{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .panel{position:absolute;left:var(--m);top:50%;transform:translateY(-50%);width:min(420px,38vw);z-index:2}
+  .phase{position:absolute;inset:auto 0 auto 0;top:0;transform:translateY(-50%);opacity:0;transition:opacity .45s var(--ease-out-expo),transform .6s var(--ease-out-expo);background:rgba(247,243,236,.9);padding:22px 24px;border:2px solid var(--ink)}
+  .phase.on{opacity:1;transform:translateY(-50%) translateX(0)}
+  .phase:not(.on){transform:translateY(-46%)}
+  .phase .num{font-family:var(--f-display);font-weight:800;font-size:64px;line-height:.8;color:transparent;-webkit-text-stroke:2px var(--ink)}
+  .phase h2{font-family:var(--f-display);font-weight:700;font-size:28px;letter-spacing:-0.03em;margin:10px 0 6px}
+  .phase q{font-family:var(--f-serif);font-style:italic;font-size:22px;display:block;margin-bottom:8px;quotes:none}
+  .phase p{margin:0;font-size:15px;line-height:1.55}
+  .rail{position:absolute;right:var(--m);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:2}
+  .rail span{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;display:flex;align-items:center;gap:8px;color:var(--ink);opacity:.45;transition:opacity .3s}
+  .rail span i{width:10px;height:10px;border-radius:50%;border:2px solid currentColor;display:block}
+  .rail span.on{opacity:1}.rail span.on i{background:var(--signal);border-color:var(--signal)}
+  .night .rail span{color:var(--white-hot)}
+  .outro{min-height:60vh;background:var(--ink);color:var(--putty);display:flex;align-items:center;padding:0 var(--m)}
+  .outro p{font-family:var(--f-display);font-weight:800;font-size:min(7vw,96px);letter-spacing:-0.045em;line-height:.9;margin:0}
+  @media (max-width:760px){
+    .panel{left:var(--m);right:var(--m);width:auto;top:auto;bottom:18px;transform:none}
+    .phase{top:auto;bottom:0;transform:none}.phase.on{transform:none}.phase:not(.on){transform:translateY(8px)}
+    .phase .num{font-size:40px}.phase h2{font-size:22px}.phase q{font-size:18px}.phase p{font-size:14px}
+    .rail{top:84px;transform:none;flex-direction:row;right:auto;left:var(--m)}.rail span b{display:none}
+  }
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+<section class="intro">
+  <span class="lbl" style="color:var(--lemon)">Specialisation · Real estate</span>
+  <h1>From site plan to <span class="it">site visit.</span></h1>
+  <span class="lbl">Scroll ↓ the tower builds with you</span>
+</section>
+<section id="story">
+  <div class="pin" id="pin">
+    <canvas id="c" aria-hidden="true"></canvas>
+    <div class="panel" aria-live="polite">
+      <article class="phase on"><div class="num">01</div><h2>Ground</h2><q>"Why would anyone choose this project?"</q><p>Positioning, naming, identity. The plot is drawn before anything is built.</p></article>
+      <article class="phase"><div class="num">02</div><h2>Build-up</h2><q>"Are we ready before the first rupee is spent?"</q><p>Site, landing pages, creative kit, tracking. Wireframes become structure.</p></article>
+      <article class="phase"><div class="num">03</div><h2>Launch</h2><q>"How do we create a moment?"</q><p>Teaser, reveal, sustain. The façade lights up.</p></article>
+      <article class="phase"><div class="num">04</div><h2>Convert</h2><q>"Why aren't leads turning into visits?"</q><p>Qualifying flows and instant replies route attention to the sales gallery.</p></article>
+      <article class="phase"><div class="num">05</div><h2>Sustain</h2><q>"How do we keep selling for three years?"</q><p>Evening falls, windows come alive. The story continues through construction.</p></article>
+    </div>
+    <nav class="rail" aria-label="Lifecycle progress"><span class="on"><i></i><b>Ground</b></span><span><i></i><b>Build-up</b></span><span><i></i><b>Launch</b></span><span><i></i><b>Convert</b></span><span><i></i><b>Sustain</b></span></nav>
+  </div>
+</section>
+<section class="outro"><p>Plan a project launch →</p></section>
+<div class="proto-tag">Prototype 02 · scroll tower · not production</div>
+<div class="hud" id="hud">starting…</div>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script type="module" src="02-scroll-tower.js"></script>
+</body>
+</html>

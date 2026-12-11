@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype 05 · Work → concept transition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/proto.css">
+<style>
+  .nav{display:flex;justify-content:space-between;align-items:center;padding:24px var(--m);position:fixed;left:0;right:0;top:0;z-index:6;background:var(--putty);transition:color .5s var(--ease-out-expo),transform .6s var(--ease-out-expo),background-color .3s}
+  .on-concept .nav{color:#EEF2F1;transform:translateY(40px);background:transparent}
+  .on-concept .nav .o{background:#FFB547}
+  .list{padding:110px var(--m) 160px;min-height:160vh}
+  .list h1{font-family:var(--f-display);font-weight:800;font-size:min(14vw,200px);letter-spacing:-0.05em;line-height:.86;margin:0 0 40px}
+  .list h1 span{color:var(--signal-ink)}
+  .rowlink{display:flex;align-items:center;gap:24px;padding:28px 0;border-top:2px solid var(--ink);text-decoration:none;color:var(--ink);position:relative}
+  .rowlink:last-child{border-bottom:2px solid var(--ink)}
+  .rowlink b{font-family:var(--f-display);font-weight:800;font-size:min(6vw,64px);letter-spacing:-0.04em;line-height:1;flex:1}
+  .rowlink .sw{width:120px;height:72px;flex-shrink:0}
+  .chip{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border-radius:999px;background:var(--cobalt);color:var(--putty);font-family:var(--f-mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+  /* the expanding layer + destination page */
+  .xp{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:5;visibility:hidden;overflow:hidden;background:#0F4C5C;color:#EEF2F1}
+  .xp canvas{position:absolute;inset:0;width:100%;height:100%}
+  .cbar{position:absolute;left:0;right:0;top:0;background:var(--cobalt);color:var(--putty);font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-align:center;padding:12px 20px;z-index:2}
+  .dest{position:absolute;left:var(--m);right:var(--m);bottom:12vh;z-index:2}
+  .dest .eyebrow{color:#FFB547}
+  .dest h2{font-family:var(--f-serif);font-style:italic;font-weight:400;font-size:min(15vw,210px);line-height:.86;letter-spacing:-0.02em;margin:18px 0 22px}
+  .dest h2 .ln{display:block;overflow:hidden;padding-bottom:.08em}
+  .dest h2 .ch{display:inline-block}
+  .dest p{font-size:22px;max-width:520px;margin:0}
+  .back{position:absolute;right:var(--m);top:124px;z-index:3;background:#EEF2F1;color:#0A3440;font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:12px 16px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+  .tower{position:absolute;right:12vw;bottom:0;width:15vw;max-width:230px;height:70vh;background-color:#0A3440;background-image:repeating-linear-gradient(0deg,transparent 0 26px,rgba(255,181,71,.9) 26px 31px,transparent 31px 52px);z-index:1}
+  @media (max-width:760px){.tower{right:6vw;width:26vw;height:46vh}.dest p{font-size:17px}.dest{bottom:8vh}.rowlink .sw{display:none}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main"><a href="#" class="logo">PREB<span class="o"></span>LA</a><span class="lbl">01 Work</span></nav>
+<main class="list" id="list">
+  <h1>Work<span>.</span></h1>
+  <a class="rowlink" href="?concept=nine-monsoons" data-concept="nine-monsoons"><span class="lbl">01</span><b>Nine Monsoons</b><span class="sw" style="background:#0F4C5C"></span><span class="chip">✱ Concept</span></a>
+  <a class="rowlink" href="#" onclick="return false"><span class="lbl">02</span><b>Cold Cut Chai</b><span class="sw" style="background:#FF7A1A"></span><span class="chip">✱ Concept</span></a>
+  <a class="rowlink" href="#" onclick="return false"><span class="lbl">03</span><b>Slow Station</b><span class="sw" style="background:#1F4D3A"></span><span class="chip">✱ Concept</span></a>
+</main>
+<section class="xp" id="xp" aria-hidden="true">
+  <canvas id="rain"></canvas>
+  <div class="cbar" id="cbar">✦ PREBOLA concept · a fictional development · not a real project · not for sale ✦</div>
+  <a href="./05-concept-transition.html" class="back" id="back">← Back to work</a>
+  <div class="tower" id="tower"></div>
+  <div class="dest">
+    <span class="lbl eyebrow">Concept 01 · Luxury real estate</span>
+    <h2 id="title"><span class="ln">Nine</span><span class="ln">Monsoons</span></h2>
+    <p id="sub">36 sea-facing residences that listen to the rain.</p>
+  </div>
+</section>
+<div class="proto-tag">Prototype 05 · work → concept transition · not production</div>
+<div class="hud" id="hud">click Nine Monsoons</div>
+<script src="vendor/gsap.min.js"></script>
+<script src="05-concept-transition.js"></script>
+</body>
+</html>

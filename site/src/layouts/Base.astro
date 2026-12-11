@@ -1,0 +1,53 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/base.css';
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/type.css';
+import '../styles/layout.css';
+import '../styles/elements.css';
+import '../styles/shell.css';
+import data from '../data/assets.generated.json';
+
+interface Props { title: string; description?: string; world?: string; noindex?: boolean }
+const { title, description = 'PREBOLA — a creative digital marketing agency. Built to be wanted.', world = 'prebola', noindex = false } = Astro.props;
+const dev = data.mode !== 'production';
+---
+<!doctype html>
+<html lang="en-IN" data-world={world} transition:animate="none">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  {(noindex || dev) && <meta name="robots" content="noindex, nofollow" />}
+  <meta name="theme-color" content="#EDE6DA" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2214%22 fill=%22%23FF4A1C%22/%3E%3C/svg%3E" />
+  <link rel="preload" href="/fonts/syne-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/backgrounds/prebola-backgrounds.css" />
+  <script is:inline>
+    /* Session "Reduce motion" choice: apply before first paint, and again after every client-side swap */
+    (function () { var k = 'prebola-motion'; function a() { try { if (sessionStorage.getItem(k) === 'reduced') document.documentElement.dataset.motion = 'reduced'; } catch (e) {} } a(); document.addEventListener('astro:after-swap', a); })();
+  </script>
+  <ClientRouter fallback="swap" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <slot />
+  {dev && (
+    <aside class="dev-banner" aria-label="Development build notice">
+      <span class="lbl">Development build</span>
+      <span>Contains development imagery generated on a trial service. Not for launch. Production builds fail if any of it is referenced.</span>
+    </aside>
+  )}
+  <script>
+    import '../islands/magnetic.ts';
+  </script>
+</body>
+</html>
+
+<style is:global>
+  .dev-banner { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; padding: 10px var(--m); background: var(--ink); color: var(--putty); font-size: 13px; line-height: 1.4; border-top: 2px solid var(--lemon); }
+  .dev-banner .lbl { color: var(--lemon); }
+</style>

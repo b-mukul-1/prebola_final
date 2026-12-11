@@ -1,0 +1,1 @@
+{"name":"prebola-asset-studio","private":true,"type":"commonjs","scripts":{"models":"node tools/build-models.js","optimize":"node tools/optimize.js","generate":"node tools/generate.js","register":"node tools/register.js"},"dependencies":{"@gltf-transform/cli":"^4.5.1","playwright-core":"1.57.0","sharp":"0.34.5"}}

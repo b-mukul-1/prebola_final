@@ -1,0 +1,11 @@
+{
+ "slot": "ccc-summer-street",
+ "provider": "nvidia",
+ "model": "black-forest-labs/flux-3-image-klein",
+ "costUSD": 0,
+ "seed": null,
+ "size": "896x1152",
+ "aspect": "4:5",
+ "prompt": "A ready-to-drink iced chai sold online in India: bold, sunny, graphic product photography. Palette: chai brown (#5A2E1A), milky cream (#FFF4E2), hot orange (#FF7A1A), ice blue (#CDEBFF), cardamom green (#3E7B3A) used sparingly. Hard summer sun, crisp shadows, condensation and ice, playful but premium consumer-brand campaign quality. Bottles are clean, symmetrical, with completely plain blank cream labels and plain caps — no printing of any kind.\n\nCampaign photograph: a single sweating glass bottle of iced chai with a plain unprinted cream label resting on a sun-bleached concrete ledge, harsh noon shadows, a weathered hot-orange wall behind, heat haze, shallow depth of field.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.",
+ "generated": "2026-12-10T15:52:39.571Z"
+}

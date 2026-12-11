@@ -1,0 +1,11 @@
+{
+ "slot": "re-commercial-fins",
+ "provider": "nvidia",
+ "model": "black-forest-labs/flux-3-image-klein",
+ "costUSD": 0,
+ "seed": null,
+ "size": "896x1152",
+ "aspect": "4:5",
+ "prompt": "PREBOLA real estate world: architectural photography of contemporary Indian residential and commercial architecture. Warm sandstone, board-formed concrete, teak, brass, deep shaded balconies, jaali screens, generous planting on terraces. Fictional buildings — no recognisable real landmarks. Shot with a tilt-shift architectural lens, corrected verticals, refined cinematic grade, warm highlights and calm shadows.\n\nContemporary commercial office building with rhythmic vertical terracotta fins and a shaded ground-floor plaza with trees, photographed at blue hour with warm interior light, corrected verticals.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.",
+ "generated": "2026-12-10T15:41:26.477Z"
+}

@@ -1,0 +1,11 @@
+{
+ "slot": "make-product-splash",
+ "provider": "nvidia",
+ "model": "black-forest-labs/flux-3-image-klein",
+ "costUSD": 0,
+ "seed": null,
+ "size": "896x1152",
+ "aspect": "4:5",
+ "prompt": "PREBOLA studio world: editorial still-life and set-design photography, medium-format camera, sculptural composition with generous negative space. Palette held strictly to warm putty beige (#EDE6DA), signal red-orange (#FF4A1C), cobalt blue (#2B3DFF), a small accent of lemon yellow (#FFE14D) and soft black. Matte plaster and glossy lacquer surfaces, chrome accents. Hard directional daylight with soft-edged shadows, occasional coloured gel light.\n\nHigh-speed product photograph: one plain unbranded glossy cobalt bottle frozen mid-air above a single putty-coloured plinth, a crown of milky liquid splashing from its neck, against a seamless signal red-orange backdrop, crisp studio strobe lighting. Only the bottle, the splash and the one plinth — no other props, caps, tools or objects.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.",
+ "generated": "2026-12-10T17:18:07.586Z"
+}

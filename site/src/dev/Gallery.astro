@@ -1,0 +1,126 @@
+---
+// M1 — Global shell & component gallery. Everything around this content (nav, signal menu, footer, sticky bar,
+// cursor, transitions) is the real implementation, not a picture of it.
+import Button from '../components/Button.astro';
+import Sticker from '../components/Sticker.astro';
+import Arrow from '../components/Arrow.astro';
+import Spark from '../components/Spark.astro';
+import Squiggle from '../components/Squiggle.astro';
+import Burst from '../components/Burst.astro';
+---
+<div class="gal">
+  <section class="gal-hero wrap">
+    <p class="lbl">Stage 5 · M1 · Global shell</p>
+    <h1 class="dxl" tabindex="-1">The <span class="it">shell</span><span class="c-signal">.</span></h1>
+    <p class="lead">Navigation, the signal menu, the footer, the mobile CTA bar, the cursor and page transitions. They wrap every page, so they have to feel like PREBOLA on their own.</p>
+    <div class="gal-hero-notes">
+      <Arrow annotates="the navigation bar at the top" direction="up" class="gal-up" />
+      <Sticker annotates="nav scroll behaviour" rotate={-4}>Scroll down: the nav hides. Scroll up: it comes back as a sticker.</Sticker>
+    </div>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="g-nav">
+    <div class="gal-grid">
+      <article class="g-card">
+        <p class="lbl g-n">01 · Navigation</p>
+        <h2 class="hd" id="g-nav">Wordmark, four indexed links, one CTA.</h2>
+        <ul class="g-list body">
+          <li>Active page: underline plus the signal O-dot, announced as <code>aria-current="page"</code>.</li>
+          <li>Hover: a lemon highlight sweeps in behind the link.</li>
+          <li>After 24 px of scroll the bar becomes a sticker: paper, ink border, hard shadow.</li>
+          <li>Hides on scroll down, returns on scroll up, and never hides while it has keyboard focus.</li>
+        </ul>
+      </article>
+      <article class="g-card bg-signal">
+        <p class="lbl g-n">02 · Signal menu (below 1024 px)</p>
+        <h2 class="hd">The menu bursts out of its own button.</h2>
+        <ul class="g-list body">
+          <li>A modal dialog: focus moves in, Tab stays inside, Esc closes, focus returns to the button.</li>
+          <li>Everything behind becomes inert and scroll is locked.</li>
+          <li>Giant Syne links with 3B object icons. The current page is outlined with a "you are here" sticker.</li>
+          <li>Reduced motion: it opens instantly, with no burst.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec bg-ink cursor-lab" aria-labelledby="g-cursor">
+    <div class="wrap">
+      <p class="lbl c-lemon">03 · Cursor and magnetic (mouse and trackpad only)</p>
+      <h2 class="dl" id="g-cursor">Point at <Squiggle>things.</Squiggle></h2>
+      <div class="lab">
+        <div class="lab-cell lab-links">
+          <p class="lbl">Links → signal ring</p>
+          <a href="#g-cursor">A link to nowhere special</a>
+          <a href="#g-cursor">Another link</a>
+        </div>
+        <div class="lab-cell lab-view" data-cursor="view" data-cursor-label="View"><p class="lbl">Work tiles → VIEW</p><span class="lab-big">Hover me</span></div>
+        <div class="lab-cell lab-drag" data-cursor="drag" data-cursor-label="Drag"><p class="lbl">3D and draggables → DRAG</p><span class="lab-big">Hover me</span></div>
+        <div class="lab-cell lab-text">
+          <p class="lbl">Text → normal I-beam</p>
+          <p class="body">Select this sentence. The custom cursor steps aside over text, so selecting and copying work exactly as normal.</p>
+        </div>
+        <div class="lab-cell lab-mag">
+          <p class="lbl">Magnetic buttons (≤ 12 px pull)</p>
+          <div class="cluster"><Button label="Pull me" variant="lemon" /><Button label="Me too" variant="ghost" /></div>
+        </div>
+      </div>
+      <p class="small lab-note">Touch screens keep the native behaviour, with no cursor drawn. Reduced motion and forced-colours modes switch the custom cursor off.</p>
+    </div>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="g-trans">
+    <div class="gal-grid">
+      <article class="g-card bg-cobalt">
+        <p class="lbl g-n">04 · Page transitions</p>
+        <h2 class="hd" id="g-trans">The page lifts away. The next one rises in.</h2>
+        <p class="body">No loading screen. A thin signal bar appears only if a page takes longer than 220 ms. The nav and footer stay put. Back, deep links and scroll position behave like a normal website, and without View Transitions support navigation simply happens instantly.</p>
+        <div class="cluster"><Button label="Go to page B" href="/dev/lifecycle/" variant="lemon" /></div>
+      </article>
+      <article class="g-card" data-sticky-avoid>
+        <p class="lbl g-n">05 · Mobile CTA bar (below 600 px)</p>
+        <h2 class="hd">Always one tap away. Never in the way.</h2>
+        <p class="body">It hides over forms, over the footer, while the menu is open and while the keyboard is up. It respects the iPhone home-indicator safe area.</p>
+        <label class="g-field"><span class="lbl">Try it: focus this field on a phone</span><input type="text" name="demo" autocomplete="off" placeholder="Your project, in one line" /></label>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec wrap gal-last" aria-labelledby="g-a11y">
+    <div class="g-card g-wide bg-lemon">
+      <Burst annotates="accessibility section" tone="signal" rotate={-8} class="g-burst">Keyboard first</Burst>
+      <p class="lbl g-n">06 · Focus and reduced motion</p>
+      <h2 class="hd" id="g-a11y">Press Tab. Then try "Reduce motion" in the footer.</h2>
+      <p class="body">Every link and button shows a cobalt focus ring. The footer toggle switches off the cursor, magnetic pull, the menu burst, the letter drop and page transitions for this browser session. The operating-system setting does the same automatically.</p>
+    </div>
+  </section>
+</div>
+
+<style>
+  .gal-hero { padding-block: clamp(40px, 8vw, 120px) clamp(48px, 7vw, 100px); position: relative; }
+  .gal-hero h1 { margin: 18px 0 24px; }
+  .gal-hero .lead { max-width: 44ch; }
+  .gal-hero-notes { display: flex; align-items: center; gap: 18px; margin-top: 28px; }
+  .gal-up { width: 70px; height: 52px; }
+  .gal-grid { display: grid; gap: var(--gut); grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); }
+  .g-card { border: 2px solid var(--ink); border-radius: var(--radius); padding: clamp(22px, 3vw, 40px); display: flex; flex-direction: column; gap: 18px; position: relative; }
+  .g-card.bg-signal, .g-card.bg-cobalt, .g-card.bg-lemon { border-color: transparent; }
+  .g-list { display: grid; gap: 10px; padding-left: 20px; }
+  .g-list li::marker { content: "✦  "; color: currentColor; }
+  .g-card code { font-family: var(--f-mono); font-size: .9em; }
+  .cursor-lab h2 { margin: 14px 0 36px; }
+  .lab { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+  .lab-cell { border: 2px solid rgb(237 230 218 / .35); border-radius: var(--radius); padding: 24px; min-height: 200px; display: flex; flex-direction: column; gap: 14px; justify-content: space-between; }
+  .lab-links a { font-size: 20px; min-height: 44px; display: inline-flex; align-items: center; color: var(--putty); }
+  .lab-view { background: var(--lemon); color: var(--ink); border-color: transparent; }
+  .lab-drag { background: var(--cobalt); color: var(--putty); border-color: transparent; }
+  .lab-big { font-family: var(--f-display); font-weight: 800; font-size: clamp(34px, 4vw, 52px); letter-spacing: -0.04em; line-height: 1; }
+  .lab-note { margin-top: 22px; color: rgb(237 230 218 / .7); max-width: 70ch; }
+  .g-field { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+  .g-field input { min-height: 56px; border: 0; border-bottom: 2px solid var(--ink); background: transparent; font-family: var(--f-display); font-size: 22px; padding: 6px 0; }
+  .g-field input:focus { outline: none; border-color: var(--cobalt); box-shadow: none; caret-color: var(--lemon); }
+  .g-wide { padding-right: clamp(22px, 14vw, 220px); }
+  .g-burst { position: absolute; right: clamp(-10px, 2vw, 40px); top: -40px; }
+  .gal-last { padding-bottom: clamp(96px, 12vw, 180px); }
+  @media (max-width: 599px) { .g-burst { top: -56px; right: 8px; } }
+</style>

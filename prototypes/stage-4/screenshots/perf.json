@@ -1,0 +1,75 @@
+{
+ "05-transition-a-t0.45s errors": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ],
+ "03-heat-a-autopilot-no-cursor": {
+  "fps": 60,
+  "renderScale": 0.5,
+  "canvas": "720x450",
+  "trail": 32
+ },
+ "03-heat-b-cursor-trail": {
+  "fps": 60,
+  "renderScale": 0.5,
+  "canvas": "720x450",
+  "trail": 32
+ },
+ "03-heat-c-mobile-autopilot": {
+  "fps": 60,
+  "renderScale": 0.4,
+  "canvas": "312x675",
+  "trail": 32
+ },
+ "02-tower-d-convert": {
+  "fps": 60,
+  "calls": 83,
+  "triangles": 9542,
+  "dpr": 1,
+  "progress": 0.72,
+  "particles": 900
+ },
+ "02-tower-e-sustain": {
+  "fps": 60,
+  "calls": 76,
+  "triangles": 9530,
+  "dpr": 1,
+  "progress": 0.98,
+  "particles": 900
+ },
+ "02-tower-f-mobile-convert": {
+  "fps": 60,
+  "calls": 83,
+  "triangles": 9542,
+  "dpr": 1.5,
+  "progress": 0.72,
+  "particles": 450
+ },
+ "01-hero-d-assembled": {
+  "fps": 60,
+  "calls": 79,
+  "triangles": 29982,
+  "dpr": 1,
+  "assembly": 1,
+  "reduced": false
+ },
+ "01-hero-e-cursor-lean-hover-tower": {
+  "fps": 60,
+  "calls": 79,
+  "triangles": 29982,
+  "dpr": 1,
+  "assembly": 1,
+  "reduced": false
+ },
+ "01-hero-g-mobile": {
+  "fps": 60,
+  "calls": 79,
+  "triangles": 29982,
+  "dpr": 1.5,
+  "assembly": 1,
+  "reduced": false
+ },
+ "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x0000164C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "01-hero-g-mobile errors": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ]
+}

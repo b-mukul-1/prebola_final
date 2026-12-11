@@ -1,0 +1,6 @@
+---
+// Tiny CSS object icons from the approved 3B stand-ins (bottle · phone · tower · bag · key). Decorative.
+interface Props { kind: 'bottle' | 'phone' | 'tower' | 'bag' | 'key' }
+const { kind } = Astro.props;
+---
+<span class={`oi oi--${kind}`} aria-hidden="true"><span></span><span></span></span>

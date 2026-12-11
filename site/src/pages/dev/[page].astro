@@ -1,0 +1,17 @@
+---
+// Development-only routes. In a production build (sync --mode production) no paths are generated,
+// and the release gate additionally fails if anything under dist/dev/ exists.
+import Base from '../../layouts/Base.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Specimen from '../../dev/Specimen.astro';
+import Gallery from '../../dev/Gallery.astro';
+import LifecycleCheck from '../../dev/LifecycleCheck.astro';
+import data from '../../data/assets.generated.json';
+export function getStaticPaths() {
+  return data.mode === 'production' ? [] : ['specimen', 'gallery', 'lifecycle'].map(page => ({ params: { page } }));
+}
+const { page } = Astro.params;
+---
+{page === 'specimen' && <Base title="PREBOLA · Design system specimen (M0)" noindex><Specimen /></Base>}
+{page === 'gallery' && <SiteLayout title="PREBOLA · Global shell (M1)" noindex current="/studio/"><Gallery /></SiteLayout>}
+{page === 'lifecycle' && <SiteLayout title="PREBOLA · Page B (transition check)" noindex current="/work/"><LifecycleCheck /></SiteLayout>}

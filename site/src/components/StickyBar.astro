@@ -1,0 +1,13 @@
+---
+// Mobile sticky CTA bar (3B §9): [WhatsApp] [Talk about your project]. Phones only (< 600 px).
+// Hidden while the menu is open, while a form field has focus (virtual keyboard), and while the footer or a
+// [data-sticky-avoid] region (forms) is on screen — so it never covers content, forms or navigation.
+import Tbc from './Tbc.astro';
+import { CONTACT, whatsappHref } from '../config/site';
+---
+<div class="sticky-bar" data-sticky transition:animate="none" role="region" aria-label="Quick contact">
+  {CONTACT.whatsapp
+    ? <a class="sb-btn sb-wa" href={whatsappHref(CONTACT.whatsapp)}>WhatsApp</a>
+    : <span class="sb-btn sb-wa sb-pending">WhatsApp <Tbc what="WhatsApp Business number" /></span>}
+  <a class="sb-btn sb-main" href={CONTACT.contactPage}>Talk about your project <span aria-hidden="true">↗</span></a>
+</div>

@@ -1,0 +1,6 @@
+---
+interface Props { annotates: string; tone?: 'lemon' | 'signal' | 'cobalt'; rotate?: number; class?: string }
+const { annotates, tone = 'lemon', rotate = 8, class: cls = '' } = Astro.props;
+if (!annotates) throw new Error('<Burst> needs `annotates` (3B §5 golden rule).');
+---
+<span class={`burst ${tone === 'lemon' ? '' : 'burst--' + tone} ${cls}`} style={`transform:rotate(${rotate}deg)`} data-annotates={annotates}><slot /></span>

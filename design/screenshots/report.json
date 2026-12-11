@@ -1,0 +1,90 @@
+{
+ "DS-Brand": {
+  "1600": {
+   "height": 2744,
+   "docOverflowX": true,
+   "clipped": [
+    ".lbl.c-muted \"Stage 3B · v1 · for review\" [1444→1672]",
+    ".lbl \"Lockups & the O-dot mark\" [72→1672]",
+    ".lbl.c-muted \"Share of the experience (guide, not a ru\" [1294→1672]",
+    ".lbl \"Cob. 7%\" [1510→1622]",
+    ".lbl \"--lemon · #FFE14D\" [1371→1672]",
+    ".small.c-muted \"Spark accent: stickers, highlights, hove\" [1371→1672]",
+    ".lbl \"white-hot #FFF6E5\" [1393→1672]",
+    ".lbl \"Scale · desktop / mobile\" [1053→1672]",
+    ".lbl \"200 / 76 · Syne 800\" [1505→1672]",
+    ".lbl \"140 / 56 · Syne 800\" [1505→1672]",
+    ".lbl \"88 / 44 · Syne 800\" [1514→1672]",
+    ".lbl \"44 / 30 · Syne 700\" [1514→1672]",
+    ".lbl \"26 / 22 · Syne 700\" [1514→1672]",
+    ".lbl \"24 / 19 · Manrope 500\" [1488→1672]",
+    ".lbl \"17 / 16 · Manrope 400\" [1488→1672]",
+    ".lbl \"13 / 12 · DM Mono 500\" [1488→1672]",
+    ".small.c-muted \"Alternative to test in Stage 5: Clash Di\" [1053→1672]",
+    ".lbl \"Mobile · 4 col · 16 / 20\" [1290→1672]"
+   ],
+   "boxOverflow": [],
+   "smallTargets": []
+  }
+ },
+ "Home": {
+  "360": {
+   "height": 10254,
+   "docOverflowX": false,
+   "clipped": [],
+   "boxOverflow": [],
+   "smallTargets": []
+  },
+  "390": {
+   "height": 9978,
+   "docOverflowX": false,
+   "clipped": [],
+   "boxOverflow": [],
+   "smallTargets": []
+  },
+  "1280": {
+   "height": 9494,
+   "docOverflowX": false,
+   "clipped": [],
+   "boxOverflow": [],
+   "smallTargets": []
+  },
+  "1440": {
+   "height": 9099,
+   "docOverflowX": false,
+   "clipped": [],
+   "boxOverflow": [],
+   "smallTargets": []
+  }
+ },
+ "RealEstate": {
+  "360": {
+   "height": 10593,
+   "docOverflowX": false,
+   "clipped": [],
+   "boxOverflow": [],
+   "smallTargets": []
+  },
+  "390": {
+   "height": 10088,
+   "docOverflowX": false,
+   "clipped": [],
+   "boxOverflow": [],
+   "smallTargets": []
+  },
+  "1280": {
+   "height": 8575,
+   "docOverflowX": false,
+   "clipped": [],
+   "boxOverflow": [],
+   "smallTargets": []
+  },
+  "1440": {
+   "height": 8349,
+   "docOverflowX": false,
+   "clipped": [],
+   "boxOverflow": [],
+   "smallTargets": []
+  }
+ }
+}

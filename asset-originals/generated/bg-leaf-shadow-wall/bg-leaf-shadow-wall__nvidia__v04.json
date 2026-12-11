@@ -1,0 +1,11 @@
+{
+ "slot": "bg-leaf-shadow-wall",
+ "provider": "nvidia",
+ "model": "black-forest-labs/flux-3-image-klein",
+ "costUSD": 0,
+ "seed": null,
+ "size": "1344x768",
+ "aspect": "16:9",
+ "prompt": "Full-frame photograph of a bare warm beige lime-plaster wall with soft dappled shadows of leaves cast by afternoon sun. Only the wall and the shadows — no objects, no furniture, no floor, no plants visible.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.",
+ "generated": "2026-12-10T15:53:39.740Z"
+}

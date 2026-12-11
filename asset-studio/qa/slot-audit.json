@@ -1,0 +1,1503 @@
+[
+ {
+  "id": "home-studio-wide",
+  "world": "prebola",
+  "slot": "FULL (desktop/tablet; mobile uses home-studio-wide-mobile)",
+  "native": 1536,
+  "r": {
+   "d": {
+    "css": 1440,
+    "x1": 0.94,
+    "x2": 1.88
+   },
+   "dw": {
+    "css": 1920,
+    "x1": 1.25,
+    "x2": 2.5
+   },
+   "t": {
+    "css": 834,
+    "x1": 0.54,
+    "x2": 1.09
+   }
+  },
+  "worst2": 1.88,
+  "worst1920": 1.25,
+  "verdict": "UPSCALE-A"
+ },
+ {
+  "id": "home-studio-wide-mobile",
+  "world": "prebola",
+  "slot": "FULL (mobile only)",
+  "native": 768,
+  "r": {
+   "m": {
+    "css": 390,
+    "x1": 0.51,
+    "x2": 1.02
+   }
+  },
+  "worst2": 1.02,
+  "worst1920": 0,
+  "verdict": "OK (≤1.25× browser upscale)"
+ },
+ {
+  "id": "home-still-life-colourblock",
+  "world": "prebola",
+  "slot": "HALF",
+  "native": 896,
+  "r": {
+   "d": {
+    "css": 652,
+    "x1": 0.73,
+    "x2": 1.46
+   },
+   "dw": {
+    "css": 786,
+    "x1": 0.88,
+    "x2": 1.75
+   },
+   "t": {
+    "css": 770,
+    "x1": 0.86,
+    "x2": 1.72
+   },
+   "m": {
+    "css": 350,
+    "x1": 0.39,
+    "x2": 0.78
+   }
+  },
+  "worst2": 1.72,
+  "worst1920": 0.88,
+  "verdict": "UPSCALE-B"
+ },
+ {
+  "id": "home-abstract-campaign",
+  "world": "prebola",
+  "slot": "WIDE",
+  "native": 1344,
+  "r": {
+   "d": {
+    "css": 877,
+    "x1": 0.65,
+    "x2": 1.31
+   },
+   "dw": {
+    "css": 1057,
+    "x1": 0.79,
+    "x2": 1.57
+   },
+   "t": {
+    "css": 770,
+    "x1": 0.57,
+    "x2": 1.15
+   },
+   "m": {
+    "css": 350,
+    "x1": 0.26,
+    "x2": 0.52
+   }
+  },
+  "worst2": 1.31,
+  "worst1920": 0.79,
+  "verdict": "OK (≤1.5× browser upscale)"
+ },
+ {
+  "id": "home-editorial-figure",
+  "world": "prebola",
+  "slot": "THIRD",
+  "native": 896,
+  "r": {
+   "d": {
+    "css": 427,
+    "x1": 0.48,
+    "x2": 0.95
+   },
+   "dw": {
+    "css": 514,
+    "x1": 0.57,
+    "x2": 1.15
+   },
+   "t": {
+    "css": 375,
+    "x1": 0.42,
+    "x2": 0.84
+   },
+   "m": {
+    "css": 350,
+    "x1": 0.39,
+    "x2": 0.78
+   }
+  },
+  "worst2": 0.95,
+  "worst1920": 0.57,
+  "verdict": "SHARP"
+ },
+ {
+  "id": "home-proof-table",
+  "world": "prebola",
+  "slot": "HALF",
+  "native": 1216,
+  "r": {
+   "d": {
+    "css": 652,
+    "x1": 0.54,
+    "x2": 1.07
+   },
+   "dw": {
+    "css": 786,
+    "x1": 0.65,
+    "x2": 1.29
+   },
+   "t": {
+    "css": 770,
+    "x1": 0.63,
+    "x2": 1.27
+   },
+   "m": {
+    "css": 350,
+    "x1": 0.29,
+    "x2": 0.58
+   }
+  },
+  "worst2": 1.27,
+  "worst1920": 0.65,
+  "verdict": "OK (≤1.5× browser upscale)"
+ },
+ {
+  "id": "think-strategy-wall",
+  "world": "prebola",
+  "slot": "HALF",
+  "native": 896,
+  "r": {
+   "d": {
+    "css": 652,
+    "x1": 0.73,
+    "x2": 1.46
+   },
+   "dw": {
+    "css": 786,
+    "x1": 0.88,
+    "x2": 1.75
+   },
+   "t": {
+    "css": 770,
+    "x1": 0.86,
+    "x2": 1.72
+   },
+   "m": {
+    "css": 350,
+    "x1": 0.39,
+    "x2": 0.78
+   }
+  },
+  "worst2": 1.72,
+  "worst1920": 0.88,
+  "verdict": "UPSCALE-B"
+ },
+ {
+  "id": "think-maze-aerial",
+  "world": "prebola",
+  "slot": "THIRD",
+  "native": 896,
+  "r": {
+   "d": {
+    "css": 427,
+    "x1": 0.48,
+    "x2": 0.95
+   },
+   "dw": {
+    "css": 514,
+    "x1": 0.57,
+    "x2": 1.15
+   },
+   "t": {
+    "css": 375,
+    "x1": 0.42,
+    "x2": 0.84
+   },
+   "m": {
+    "css": 350,
+    "x1": 0.39,
+    "x2": 0.78
+   }
+  },
+  "worst2": 0.95,
+  "worst1920": 0.57,
+  "verdict": "SHARP"
+ },
+ {
+  "id": "think-prism-light",
+  "world": "prebola",
+  "slot": "THIRD",
+  "native": 1216,
+  "r": {
+   "d": {
+    "css": 427,
+    "x1": 0.35,
+    "x2": 0.7
+   },
+   "dw": {
+    "css": 514,
+    "x1": 0.42,
+    "x2": 0.85
+   },
+   "t": {
+    "css": 375,
+    "x1": 0.31,
+    "x2": 0.62
+   },
+   "m": {
+    "css": 350,
+    "x1": 0.29,
+    "x2": 0.58
+   }
+  },
+  "worst2": 0.7,
+  "worst1920": 0.42,
+  "verdict": "SHARP"
+ },
+ {
+  "id": "make-packaging-system",
+  "world": "prebola",
+  "slot": "HALF",
+  "native": 896,
+  "r": {
+   "d": {
+    "css": 652,
+    "x1": 0.73,
+    "x2": 1.46
+   },
+   "dw": {
+    "css": 786,
+    "x1": 0.88,
+    "x2": 1.75
+   },
+   "t": {
+    "css": 770,
+    "x1": 0.86,
+    "x2": 1.72
+   },
+   "m": {
+    "css": 350,
+    "x1": 0.39,
+    "x2": 0.78
+   }
+  },
+  "worst2": 1.72,
+  "worst1920": 0.88,
+  "verdict": "UPSCALE-B"
+ },
+ {
+  "id": "make-product-splash",
+  "world": "prebola",
+  "slot": "THIRD",
+  "native": 896,
+  "r": {
+   "d": {
+    "css": 427,
+    "x1": 0.48,
+    "x2": 0.95
+   },
+   "dw": {
+    "css": 514,
+    "x1": 0.57,
+    "x2": 1.15
+   },
+   "t": {
+    "css": 375,
+    "x1": 0.42,
+    "x2": 0.84
+   },
+   "m": {
+    "css": 350,
+    "x1": 0.39,
+    "x2": 0.78
+   }
+  },
+  "worst2": 0.95,
+  "worst1920": 0.57,
+  "verdict": "SHARP"
+ },
+ {
+  "id": "make-set-stairs",
+  "world": "prebola",
+  "slot": "WIDE",
+  "native": 1344,
+  "r": {
+   "d": {
+    "css": 877,
+    "x1": 0.65,
+    "x2": 1.31
+   },
+   "dw": {
+    "css": 1057,
+    "x1": 0.79,
+    "x2": 1.57
+   },
+   "t": {
+    "css": 770,
+    "x1": 0.57,
+    "x2": 1.15
+   },
+   "m": {
+    "css": 350,
+    "x1": 0.26,
+    "x2": 0.52
+   }
+  },
+  "worst2": 1.31,
+  "worst1920": 0.79,
+  "verdict": "OK (≤1.5× browser upscale)"
+ },
+ {
+  "id": "build-device-desk",
+  "world": "prebola",
+  "slot": "WIDE",
+  "native": 1344,
+  "r": {
+   "d": {
+    "css": 877,
+    "x1": 0.65,
+    "x2": 1.31
+   },
+   "dw": {
+    "css": 1057,
+    "x1": 0.79,
+    "x2": 1.57
+   },
+   "t": {
+    "css": 770,
+    "x1": 0.57,
+    "x2": 1.15
+   },
+   "m": {
+    "css": 350,
+    "x1": 0.26,
+    "x2": 0.52
+   }
+  },
+  "worst2": 1.31,
+  "worst1920": 0.79,
+  "verdict": "OK (≤1.5× browser upscale)"
+ },
+ {
+  "id": "build-glass-layers",
+  "world": "prebola",
+  "slot": "THIRD",
+  "native": 896,
+  "r": {
+   "d": {
+    "css": 427,
+    "x1": 0.48,
+    "x2": 0.95
+   },
+   "dw": {
+    "css": 514,
+    "x1": 0.57,
+    "x2": 1.15
+   },
+   "t": {
+    "css": 375,
+    "x1": 0.42,
+    "x2": 0.84
+   },
+   "m": {
+    "css": 350,
+    "x1": 0.39,
+    "x2": 0.78
+   }
+  },
+  "worst2": 0.95,
+  "worst1920": 0.57,
+  "verdict": "SHARP"
+ },
+ {
+  "id": "build-chrome-macro",
+  "world": "prebola",
+  "slot": "THIRD",
+  "native": 1216,
+  "r": {
+   "d": {
+    "css": 427,
+    "x1": 0.35,
+    "x2": 0.7
+   },
+   "dw": {
+    "css": 514,
+    "x1": 0.42,
+    "x2": 0.85
+   },
+   "t": {
+    "css": 375,
+    "x1": 0.31,
+    "x2": 0.62
+   },
+   "m": {
+    "css": 350,
+    "x1": 0.29,
+    "x2": 0.58
+   }
+  },
+  "worst2": 0.7,
+  "worst1920": 0.42,
+  "verdict": "SHARP"
+ },
+ {
+  "id": "grow-thermal-market",
+  "world": "heat",
+  "slot": "FULL",
+  "native": 1344,
+  "r": {
+   "d": {
+    "css": 1440,
+    "x1": 1.07,
+    "x2": 2.14
+   },
+   "dw": {
+    "css": 1920,
+    "x1": 1.43,
+    "x2": 2.86
+   },
+   "t": {
+    "css": 834,
+    "x1": 0.62,
+    "x2": 1.24
+   },
+   "m": {
+    "css": 390,
+    "x1": 0.29,
+    "x2": 0.58
+   }
+  },
+  "worst2": 2.14,
+  "worst1920": 1.43,
+  "verdict": "UPSCALE-A"
+ },
+ {
+  "id": "grow-billboard-night",
+  "world": "heat",
+  "slot": "WIDE",
+  "native": 1344,
+  "r": {
+   "d": {
+    "css": 877,
+    "x1": 0.65,
+    "x2": 1.31
+   },
+   "dw": {
+    "css": 1057,
+    "x1": 0.79,
+    "x2": 1.57
+   },
+   "t": {
+    "css": 770,
+    "x1": 0.57,
+    "x2": 1.15
+   },
+   "m": {
+    "css": 350,
+    "x1": 0.26,
+    "x2": 0.52
+   }
+  },
+  "worst2": 1.31,
+  "worst1920": 0.79,
+  "verdict": "OK (≤1.5× browser upscale)"
+ },
+ {
+  "id": "grow-ember-abstract",
+  "world": "heat",
+  "slot": "TEXTURE",
+  "native": 896,
+  "r": {
+   "d": {
+    "css": 1440,
+    "x1": 1.61,
+    "x2": 3.21
+   },
+   "dw": {
+    "css": 1920,
+    "x1": 2.14,
+    "x2": 4.29
+   },
+   "t": {
+    "css": 834,
+    "x1": 0.93,
+    "x2": 1.86
+   },
+   "m": {
+    "css": 390,
+    "x1": 0.44,
+    "x2": 0.87
+   }
+  },
+  "worst2": 3.21,
+  "worst1920": 2.14,
+  "verdict": "OK (≤3.5× browser upscale, soft by nature)"
+ },
+ {
+  "id": "re-tower-golden-hour",
+  "world": "realestate",
+  "slot": "HALF (desktop/tablet; mobile uses re-tower-golden-hour-mobile)",
+  "native": 896,
+  "r": {
+   "d": {
+    "css": 652,
+    "x1": 0.73,
+    "x2": 1.46
+   },
+   "dw": {
+    "css": 786,
+    "x1": 0.88,
+    "x2": 1.75
+   },
+   "t": {
+    "css": 770,
+    "x1": 0.86,
+    "x2": 1.72
+   }
+  },
+  "worst2": 1.72,
+  "worst1920": 0.88,
+  "verdict": "UPSCALE-A"
+ },
+ {
+  "id": "re-tower-golden-hour-mobile",
+  "world": "realestate",
+  "slot": "FULL (mobile only)",
+  "native": 768,
+  "r": {
+   "m": {
+    "css": 390,
+    "x1": 0.51,
+    "x2": 1.02
+   }
+  },
+  "worst2": 1.02,
+  "worst1920": 0,
+  "verdict": "OK (≤1.25× browser upscale)"
+ },
+ {
+  "id": "re-tower-monsoon-dusk",
+  "world": "realestate",
+  "slot": "FULL",
+  "native": 1344,
+  "r": {
+   "d": {
+    "css": 1440,
+    "x1": 1.07,
+    "x2": 2.14
+   },
+   "dw": {
+    "css": 1920,
+    "x1": 1.43,
+    "x2": 2.86
+   },
+   "t": {
+    "css": 834,
+    "x1": 0.62,
+    "x2": 1.24
+   },
+   "m": {
+    "css": 390,
+    "x1": 0.29,
+    "x2": 0.58
+   }
+  },
+  "worst2": 2.14,
+  "worst1920": 1.43,
+  "verdict": "UPSCALE-A"
+ },
+ {
+  "id": "re-township-aerial",
+  "world": "realestate",
+  "slot": "WIDE",
+  "native": 1344,
+  "r": {
+   "d": {
+    "css": 877,
+    "x1": 0.65,
+    "x2": 1.31
+   },
+   "dw": {
+    "css": 1057,
+    "x1": 0.79,
+    "x2": 1.57
+   },
+   "t": {
+    "css": 770,
+    "x1": 0.57,
+    "x2": 1.15
+   },
+   "m": {
+    "css": 350,
+    "x1": 0.26,
+    "x2": 0.52
+   }
+  },
+  "worst2": 1.31,
+  "worst1920": 0.79,
+  "verdict": "OK (≤1.5× browser upscale)"
+ },
+ {
+  "id": "re-interior-living",
+  "world": "realestate",
+  "slot": "HALF",
+  "native": 1216,
+  "r": {
+   "d": {
+    "css": 652,
+    "x1": 0.54,
+    "x2": 1.07
+   },
+   "dw": {
+    "css": 786,
+    "x1": 0.65,
+    "x2": 1.29
+   },
+   "t": {
+    "css": 770,
+    "x1": 0.63,
+    "x2": 1.27
+   },
+   "m": {
+    "css": 350,
+    "x1": 0.29,
+    "x2": 0.58
+   }
+  },
+  "worst2": 1.27,
+  "worst1920": 0.65,
+  "verdict": "OK (≤1.5× browser upscale)"
+ },
+ {
+  "id": "re-commercial-fins",
+  "world": "realestate",
+  "slot": "THIRD",
+  "native": 896,
+  "r": {
+   "d": {
+    "css": 427,
+    "x1": 0.48,
+    "x2": 0.95
+   },
+   "dw": {
+    "css": 514,
+    "x1": 0.57,
+    "x2": 1.15
+   },
+   "t": {
+    "css": 375,
+    "x1": 0.42,
+    "x2": 0.84
+   },
+   "m": {
+    "css": 350,
+    "x1": 0.39,
+    "x2": 0.78
+   }
+  },
+  "worst2": 0.95,
+  "worst1920": 0.57,
+  "verdict": "SHARP"
+ },
+ {
+  "id": "re-architectural-model",
+  "world": "realestate",
+  "slot": "HALF",
+  "native": 1216,
+  "r": {
+   "d": {
+    "css": 652,
+    "x1": 0.54,
+    "x2": 1.07
+   },
+   "dw": {
+    "css": 786,
+    "x1": 0.65,
+    "x2": 1.29
+   },
+   "t": {
+    "css": 770,
+    "x1": 0.63,
+    "x2": 1.27
+   },
+   "m": {
+    "css": 350,
+    "x1": 0.29,
+    "x2": 0.58
+   }
+  },
+  "worst2": 1.27,
+  "worst1920": 0.65,
+  "verdict": "OK (≤1.5× browser upscale)"
+ },
+ {
+  "id": "re-site-dawn",
+  "world": "realestate",
+  "slot": "WIDE",
+  "native": 1344,
+  "r": {
+   "d": {
+    "css": 877,
+    "x1": 0.65,
+    "x2": 1.31
+   },
+   "dw": {
+    "css": 1057,
+    "x1": 0.79,
+    "x2": 1.57
+   },
+   "t": {
+    "css": 770,
+    "x1": 0.57,
+    "x2": 1.15
+   },
+   "m": {
+    "css": 350,
+    "x1": 0.26,
+    "x2": 0.52
+   }
+  },
+  "worst2": 1.31,
+  "worst1920": 0.79,
+  "verdict": "OK (≤1.5× browser upscale)"
+ },
+ {
+  "id": "re-material-board",
+  "world": "realestate",
+  "slot": "THIRD",
+  "native": 1024,
+  "r": {
+   "d": {
+    "css": 427,
+    "x1": 0.42,
+    "x2": 0.83
+   },
+   "dw": {
+    "css": 514,
+    "x1": 0.5,
+    "x2": 1
+   },
+   "t": {
+    "css": 375,
+    "x1": 0.37,
+    "x2": 0.73
+   },
+   "m": {
+    "css": 350,
+    "x1": 0.34,
+    "x2": 0.68
+   }
+  },
+  "worst2": 0.83,
+  "worst1920": 0.5,
+  "verdict": "SHARP"
+ },
+ {
+  "id": "nm-hero-cliff",
+  "world": "ninemonsoons",
+  "slot": "FULL (desktop/tablet; mobile uses nm-hero-cliff-mobile)",
+  "native": 1344,
+  "r": {
+   "d": {
+    "css": 1440,
+    "x1": 1.07,
+    "x2": 2.14
+   },
+   "dw": {
+    "css": 1920,
+    "x1": 1.43,
+    "x2": 2.86
+   },
+   "t": {
+    "css": 834,
+    "x1": 0.62,
+    "x2": 1.24
+   }
+  },
+  "worst2": 2.14,
+  "worst1920": 1.43,
+  "verdict": "UPSCALE-A"
+ },
+ {
+  "id": "nm-hero-cliff-mobile",
+  "world": "ninemonsoons",
+  "slot": "FULL (mobile only)",
+  "native": 768,
+  "r": {
+   "m": {
+    "css": 390,
+    "x1": 0.51,
+    "x2": 1.02
+   }
+  },
+  "worst2": 1.02,
+  "worst1920": 0,
+  "verdict": "OK (≤1.25× browser upscale)"
+ },
+ {
+  "id": "nm-coast",
+  "world": "ninemonsoons",
+  "slot": "FULL",
+  "native": 1536,
+  "r": {
+   "d": {
+    "css": 1440,
+    "x1": 0.94,
+    "x2": 1.88
+   },
+   "dw": {
+    "css": 1920,
+    "x1": 1.25,
+    "x2": 2.5
+   },
+   "t": {
+    "css": 834,
+    "x1": 0.54,
+    "x2": 1.09
+   },
+   "m": {
+    "css": 390,
+    "x1": 0.25,
+    "x2": 0.51
+   }
+  },
+  "worst2": 1.88,
+  "worst1920": 1.25,
+  "verdict": "UPSCALE-A"
+ },
+ {
+  "id": "nm-interior-rain",
+  "world": "ninemonsoons",
+  "slot": "HALF",
+  "native": 896,
+  "r": {
+   "d": {
+    "css": 652,
+    "x1": 0.73,
+    "x2": 1.46
+   },
+   "dw": {
+    "css": 786,
+    "x1": 0.88,
+    "x2": 1.75
+   },
+   "t": {
+    "css": 770,
+    "x1": 0.86,
+    "x2": 1.72
+   },
+   "m": {
+    "css": 350,
+    "x1": 0.39,
+    "x2": 0.78
+   }
+  },
+  "worst2": 1.72,
+  "worst1920": 0.88,
+  "verdict": "UPSCALE-B"
+ },
+ {
+  "id": "nm-rain-macro",
+  "world": "ninemonsoons",
+  "slot": "TEXTURE",
+  "native": 1216,
+  "r": {
+   "d": {
+    "css": 1440,
+    "x1": 1.18,
+    "x2": 2.37
+   },
+   "dw": {
+    "css": 1920,
+    "x1": 1.58,
+    "x2": 3.16
+   },
+   "t": {
+    "css": 834,
+    "x1": 0.69,
+    "x2": 1.37
+   },
+   "m": {
+    "css": 390,
+    "x1": 0.32,
+    "x2": 0.64
+   }
+  },
+  "worst2": 2.37,
+  "worst1920": 1.58,
+  "verdict": "OK (≤3.5× browser upscale, soft by nature)"
+ },
+ {
+  "id": "nm-campaign-window",
+  "world": "ninemonsoons",
+  "slot": "HALF",
+  "native": 896,
+  "r": {
+   "d": {
+    "css": 652,
+    "x1": 0.73,
+    "x2": 1.46
+   },
+   "dw": {
+    "css": 786,
+    "x1": 0.88,
+    "x2": 1.75
+   },
+   "t": {
+    "css": 770,
+    "x1": 0.86,
+    "x2": 1.72
+   },
+   "m": {
+    "css": 350,
+    "x1": 0.39,
+    "x2": 0.78
+   }
+  },
+  "worst2": 1.72,
+  "worst1920": 0.88,
+  "verdict": "UPSCALE-B"
+ },
+ {
+  "id": "nm-pool-rain",
+  "world": "ninemonsoons",
+  "slot": "WIDE",
+  "native": 1344,
+  "r": {
+   "d": {
+    "css": 877,
+    "x1": 0.65,
+    "x2": 1.31
+   },
+   "dw": {
+    "css": 1057,
+    "x1": 0.79,
+    "x2": 1.57
+   },
+   "t": {
+    "css": 770,
+    "x1": 0.57,
+    "x2": 1.15
+   },
+   "m": {
+    "css": 350,
+    "x1": 0.26,
+    "x2": 0.52
+   }
+  },
+  "worst2": 1.31,
+  "worst1920": 0.79,
+  "verdict": "OK (≤1.5× browser upscale)"
+ },
+ {
+  "id": "nm-materials",
+  "world": "ninemonsoons",
+  "slot": "THIRD",
+  "native": 1024,
+  "r": {
+   "d": {
+    "css": 427,
+    "x1": 0.42,
+    "x2": 0.83
+   },
+   "dw": {
+    "css": 514,
+    "x1": 0.5,
+    "x2": 1
+   },
+   "t": {
+    "css": 375,
+    "x1": 0.37,
+    "x2": 0.73
+   },
+   "m": {
+    "css": 350,
+    "x1": 0.34,
+    "x2": 0.68
+   }
+  },
+  "worst2": 0.83,
+  "worst1920": 0.5,
+  "verdict": "SHARP"
+ },
+ {
+  "id": "ccc-hero-bottle",
+  "world": "coldcutchai",
+  "slot": "HALF",
+  "native": 896,
+  "r": {
+   "d": {
+    "css": 652,
+    "x1": 0.73,
+    "x2": 1.46
+   },
+   "dw": {
+    "css": 786,
+    "x1": 0.88,
+    "x2": 1.75
+   },
+   "t": {
+    "css": 770,
+    "x1": 0.86,
+    "x2": 1.72
+   },
+   "m": {
+    "css": 350,
+    "x1": 0.39,
+    "x2": 0.78
+   }
+  },
+  "worst2": 1.72,
+  "worst1920": 0.88,
+  "verdict": "UPSCALE-A"
+ },
+ {
+  "id": "ccc-splash",
+  "world": "coldcutchai",
+  "slot": "HALF",
+  "native": 896,
+  "r": {
+   "d": {
+    "css": 652,
+    "x1": 0.73,
+    "x2": 1.46
+   },
+   "dw": {
+    "css": 786,
+    "x1": 0.88,
+    "x2": 1.75
+   },
+   "t": {
+    "css": 770,
+    "x1": 0.86,
+    "x2": 1.72
+   },
+   "m": {
+    "css": 350,
+    "x1": 0.39,
+    "x2": 0.78
+   }
+  },
+  "worst2": 1.72,
+  "worst1920": 0.88,
+  "verdict": "UPSCALE-B"
+ },
+ {
+  "id": "ccc-flatlay",
+  "world": "coldcutchai",
+  "slot": "THIRD",
+  "native": 1024,
+  "r": {
+   "d": {
+    "css": 427,
+    "x1": 0.42,
+    "x2": 0.83
+   },
+   "dw": {
+    "css": 514,
+    "x1": 0.5,
+    "x2": 1
+   },
+   "t": {
+    "css": 375,
+    "x1": 0.37,
+    "x2": 0.73
+   },
+   "m": {
+    "css": 350,
+    "x1": 0.34,
+    "x2": 0.68
+   }
+  },
+  "worst2": 0.83,
+  "worst1920": 0.5,
+  "verdict": "SHARP"
+ },
+ {
+  "id": "ccc-ecom-packshot",
+  "world": "coldcutchai",
+  "slot": "THIRD",
+  "native": 1024,
+  "r": {
+   "d": {
+    "css": 427,
+    "x1": 0.42,
+    "x2": 0.83
+   },
+   "dw": {
+    "css": 514,
+    "x1": 0.5,
+    "x2": 1
+   },
+   "t": {
+    "css": 375,
+    "x1": 0.37,
+    "x2": 0.73
+   },
+   "m": {
+    "css": 350,
+    "x1": 0.34,
+    "x2": 0.68
+   }
+  },
+  "worst2": 0.83,
+  "worst1920": 0.5,
+  "verdict": "SHARP"
+ },
+ {
+  "id": "ccc-summer-street",
+  "world": "coldcutchai",
+  "slot": "THIRD",
+  "native": 896,
+  "r": {
+   "d": {
+    "css": 427,
+    "x1": 0.48,
+    "x2": 0.95
+   },
+   "dw": {
+    "css": 514,
+    "x1": 0.57,
+    "x2": 1.15
+   },
+   "t": {
+    "css": 375,
+    "x1": 0.42,
+    "x2": 0.84
+   },
+   "m": {
+    "css": 350,
+    "x1": 0.39,
+    "x2": 0.78
+   }
+  },
+  "worst2": 0.95,
+  "worst1920": 0.57,
+  "verdict": "SHARP"
+ },
+ {
+  "id": "ccc-unboxing",
+  "world": "coldcutchai",
+  "slot": "WIDE",
+  "native": 1216,
+  "r": {
+   "d": {
+    "css": 877,
+    "x1": 0.72,
+    "x2": 1.44
+   },
+   "dw": {
+    "css": 1057,
+    "x1": 0.87,
+    "x2": 1.74
+   },
+   "t": {
+    "css": 770,
+    "x1": 0.63,
+    "x2": 1.27
+   },
+   "m": {
+    "css": 350,
+    "x1": 0.29,
+    "x2": 0.58
+   }
+  },
+  "worst2": 1.44,
+  "worst1920": 0.87,
+  "verdict": "OK (≤1.5× browser upscale)"
+ },
+ {
+  "id": "ccc-ice-texture",
+  "world": "coldcutchai",
+  "slot": "TEXTURE",
+  "native": 1024,
+  "r": {
+   "d": {
+    "css": 1440,
+    "x1": 1.41,
+    "x2": 2.81
+   },
+   "dw": {
+    "css": 1920,
+    "x1": 1.88,
+    "x2": 3.75
+   },
+   "t": {
+    "css": 834,
+    "x1": 0.81,
+    "x2": 1.63
+   },
+   "m": {
+    "css": 390,
+    "x1": 0.38,
+    "x2": 0.76
+   }
+  },
+  "worst2": 2.81,
+  "worst1920": 1.88,
+  "verdict": "OK (≤3.5× browser upscale, soft by nature)"
+ },
+ {
+  "id": "ss-hotel-exterior",
+  "world": "slowstation",
+  "slot": "FULL (desktop/tablet; mobile uses ss-hotel-exterior-mobile)",
+  "native": 1344,
+  "r": {
+   "d": {
+    "css": 1440,
+    "x1": 1.07,
+    "x2": 2.14
+   },
+   "dw": {
+    "css": 1920,
+    "x1": 1.43,
+    "x2": 2.86
+   },
+   "t": {
+    "css": 834,
+    "x1": 0.62,
+    "x2": 1.24
+   }
+  },
+  "worst2": 2.14,
+  "worst1920": 1.43,
+  "verdict": "UPSCALE-A"
+ },
+ {
+  "id": "ss-hotel-exterior-mobile",
+  "world": "slowstation",
+  "slot": "FULL (mobile only)",
+  "native": 768,
+  "r": {
+   "m": {
+    "css": 390,
+    "x1": 0.51,
+    "x2": 1.02
+   }
+  },
+  "worst2": 1.02,
+  "worst1920": 0,
+  "verdict": "OK (≤1.25× browser upscale)"
+ },
+ {
+  "id": "ss-mountains",
+  "world": "slowstation",
+  "slot": "FULL",
+  "native": 1536,
+  "r": {
+   "d": {
+    "css": 1440,
+    "x1": 0.94,
+    "x2": 1.88
+   },
+   "dw": {
+    "css": 1920,
+    "x1": 1.25,
+    "x2": 2.5
+   },
+   "t": {
+    "css": 834,
+    "x1": 0.54,
+    "x2": 1.09
+   },
+   "m": {
+    "css": 390,
+    "x1": 0.25,
+    "x2": 0.51
+   }
+  },
+  "worst2": 1.88,
+  "worst1920": 1.25,
+  "verdict": "UPSCALE-A"
+ },
+ {
+  "id": "ss-room",
+  "world": "slowstation",
+  "slot": "HALF",
+  "native": 896,
+  "r": {
+   "d": {
+    "css": 652,
+    "x1": 0.73,
+    "x2": 1.46
+   },
+   "dw": {
+    "css": 786,
+    "x1": 0.88,
+    "x2": 1.75
+   },
+   "t": {
+    "css": 770,
+    "x1": 0.86,
+    "x2": 1.72
+   },
+   "m": {
+    "css": 350,
+    "x1": 0.39,
+    "x2": 0.78
+   }
+  },
+  "worst2": 1.72,
+  "worst1920": 0.88,
+  "verdict": "UPSCALE-B"
+ },
+ {
+  "id": "ss-lounge",
+  "world": "slowstation",
+  "slot": "WIDE",
+  "native": 1216,
+  "r": {
+   "d": {
+    "css": 877,
+    "x1": 0.72,
+    "x2": 1.44
+   },
+   "dw": {
+    "css": 1057,
+    "x1": 0.87,
+    "x2": 1.74
+   },
+   "t": {
+    "css": 770,
+    "x1": 0.63,
+    "x2": 1.27
+   },
+   "m": {
+    "css": 350,
+    "x1": 0.29,
+    "x2": 0.58
+   }
+  },
+  "worst2": 1.44,
+  "worst1920": 0.87,
+  "verdict": "OK (≤1.5× browser upscale)"
+ },
+ {
+  "id": "ss-train-curve",
+  "world": "slowstation",
+  "slot": "WIDE",
+  "native": 1344,
+  "r": {
+   "d": {
+    "css": 877,
+    "x1": 0.65,
+    "x2": 1.31
+   },
+   "dw": {
+    "css": 1057,
+    "x1": 0.79,
+    "x2": 1.57
+   },
+   "t": {
+    "css": 770,
+    "x1": 0.57,
+    "x2": 1.15
+   },
+   "m": {
+    "css": 350,
+    "x1": 0.26,
+    "x2": 0.52
+   }
+  },
+  "worst2": 1.31,
+  "worst1920": 0.79,
+  "verdict": "OK (≤1.5× browser upscale)"
+ },
+ {
+  "id": "ss-detail-key",
+  "world": "slowstation",
+  "slot": "THIRD",
+  "native": 1024,
+  "r": {
+   "d": {
+    "css": 427,
+    "x1": 0.42,
+    "x2": 0.83
+   },
+   "dw": {
+    "css": 514,
+    "x1": 0.5,
+    "x2": 1
+   },
+   "t": {
+    "css": 375,
+    "x1": 0.37,
+    "x2": 0.73
+   },
+   "m": {
+    "css": 350,
+    "x1": 0.34,
+    "x2": 0.68
+   }
+  },
+  "worst2": 0.83,
+  "worst1920": 0.5,
+  "verdict": "SHARP"
+ },
+ {
+  "id": "bg-paper-fibre",
+  "world": "prebola",
+  "slot": "TEXTURE",
+  "native": 1024,
+  "r": {
+   "d": {
+    "css": 1440,
+    "x1": 1.41,
+    "x2": 2.81
+   },
+   "dw": {
+    "css": 1920,
+    "x1": 1.88,
+    "x2": 3.75
+   },
+   "t": {
+    "css": 834,
+    "x1": 0.81,
+    "x2": 1.63
+   },
+   "m": {
+    "css": 390,
+    "x1": 0.38,
+    "x2": 0.76
+   }
+  },
+  "worst2": 2.81,
+  "worst1920": 1.88,
+  "verdict": "OK (≤3.5× browser upscale, soft by nature)"
+ },
+ {
+  "id": "bg-leaf-shadow-wall",
+  "world": "prebola",
+  "slot": "TEXTURE",
+  "native": 1344,
+  "r": {
+   "d": {
+    "css": 1440,
+    "x1": 1.07,
+    "x2": 2.14
+   },
+   "dw": {
+    "css": 1920,
+    "x1": 1.43,
+    "x2": 2.86
+   },
+   "t": {
+    "css": 834,
+    "x1": 0.62,
+    "x2": 1.24
+   },
+   "m": {
+    "css": 390,
+    "x1": 0.29,
+    "x2": 0.58
+   }
+  },
+  "worst2": 2.14,
+  "worst1920": 1.43,
+  "verdict": "OK (≤3.5× browser upscale, soft by nature)"
+ }
+]

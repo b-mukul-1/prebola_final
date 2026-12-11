@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype 03 · HEAT / GROW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/proto.css">
+<style>
+  body{background:var(--night)}
+  .grow{position:relative;min-height:100svh;overflow:hidden;color:var(--white-hot);padding:56px var(--m);display:flex;flex-direction:column;justify-content:space-between}
+  canvas#c{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+  .grow > *{position:relative;z-index:1}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+  .top > div{min-width:0;max-width:100%}
+  .word{font-family:var(--f-display);font-weight:800;font-size:min(16.5vw,250px);line-height:.8;letter-spacing:-0.05em;margin:0;color:var(--cold-text,#6B7C8B);transition:color .25s linear,text-shadow .25s linear}
+  .lead{font-size:22px;line-height:1.45;max-width:520px;margin:18px 0 0}
+  .lead .it{color:var(--hot)}
+  .cards{display:flex;gap:18px;flex-wrap:wrap}
+  .card{width:210px;height:260px;border:2px solid rgba(255,246,229,.35);padding:16px;display:flex;flex-direction:column;justify-content:space-between;background:rgba(11,10,10,.55);transition:transform .5s var(--ease-spring),border-color .3s,box-shadow .3s}
+  .card b{font-family:var(--f-display);font-weight:800;font-size:26px;letter-spacing:-0.03em;line-height:1}
+  .card.hot{transform:translateY(-10px) rotate(-1.5deg) scale(1.04);border-color:var(--hot);box-shadow:0 0 60px rgba(255,122,0,.45)}
+  .scale{width:min(520px,100%)}
+  .bar{height:10px;background:linear-gradient(90deg,var(--cold),#5B6B78 22%,var(--ember) 52%,var(--flame) 70%,var(--hot) 86%,var(--white-hot));position:relative}
+  .bar i{position:absolute;top:-7px;width:4px;height:24px;background:var(--white-hot);box-shadow:0 0 14px var(--flame);left:0;transform:translateX(-50%)}
+  .scale .lbls{display:flex;justify-content:space-between;margin-top:8px;color:#C9D1D9}
+  .bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+  @media (max-width:760px){.grow{padding:40px var(--m) 70px}.card{width:46%;height:180px}.card b{font-size:20px}.lead{font-size:18px}}
+</style>
+</head>
+<body>
+<section class="grow" id="grow">
+  <canvas id="c" aria-hidden="true"></canvas>
+  <div class="top">
+    <div><span class="lbl" style="color:var(--hot)">04 — Grow · performance</span>
+      <h2 class="word" id="word">GROW</h2>
+      <p class="lead">Attention is <span class="it">heat.</span> We put it where it turns into customers — and show you honestly what worked.</p>
+    </div>
+  </div>
+  <div class="bottom">
+    <div class="cards" id="cards">
+      <div class="card"><span class="lbl">Reel · 9:16</span><b>Hot take: chai is better cold.</b></div>
+      <div class="card"><span class="lbl">Search ad</span><b>Boutique hill stay, book direct.</b></div>
+      <div class="card"><span class="lbl">Landing page</span><b>Plan a site visit this Sunday.</b></div>
+    </div>
+    <div class="scale" aria-hidden="true"><div class="bar"><i id="needle"></i></div><div class="lbls lbl"><span>Cold</span><span>Noticed</span><span>Wanted</span></div></div>
+  </div>
+</section>
+<div class="proto-tag">Prototype 03 · heat / grow · not production</div>
+<div class="hud" id="hud">starting…</div>
+<script type="module" src="03-heat-grow.js"></script>
+</body>
+</html>

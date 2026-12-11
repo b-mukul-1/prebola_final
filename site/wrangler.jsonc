@@ -1,0 +1,13 @@
+// Cloudflare Workers — static assets only (Stage 5 hosting decision, 2026-12-10).
+// The marketing site is a static Astro build served from ./dist. No server rendering.
+// The contact-form handler (M6) will be a separate Worker endpoint; its destination comes from
+// environment variables only (CONTACT_TO, CONTACT_FROM) and is never hardcoded.
+{
+  "name": "prebola-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

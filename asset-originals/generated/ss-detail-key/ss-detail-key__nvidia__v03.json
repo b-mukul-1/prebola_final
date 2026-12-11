@@ -1,0 +1,11 @@
+{
+ "slot": "ss-detail-key",
+ "provider": "nvidia",
+ "model": "black-forest-labs/flux-3-image-klein",
+ "costUSD": 0,
+ "seed": null,
+ "size": "1024x1024",
+ "aspect": "1:1",
+ "prompt": "A twelve-room boutique hotel at the end of a slow hill train in the Indian Himalayan foothills: warm, unhurried hospitality photography. Stone and timber, wool, brass, enamel, pine forest and mist. Palette: warm cream (#F3EEE4), deep forest green (#12241C, #1F4D3A), peach morning light (#FFB38A), terracotta (#C8402B). Film-like softness, gentle grain, human warmth without showing faces.\n\nA heavy antique brass room key on a plain smooth terracotta leather fob (completely plain, unstamped, unembossed) resting on cream linen beside a cup of tea and a sprig of pine, soft window light, shallow depth of field.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.",
+ "generated": "2026-12-10T15:53:11.836Z"
+}

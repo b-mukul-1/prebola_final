@@ -1,0 +1,20 @@
+{
+ "slot": "ss-hotel-exterior",
+ "retouchedFrom": "asset-originals/generated/ss-hotel-exterior/ss-hotel-exterior__nvidia__v01.jpg",
+ "operations": [
+  {
+   "op": "fill",
+   "rect": [
+    0.7415,
+    0.4475,
+    0.7725,
+    0.4665
+   ],
+   "feather": 1,
+   "grain": 5,
+   "why": "pseudo-lettering on the small cream signboard under the right-hand porch gable; board and frame kept, lettering replaced with the board's own colour"
+  }
+ ],
+ "tool": "asset-studio/tools/retouch.js (sharp median/clone/blur with feathered masks)",
+ "date": "2026-12-10T17:14:43.149Z"
+}

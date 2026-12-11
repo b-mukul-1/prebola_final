@@ -1,0 +1,140 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DS-Components</title><link rel="stylesheet" href="prebola.css">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;family=Manrope:wght@400;500;600;700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</head><body>
+
+<div class="pb" style="width: 1600px; min-height: 2600px; padding: 72px; display: flex; flex-direction: column; gap: 48px">
+
+  <div class="row between center">
+    <span class="lbl">PREBOLA design system · 03 — Components &amp; interactions</span>
+    <span class="lbl c-muted">States shown statically · motion specified in Stage 4</span>
+  </div>
+
+  <section class="g12" style="row-gap: 0">
+    <div class="s8 col" style="gap: 18px">
+      <span class="lbl">Navigation · desktop</span>
+      <div style="border: 2px solid var(--ink); background: var(--putty)">
+        <nav class="nav" aria-label="Example main navigation" style="padding: 22px 28px">
+          <a href="#" class="logo">PREB<span class="o"></span>LA</a>
+          <div class="links">
+            <a href="#"><sup>01</sup>Work</a><a href="#"><sup>02</sup>Services</a><a href="#"><sup>03</sup>Real Estate</a><a href="#"><sup>04</sup>Studio</a>
+            <a href="#" class="btn">Talk about your project <span class="dot">↗</span></a>
+          </div>
+        </nav>
+      </div>
+      <span class="lbl c-muted">Scrolled state — condensed floating pill, hides on scroll down, returns on scroll up</span>
+      <div style="display: flex; justify-content: center; padding: 18px; background: var(--paper); border: 2px dashed var(--ink)">
+        <div style="display: flex; align-items: center; gap: 26px; background: var(--ink); color: var(--putty); border-radius: 999px; padding: 8px 8px 8px 24px">
+          <span class="logo" style="font-size: 22px">PREB<span class="o"></span>LA</span>
+          <span class="lbl">Work</span><span class="lbl">Services</span><span class="lbl">Real Estate</span><span class="lbl">Studio</span>
+          <a href="#" class="btn btn-signal" style="min-height: 46px; padding-left: 18px">Talk <span class="dot" style="width: 32px; height: 32px">↗</span></a>
+        </div>
+      </div>
+      <div class="row" style="gap: 12px; margin-top: 6px">
+        <span class="small" style="max-width: 760px">Hover a link: its mono index flips to an object icon, a squiggle draws under it. The CTA is magnetic. The current page is underlined with a 2 px rule.</span>
+      </div>
+    </div>
+    <div class="s4 row" style="gap: 20px; justify-content: flex-end">
+      <div class="col" style="gap: 10px">
+        <span class="lbl">Mobile · closed</span>
+        <div style="width: 190px; height: 380px; border: 2px solid var(--ink); border-radius: 26px; background: var(--putty); overflow: hidden; display: flex; flex-direction: column">
+          <div class="row between center" style="padding: 14px 14px"><span class="logo" style="font-size: 20px">PREB<span class="o"></span>LA</span><span style="width: 36px; height: 36px; border-radius: 50%; background: var(--ink); display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><i style="display: block; width: 14px; height: 2px; background: var(--putty)"></i><i style="display: block; width: 14px; height: 2px; background: var(--putty)"></i></span></div>
+          <div style="flex: 1"></div>
+          <div class="row" style="gap: 6px; padding: 10px; background: var(--ink)"><span style="flex: 1; background: var(--putty); color: var(--ink); border-radius: 999px; padding: 8px; text-align: center; font-family: var(--f-mono); font-size: 9px">WHATSAPP</span><span style="flex: 1.4; background: var(--signal); border-radius: 999px; padding: 8px; text-align: center; font-family: var(--f-mono); font-size: 9px">TALK TO US</span></div>
+        </div>
+      </div>
+      <div class="col" style="gap: 10px">
+        <span class="lbl">Mobile · menu open</span>
+        <div style="width: 190px; height: 380px; border: 2px solid var(--ink); border-radius: 26px; background: var(--signal); overflow: hidden; display: flex; flex-direction: column; padding: 14px; gap: 6px; position: relative">
+          <div class="row between center"><span class="logo" style="font-size: 20px">PREB<span class="o" style="background: var(--ink)"></span>LA</span><span style="width: 36px; height: 36px; border-radius: 50%; background: var(--ink); color: var(--signal); display: inline-flex; align-items: center; justify-content: center; font-size: 18px">×</span></div>
+          <span style="font-family: var(--f-display); font-weight: 800; font-size: 32px; line-height: .95; letter-spacing: -0.05em; margin-top: 16px">Work</span>
+          <span style="font-family: var(--f-display); font-weight: 800; font-size: 24px; line-height: .95; letter-spacing: -0.05em">Services</span>
+          <span style="font-family: var(--f-display); font-weight: 800; font-size: 24px; line-height: .95; letter-spacing: -0.05em">Real Estate</span>
+          <span style="font-family: var(--f-display); font-weight: 800; font-size: 32px; line-height: .95; letter-spacing: -0.05em">Studio</span>
+          <span class="spark abs" style="right: 18px; top: 120px; width: 28px; height: 28px"></span>
+          <span style="margin-top: auto; font-family: var(--f-mono); font-size: 9px; letter-spacing: .06em">WHATSAPP · EMAIL · TALK ABOUT YOUR PROJECT</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="col" style="gap: 18px">
+    <div class="row between end"><span class="lbl">Buttons · default / magnetic hover / pressed</span><span class="lbl c-muted">Min height 56 (52 mobile) · arrow-dot rotates 45° on hover</span></div>
+    <div style="display: grid; grid-template-columns: 200px repeat(3, minmax(0, 1fr)); gap: 20px; align-items: center">
+      <span class="lbl">Primary</span>
+      <div><a href="#" class="btn">Talk about your project <span class="dot">→</span></a></div>
+      <div style="position: relative"><span class="abs" style="inset: 0 auto auto 0; width: 330px; height: 56px; border: 2px dashed var(--muted); border-radius: 999px"></span><a href="#" class="btn" style="transform: translate(8px, -6px)">Talk about your project <span class="dot" style="transform: rotate(-45deg)">→</span></a></div>
+      <div><a href="#" class="btn" style="transform: scale(.97); background: var(--ink-2)">Talk about your project <span class="dot">→</span></a></div>
+      <span class="lbl">Signal</span>
+      <div><a href="#" class="btn btn-signal">See the work <span class="dot">→</span></a></div>
+      <div><a href="#" class="btn btn-signal" style="transform: translate(8px, -6px)">See the work <span class="dot" style="transform: rotate(-45deg)">→</span></a></div>
+      <div><a href="#" class="btn btn-signal" style="transform: scale(.97)">See the work <span class="dot">→</span></a></div>
+      <span class="lbl">Ghost / Lemon (dark)</span>
+      <div><a href="#" class="btn btn-ghost">Plan a project launch <span class="dot">→</span></a></div>
+      <div class="bg-ink" style="padding: 10px; display: inline-flex"><a href="#" class="btn btn-lemon">Enter Real Estate <span class="dot">→</span></a></div>
+      <div class="bg-ink" style="padding: 10px; display: inline-flex"><a href="#" class="btn btn-ghost-p">Explore the concept <span class="dot">→</span></a></div>
+    </div>
+  </section>
+
+  <section class="col" style="gap: 18px">
+    <span class="lbl">Cursor states (desktop only)</span>
+    <div class="row" style="gap: 48px; align-items: center">
+      <div class="col center" style="gap: 10px"><div style="width: 12px; height: 12px; border-radius: 50%; background: var(--ink)"></div><span class="lbl">Default dot</span></div>
+      <div class="col center" style="gap: 10px"><div style="width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--signal)"></div><span class="lbl">Link ring</span></div>
+      <div class="col center" style="gap: 10px"><div style="width: 96px; height: 96px; border-radius: 50%; background: var(--lemon); display: flex; align-items: center; justify-content: center" class="lbl">View</div><span class="lbl">Over work</span></div>
+      <div class="col center" style="gap: 10px"><div style="width: 96px; height: 96px; border-radius: 50%; background: var(--cobalt); color: var(--putty); display: flex; align-items: center; justify-content: center" class="lbl">← Drag →</div><span class="lbl">Over 3D</span></div>
+      <div class="col center" style="gap: 10px"><div style="width: 96px; height: 96px; border-radius: 50%; background: var(--ink); color: var(--putty); display: flex; align-items: center; justify-content: center" class="lbl">Hold</div><span class="lbl">Hold to reveal</span></div>
+      <div class="col center" style="gap: 10px"><div style="width: 96px; height: 96px; border-radius: 50%; background: radial-gradient(circle, var(--white-hot) 0, var(--hot) 18%, var(--flame) 40%, rgba(232,52,28,0) 70%)"></div><span class="lbl">GROW · thermal glow</span></div>
+      <div class="col center" style="gap: 10px"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11.5v-2a1.5 1.5 0 0 1 3 0V12"/><path d="M14 10.5a1.5 1.5 0 0 1 3 0V12"/><path d="M17 11.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7L4.3 15a1.5 1.5 0 0 1 2.4-1.8L8 15"/></svg><span class="lbl">Grab (stickers)</span></div>
+    </div>
+  </section>
+
+  <section class="g12" style="row-gap: 0">
+    <div class="s6 col" style="gap: 16px">
+      <span class="lbl">Chips · industry switcher · filters</span>
+      <div class="row" style="gap: 10px">
+        <span class="chip">Startups &amp; tech</span><span class="chip on">D2C &amp; e-com</span><span class="chip">Hospitality</span><span class="chip">Lifestyle</span><span class="chip">Established brands</span><span class="chip" style="background: var(--lemon)">Real estate ✱</span>
+      </div>
+      <div style="height: 150px; background: var(--lemon); border: 2px solid var(--ink); display: flex; align-items: center; justify-content: space-between; padding: 0 28px; overflow: hidden">
+        <span class="hd">Products people want to <span class="it">hold.</span></span>
+        <div class="obj s bottle" style="margin-top: 60px"><div class="cap"></div><div class="neck"></div><div class="body"><div class="band"><b>CHAI</b></div></div></div>
+      </div>
+      <span class="small c-muted">Selecting a chip swaps the stage colour, the object (it assembles) and the headline.</span>
+    </div>
+    <div class="s6 col" style="gap: 16px; padding-left: 32px">
+      <span class="lbl">Form fields · default / focus / error</span>
+      <div class="col" style="gap: 4px"><label class="lbl" for="f1">Your name</label><input id="f1" type="text" placeholder="Type your name" style="height: 60px; border: 0; border-bottom: 2px solid var(--ink); background: transparent; font-family: var(--f-display); font-weight: 700; font-size: 26px; padding: 0; color: var(--ink)"></div>
+      <div class="col" style="gap: 4px"><label class="lbl c-cobalt" for="f2">Phone / WhatsApp</label><input id="f2" type="tel" value="+91 98" style="height: 60px; border: 0; border-bottom: 3px solid var(--cobalt); background: rgba(255,225,77,.35); font-family: var(--f-display); font-weight: 700; font-size: 26px; padding: 0 8px; color: var(--ink)"></div>
+      <div class="col" style="gap: 4px"><label class="lbl" for="f3">Email</label><input id="f3" type="email" value="hello@" style="height: 60px; border: 0; border-bottom: 2px solid var(--signal-ink); background: transparent; font-family: var(--f-display); font-weight: 700; font-size: 26px; padding: 0; color: var(--ink)"><span class="small c-sig">That email looks incomplete — check the part after @.</span></div>
+    </div>
+  </section>
+
+  <section class="g12" style="row-gap: 24px">
+    <div class="s12 concept-bar"><span class="spark"></span>PREBOLA concept · a fictional brand created to show how we think · not a real business · not for sale<span class="spark"></span></div>
+    <div class="s7 col" style="gap: 0">
+      <span class="lbl" style="margin-bottom: 12px">Accordion (FAQ)</span>
+      <div style="border-top: 2px solid var(--ink); padding: 20px 0; display: flex; justify-content: space-between; align-items: center"><span class="tt">Do you only work with real estate?</span><span style="width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: var(--putty); display: inline-flex; align-items: center; justify-content: center; font-size: 22px">×</span></div>
+      <p class="body" style="padding-bottom: 20px">No. PREBOLA is a creative digital marketing agency for ambitious brands. Real estate is our deepest specialisation.</p>
+      <div style="border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); padding: 20px 0; display: flex; justify-content: space-between; align-items: center"><span class="tt">Do you show client results?</span><span style="width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--ink); display: inline-flex; align-items: center; justify-content: center; font-size: 22px">+</span></div>
+    </div>
+    <div class="s5 col" style="gap: 16px; padding-left: 32px">
+      <span class="lbl">Loader — the O assembles</span>
+      <div style="height: 200px; background: var(--ink); color: var(--putty); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px">
+        <span class="logo" style="font-size: 54px">PREB<span class="o" style="background: transparent; border: 4px solid var(--signal); box-sizing: border-box"></span>LA</span>
+        <span class="lbl">Assembling the studio…</span>
+      </div>
+      <span class="small c-muted">Letters drop in one by one; the O fills like a plinth being poured, then the page wipes upward. Under 1.5 s, skippable.</span>
+    </div>
+  </section>
+
+  <section style="background: var(--signal); overflow: hidden">
+    <div class="marquee"><span>THINK</span><span class="spark ink"></span><span class="ol">MAKE</span><span class="spark ink"></span><span>BUILD</span><span class="spark ink"></span><span class="ol">GROW</span><span class="spark ink"></span><span>THINK</span><span class="spark ink"></span><span class="ol">MAKE</span></div>
+  </section>
+
+  <section style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; border-top: 2px solid var(--ink); padding-top: 20px">
+    <div class="col" style="gap: 6px"><span class="lbl">Interactive stickers</span><span class="small">Desktop: drag them anywhere; they spring back on scroll. Mobile: max one per screen, static.</span></div>
+    <div class="col" style="gap: 6px"><span class="lbl">Word swap on hover</span><span class="small">"wanted" → "loved" → "shared" → "visited". Each swap is a letter-by-letter flip.</span></div>
+    <div class="col" style="gap: 6px"><span class="lbl">Page transition · plinth wipe</span><span class="small">A signal circle (the O) expands from the click point, the next page's object lands on it.</span></div>
+  </section>
+</div>
+</body></html>

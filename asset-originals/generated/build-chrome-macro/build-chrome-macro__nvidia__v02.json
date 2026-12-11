@@ -1,0 +1,11 @@
+{
+ "slot": "build-chrome-macro",
+ "provider": "nvidia",
+ "model": "black-forest-labs/flux-3-image-klein",
+ "costUSD": 0,
+ "seed": null,
+ "size": "1216x832",
+ "aspect": "3:2",
+ "prompt": "PREBOLA studio world: editorial still-life and set-design photography, medium-format camera, sculptural composition with generous negative space. Palette held strictly to warm putty beige (#EDE6DA), signal red-orange (#FF4A1C), cobalt blue (#2B3DFF), a small accent of lemon yellow (#FFE14D) and soft black. Matte plaster and glossy lacquer surfaces, chrome accents. Hard directional daylight with soft-edged shadows, occasional coloured gel light.\n\nMacro photograph of the polished chrome edge of a phone and its side button, reflecting a signal red-orange and putty studio, razor-thin depth of field.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.",
+ "generated": "2026-12-10T15:38:37.619Z"
+}

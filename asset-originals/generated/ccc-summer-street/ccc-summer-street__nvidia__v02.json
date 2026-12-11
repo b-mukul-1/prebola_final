@@ -1,0 +1,11 @@
+{
+ "slot": "ccc-summer-street",
+ "provider": "nvidia",
+ "model": "black-forest-labs/flux-3-image-klein",
+ "costUSD": 0,
+ "seed": null,
+ "size": "896x1152",
+ "aspect": "4:5",
+ "prompt": "COLD CUT CHAI (fictional ready-to-drink cold chai brand, Indian D2C): bold, sunny, graphic product photography. Palette: chai brown (#5A2E1A), milky cream (#FFF4E2), hot orange (#FF7A1A), ice blue (#CDEBFF), cardamom green (#3E7B3A) used sparingly. Hard summer sun, crisp shadows, condensation and ice, playful but premium consumer-brand campaign quality. Bottles are clean, symmetrical, with a plain blank label area (label artwork is added later).\n\nCampaign photograph: a sweating bottle of iced chai with a blank label on a sun-bleached concrete ledge in a hot Indian summer street, harsh noon shadows, an orange wall behind, heat in the air.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.",
+ "generated": "2026-12-10T15:46:33.869Z"
+}

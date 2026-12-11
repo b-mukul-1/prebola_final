@@ -1,0 +1,557 @@
+{
+ "models": [
+  {
+   "path": "asset-originals/models/prebola-hero.v0.1.glb",
+   "bytes": 1449800,
+   "meshes": 53,
+   "triangles": 27858,
+   "materials": [
+    "chrome",
+    "clay",
+    "glass-window",
+    "ink-matte",
+    "lacquer-cobalt",
+    "lacquer-cobalt-deep",
+    "lacquer-lemon",
+    "lacquer-putty",
+    "lacquer-signal",
+    "screen-swappable"
+   ],
+   "partsWithExplode": 49
+  },
+  {
+   "path": "asset-originals/models/hero-bottle.v0.1.glb",
+   "bytes": 169972,
+   "meshes": 5,
+   "triangles": 6488,
+   "materials": [
+    "ink-matte",
+    "lacquer-cobalt",
+    "lacquer-cobalt-deep",
+    "lacquer-lemon"
+   ],
+   "partsWithExplode": 4
+  },
+  {
+   "path": "asset-originals/models/hero-phone.v0.1.glb",
+   "bytes": 543344,
+   "meshes": 9,
+   "triangles": 5726,
+   "materials": [
+    "chrome",
+    "ink-matte",
+    "screen-swappable"
+   ],
+   "partsWithExplode": 6
+  },
+  {
+   "path": "asset-originals/models/hero-tower.v0.1.glb",
+   "bytes": 107208,
+   "meshes": 29,
+   "triangles": 4820,
+   "materials": [
+    "chrome",
+    "clay",
+    "glass-window",
+    "lacquer-signal"
+   ],
+   "partsWithExplode": 29
+  },
+  {
+   "path": "asset-originals/models/hero-key.v0.1.glb",
+   "bytes": 309128,
+   "meshes": 4,
+   "triangles": 5496,
+   "materials": [
+    "chrome",
+    "ink-matte",
+    "lacquer-lemon"
+   ],
+   "partsWithExplode": 4
+  },
+  {
+   "path": "asset-originals/models/hero-bag.v0.1.glb",
+   "bytes": 322460,
+   "meshes": 6,
+   "triangles": 5328,
+   "materials": [
+    "ink-matte",
+    "lacquer-lemon",
+    "lacquer-putty",
+    "lacquer-signal"
+   ],
+   "partsWithExplode": 6
+  },
+  {
+   "path": "asset-originals/models/prebola-tower-kit.v0.1.glb",
+   "bytes": 157620,
+   "meshes": 10,
+   "triangles": 1550,
+   "materials": [
+    "chrome",
+    "clay",
+    "glass-window",
+    "ink-matte",
+    "lacquer-putty"
+   ],
+   "partsWithExplode": 3
+  }
+ ],
+ "renders": {
+  "hero-lineup-assembled": {
+   "name": "hero-lineup-assembled",
+   "dest": "homepage",
+   "page": "Home · hero poster (tier C) and pre-3D placeholder",
+   "objects": [
+    "bottle",
+    "phone",
+    "tower",
+    "key",
+    "bag"
+   ],
+   "bg": "#EDE6DA",
+   "w": 2400,
+   "h": 1000,
+   "scale": 1.5,
+   "el": 7,
+   "pad": 1.12,
+   "desc": "The five hero objects assembled in a row on putty, 3/4 view, soft contact shadows",
+   "rendered": {
+    "name": "hero-lineup-assembled",
+    "w": 3600,
+    "h": 1500,
+    "calls": 104,
+    "triangles": 55334
+   },
+   "renderedAt": "2026-12-10"
+  },
+  "hero-lineup-exploded": {
+   "name": "hero-lineup-exploded",
+   "dest": "homepage",
+   "page": "Home · hover / disassembled state reference",
+   "objects": [
+    "bottle",
+    "phone",
+    "tower",
+    "key",
+    "bag"
+   ],
+   "bg": "#EDE6DA",
+   "w": 2400,
+   "h": 1000,
+   "scale": 1.5,
+   "el": 7,
+   "pad": 1.12,
+   "explode": 1,
+   "desc": "The five hero objects disassembled along their explode vectors",
+   "rendered": {
+    "name": "hero-lineup-exploded",
+    "w": 3600,
+    "h": 1500,
+    "calls": 104,
+    "triangles": 55334
+   },
+   "renderedAt": "2026-12-10"
+  },
+  "hero-mobile-stack": {
+   "name": "hero-mobile-stack",
+   "dest": "mobile-fallbacks",
+   "page": "Home · mobile hero poster (tier C)",
+   "objects": [
+    "bottle",
+    "tower",
+    "bag",
+    "phone",
+    "key"
+   ],
+   "arrange": "stack",
+   "bg": "#EDE6DA",
+   "w": 1080,
+   "h": 1350,
+   "scale": 2,
+   "el": 14,
+   "pad": 1.15,
+   "shiftY": -0.12,
+   "jitter": true,
+   "desc": "Objects in two staggered rows, framed low so the HTML headline sits above",
+   "rendered": {
+    "name": "hero-mobile-stack",
+    "w": 2160,
+    "h": 2700,
+    "calls": 104,
+    "triangles": 55334
+   },
+   "renderedAt": "2026-12-10"
+  },
+  "think-exploded-system": {
+   "name": "think-exploded-system",
+   "dest": "services/think",
+   "page": "Services · THINK",
+   "objects": [
+    "bottle",
+    "tower",
+    "bag",
+    "phone",
+    "key"
+   ],
+   "arrange": "stack",
+   "bg": "#FFE14D",
+   "bounce": "#FF4A1C",
+   "w": 1600,
+   "h": 2000,
+   "scale": 2,
+   "el": 40,
+   "pad": 1.08,
+   "explode": 1.25,
+   "ry": -0.2,
+   "jitter": true,
+   "desc": "Every hero object taken apart, seen from above on lemon — the plan before the make",
+   "rendered": {
+    "name": "think-exploded-system",
+    "w": 3200,
+    "h": 4000,
+    "calls": 104,
+    "triangles": 55334
+   },
+   "renderedAt": "2026-12-10"
+  },
+  "make-bottle-signal": {
+   "name": "make-bottle-signal",
+   "dest": "services/make",
+   "page": "Services · MAKE",
+   "objects": [
+    "bottle"
+   ],
+   "bg": "#FF4A1C",
+   "bounce": "#FFE14D",
+   "plinth": "#C2320B",
+   "w": 1600,
+   "h": 2000,
+   "scale": 2,
+   "el": 10,
+   "pad": 1.5,
+   "desc": "Cobalt bottle on a signal plinth against signal — product campaign colour block",
+   "rendered": {
+    "name": "make-bottle-signal",
+    "w": 3200,
+    "h": 4000,
+    "calls": 13,
+    "triangles": 13746
+   },
+   "renderedAt": "2026-12-10"
+  },
+  "build-phone-cobalt": {
+   "name": "build-phone-cobalt",
+   "dest": "services/build",
+   "page": "Services · BUILD",
+   "objects": [
+    "phone"
+   ],
+   "bg": "#2B3DFF",
+   "bounce": "#FFE14D",
+   "plinth": "#1626C9",
+   "shadowOpacity": 0.35,
+   "w": 1600,
+   "h": 2000,
+   "scale": 2,
+   "el": 10,
+   "pad": 1.5,
+   "explode": 0.55,
+   "ry": -0.6,
+   "desc": "Chrome phone slightly disassembled (screen, glass, camera) on cobalt",
+   "rendered": {
+    "name": "build-phone-cobalt",
+    "w": 3200,
+    "h": 4000,
+    "calls": 18,
+    "triangles": 11838
+   },
+   "renderedAt": "2026-12-10"
+  },
+  "grow-bag-heat": {
+   "name": "grow-bag-heat",
+   "dest": "services/grow",
+   "page": "Services · GROW (HEAT)",
+   "objects": [
+    "bag"
+   ],
+   "bg": "#0B0A0A",
+   "keyColor": "#FFD23F",
+   "key": 2.4,
+   "rimColor": "#E8341C",
+   "rim": 4.2,
+   "bounce": "#FF7A00",
+   "bounceI": 0.4,
+   "env": 0.25,
+   "shadow": "#000000",
+   "shadowOpacity": 0.6,
+   "plinth": "#2E3A46",
+   "w": 1600,
+   "h": 2000,
+   "scale": 2,
+   "el": 10,
+   "pad": 1.5,
+   "desc": "Signal bag on a cold plinth, hot key light and ember rim — HEAT palette",
+   "rendered": {
+    "name": "grow-bag-heat",
+    "w": 3200,
+    "h": 4000,
+    "calls": 15,
+    "triangles": 11426
+   },
+   "renderedAt": "2026-12-10"
+  },
+  "tower-hero-putty": {
+   "name": "tower-hero-putty",
+   "dest": "real-estate",
+   "page": "Real Estate · hero object / tier C poster",
+   "objects": [
+    "tower"
+   ],
+   "bg": "#EDE6DA",
+   "w": 1600,
+   "h": 2000,
+   "scale": 2,
+   "el": 12,
+   "pad": 1.3,
+   "desc": "Lacquer tower with clay podium and chrome crown, 3/4 view",
+   "rendered": {
+    "name": "tower-hero-putty",
+    "w": 3200,
+    "h": 4000,
+    "calls": 59,
+    "triangles": 9642
+   },
+   "renderedAt": "2026-12-10"
+  },
+  "tower-exploded-blueprint": {
+   "name": "tower-exploded-blueprint",
+   "dest": "real-estate",
+   "page": "Real Estate · \"from site plan\" phase card",
+   "objects": [
+    "tower"
+   ],
+   "bg": "#EDE6DA",
+   "w": 1600,
+   "h": 2000,
+   "scale": 2,
+   "el": 12,
+   "pad": 1.3,
+   "explode": 1.6,
+   "desc": "Tower floors pulled apart — the plan stage of the 5-phase story",
+   "rendered": {
+    "name": "tower-exploded-blueprint",
+    "w": 3200,
+    "h": 4000,
+    "calls": 59,
+    "triangles": 9642
+   },
+   "renderedAt": "2026-12-10"
+  },
+  "tower-dusk-lit": {
+   "name": "tower-dusk-lit",
+   "dest": "real-estate",
+   "page": "Real Estate · \"to site visit\" phase card",
+   "objects": [
+    "tower"
+   ],
+   "bg": "#0A1030",
+   "keyColor": "#FFB547",
+   "key": 1.2,
+   "rimColor": "#FF7A00",
+   "rim": 2,
+   "bounce": "#2B3DFF",
+   "env": 0.2,
+   "lit": 2.2,
+   "shadowOpacity": 0.5,
+   "w": 1600,
+   "h": 2000,
+   "scale": 2,
+   "el": 12,
+   "pad": 1.3,
+   "desc": "The tower at dusk with lit glass bands",
+   "rendered": {
+    "name": "tower-dusk-lit",
+    "w": 3200,
+    "h": 4000,
+    "calls": 59,
+    "triangles": 9642
+   },
+   "renderedAt": "2026-12-10"
+  },
+  "key-hospitality-cobalt": {
+   "name": "key-hospitality-cobalt",
+   "dest": "homepage",
+   "page": "Home · industry switcher (Hospitality)",
+   "objects": [
+    "key"
+   ],
+   "bg": "#2B3DFF",
+   "bounce": "#FFE14D",
+   "plinth": "#1626C9",
+   "shadowOpacity": 0.35,
+   "w": 1600,
+   "h": 2000,
+   "scale": 2,
+   "el": 10,
+   "pad": 1.55,
+   "ry": -0.7,
+   "desc": "Lemon key tag with chrome ring on a cobalt plinth",
+   "rendered": {
+    "name": "key-hospitality-cobalt",
+    "w": 3200,
+    "h": 4000,
+    "calls": 11,
+    "triangles": 11762
+   },
+   "renderedAt": "2026-12-10"
+  },
+  "mobile-bottle": {
+   "name": "mobile-bottle",
+   "dest": "mobile-fallbacks",
+   "page": "Mobile · bottle still (tier C, verb strip / shelf)",
+   "objects": [
+    "bottle"
+   ],
+   "bg": "#EDE6DA",
+   "w": 1080,
+   "h": 1080,
+   "scale": 2,
+   "el": 10,
+   "pad": 1.4,
+   "desc": "bottle alone on putty, square, matched framing",
+   "rendered": {
+    "name": "mobile-bottle",
+    "w": 2160,
+    "h": 2160,
+    "calls": 11,
+    "triangles": 12978
+   },
+   "renderedAt": "2026-12-10"
+  },
+  "mobile-phone": {
+   "name": "mobile-phone",
+   "dest": "mobile-fallbacks",
+   "page": "Mobile · phone still (tier C, verb strip / shelf)",
+   "objects": [
+    "phone"
+   ],
+   "bg": "#EDE6DA",
+   "w": 1080,
+   "h": 1080,
+   "scale": 2,
+   "el": 10,
+   "pad": 1.4,
+   "desc": "phone alone on putty, square, matched framing",
+   "rendered": {
+    "name": "mobile-phone",
+    "w": 2160,
+    "h": 2160,
+    "calls": 16,
+    "triangles": 11070
+   },
+   "renderedAt": "2026-12-10"
+  },
+  "mobile-tower": {
+   "name": "mobile-tower",
+   "dest": "mobile-fallbacks",
+   "page": "Mobile · tower still (tier C, verb strip / shelf)",
+   "objects": [
+    "tower"
+   ],
+   "bg": "#EDE6DA",
+   "w": 1080,
+   "h": 1080,
+   "scale": 2,
+   "el": 10,
+   "pad": 1.4,
+   "desc": "tower alone on putty, square, matched framing",
+   "rendered": {
+    "name": "mobile-tower",
+    "w": 2160,
+    "h": 2160,
+    "calls": 59,
+    "triangles": 9642
+   },
+   "renderedAt": "2026-12-10"
+  },
+  "mobile-key": {
+   "name": "mobile-key",
+   "dest": "mobile-fallbacks",
+   "page": "Mobile · key still (tier C, verb strip / shelf)",
+   "objects": [
+    "key"
+   ],
+   "bg": "#EDE6DA",
+   "w": 1080,
+   "h": 1080,
+   "scale": 2,
+   "el": 10,
+   "pad": 1.4,
+   "desc": "key alone on putty, square, matched framing",
+   "rendered": {
+    "name": "mobile-key",
+    "w": 2160,
+    "h": 2160,
+    "calls": 9,
+    "triangles": 10994
+   },
+   "renderedAt": "2026-12-10"
+  },
+  "mobile-bag": {
+   "name": "mobile-bag",
+   "dest": "mobile-fallbacks",
+   "page": "Mobile · bag still (tier C, verb strip / shelf)",
+   "objects": [
+    "bag"
+   ],
+   "bg": "#EDE6DA",
+   "w": 1080,
+   "h": 1080,
+   "scale": 2,
+   "el": 10,
+   "pad": 1.4,
+   "desc": "bag alone on putty, square, matched framing",
+   "rendered": {
+    "name": "mobile-bag",
+    "w": 2160,
+    "h": 2160,
+    "calls": 13,
+    "triangles": 10658
+   },
+   "renderedAt": "2026-12-10"
+  }
+ },
+ "textures": [
+  {
+   "name": "grain-tile-256",
+   "w": 256,
+   "h": 256
+  },
+  {
+   "name": "putty-paper-1024",
+   "w": 1024,
+   "h": 1024
+  },
+  {
+   "name": "blueprint-grid-2048",
+   "w": 2048,
+   "h": 2048
+  },
+  {
+   "name": "heat-ramp-1024x32",
+   "w": 1024,
+   "h": 32
+  },
+  {
+   "name": "window-mask-512x64",
+   "w": 512,
+   "h": 64
+  },
+  {
+   "name": "halftone-tile-256",
+   "w": 256,
+   "h": 256
+  }
+ ]
+}

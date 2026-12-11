@@ -1,0 +1,44 @@
+{
+ "slot": "ccc-hero-bottle",
+ "retouchedFrom": "asset-originals/generated/ccc-hero-bottle/ccc-hero-bottle__nvidia__v01.jpg",
+ "operations": [
+  {
+   "op": "median",
+   "rect": [
+    0.645,
+    0.415,
+    0.674,
+    0.705
+   ],
+   "size": 35,
+   "feather": 6,
+   "why": "pseudo-lettering printed vertically along the right edge of the blank label"
+  },
+  {
+   "op": "median",
+   "rect": [
+    0.332,
+    0.425,
+    0.35,
+    0.64
+   ],
+   "size": 31,
+   "feather": 5,
+   "why": "pseudo-lettering along the left edge of the label"
+  },
+  {
+   "op": "median",
+   "rect": [
+    0.395,
+    0.15,
+    0.585,
+    0.265
+   ],
+   "size": 31,
+   "feather": 10,
+   "why": "foam squiggle in the neck that reads as a face"
+  }
+ ],
+ "tool": "asset-studio/tools/retouch.js (sharp median/clone/blur with feathered masks)",
+ "date": "2026-12-10T17:12:27.334Z"
+}

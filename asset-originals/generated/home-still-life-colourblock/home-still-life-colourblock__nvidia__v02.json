@@ -1,0 +1,11 @@
+{
+ "slot": "home-still-life-colourblock",
+ "provider": "nvidia",
+ "model": "black-forest-labs/flux-3-image-klein",
+ "costUSD": 0,
+ "seed": null,
+ "size": "896x1152",
+ "aspect": "4:5",
+ "prompt": "PREBOLA studio world: editorial still-life and set-design photography, medium-format camera, sculptural composition with generous negative space. Palette held strictly to warm putty beige (#EDE6DA), signal red-orange (#FF4A1C), cobalt blue (#2B3DFF), a small accent of lemon yellow (#FFE14D) and soft black. Matte plaster and glossy lacquer surfaces, chrome accents. Hard directional daylight with soft-edged shadows, occasional coloured gel light.\n\nEditorial still life: a stack of three sculptural forms — a glossy signal red-orange cylinder, a matte putty sphere, a cobalt lacquer arch — balanced on stepped clay plinths, hard sunlight casting long crisp shadows across a putty wall, one small chrome ball resting on top.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.",
+ "generated": "2026-12-10T15:32:20.735Z"
+}

@@ -1,0 +1,50 @@
+{
+ "slot": "make-set-stairs",
+ "retouchedFrom": "asset-originals/generated/make-set-stairs/make-set-stairs__nvidia__v02.jpg",
+ "operations": [
+  {
+   "op": "clone",
+   "rect": [
+    0.19,
+    0.843,
+    0.289,
+    0.91
+   ],
+   "from": [
+    -0.105,
+    0.004
+   ],
+   "feather": 16,
+   "why": "stray chrome tool lying on the floor in front of the steps (unwanted object)"
+  },
+  {
+   "op": "clone",
+   "rect": [
+    0.289,
+    0.879,
+    0.307,
+    0.907
+   ],
+   "from": [
+    -0.105,
+    0.004
+   ],
+   "feather": 5,
+   "why": "end of the same stray tool, between the blue step and the yellow block"
+  },
+  {
+   "op": "blur",
+   "rect": [
+    0.165,
+    0.835,
+    0.272,
+    0.918
+   ],
+   "sigma": 7,
+   "feather": 12,
+   "why": "blend the cloned floor patch into the surrounding floor gradient"
+  }
+ ],
+ "tool": "asset-studio/tools/retouch.js (sharp median/clone/blur with feathered masks)",
+ "date": "2026-12-10T17:15:53.847Z"
+}

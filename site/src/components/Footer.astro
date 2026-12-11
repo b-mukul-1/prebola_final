@@ -1,0 +1,57 @@
+---
+import Button from './Button.astro';
+import Sticker from './Sticker.astro';
+import Spark from './Spark.astro';
+import Tbc from './Tbc.astro';
+import { NAV, CONCEPTS, CONTACT, whatsappHref } from '../config/site';
+const year = new Date().getFullYear();
+const LETTERS = ['P', 'R', 'E', 'B', 'O', 'L', 'A'];
+---
+<footer class="site-footer" data-footer transition:animate="none">
+  <div class="wrap">
+    <div class="foot-cta">
+      <p class="lbl foot-eyebrow"><Spark size={14} /> Next</p>
+      <p class="dl foot-line">Got something that should be <span class="it c-lemon">wanted?</span></p>
+      <div class="cluster foot-buttons">
+        <Button label="Talk about your project" href={CONTACT.contactPage} variant="lemon" />
+        {CONTACT.whatsapp && <Button label="WhatsApp" href={whatsappHref(CONTACT.whatsapp)} variant="ghost" />}
+      </div>
+    </div>
+
+    <div class="foot-cols">
+      <nav aria-label="Footer: explore" class="foot-col">
+        <p class="lbl foot-h">Explore</p>
+        <ul role="list">{NAV.map(l => <li><a href={l.href}><sup>{l.index}</sup>{l.label}</a></li>)}</ul>
+      </nav>
+      <nav aria-label="Footer: concepts" class="foot-col">
+        <p class="lbl foot-h">Concepts <span class="foot-note">fictional, on purpose</span></p>
+        <ul role="list">{CONCEPTS.map(c => <li><a href={c.href}>{c.label}<span class="foot-note">{c.note}</span></a></li>)}</ul>
+      </nav>
+      <div class="foot-col">
+        <p class="lbl foot-h">Contact</p>
+        <ul role="list">
+          <li><a href={CONTACT.contactPage}>Start a project</a></li>
+          <li>{CONTACT.email ? <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> : <span class="foot-pending">Email <Tbc what="public enquiry email" /></span>}</li>
+          <li>{CONTACT.whatsapp ? <a href={whatsappHref(CONTACT.whatsapp)}>WhatsApp</a> : <span class="foot-pending">WhatsApp <Tbc what="WhatsApp Business number" /></span>}</li>
+          {CONTACT.socials.map(s => <li><a href={s.href} rel="me noopener">{s.label}</a></li>)}
+        </ul>
+      </div>
+      <div class="foot-col foot-col--honest">
+        <Sticker annotates="the honesty rule for the whole site" tone="lemon" rotate={-3}>No borrowed logos. No invented numbers.</Sticker>
+        <button type="button" class="chip motion-toggle" aria-pressed="false" data-motion-toggle>Reduce motion</button>
+      </div>
+    </div>
+  </div>
+
+  <p class="mega-mark" role="img" aria-label="PREBOLA" data-mega>
+    {LETTERS.map((l, i) => l === 'O'
+      ? <span class="mega-o" aria-hidden="true" data-letter={i}></span>
+      : <span class="mega-l" aria-hidden="true" data-letter={i}>{l}</span>)}
+  </p>
+
+  <div class="wrap foot-legal">
+    <p class="small">© {year} PREBOLA{CONTACT.legalName ? ` · ${CONTACT.legalName}` : ''} <Tbc what="company legal name" /></p>
+    <p class="small foot-legal-links"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></p>
+    <p class="lbl foot-tag">Built to be wanted.</p>
+  </div>
+</footer>

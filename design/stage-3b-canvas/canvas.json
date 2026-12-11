@@ -1,0 +1,441 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "Artboard-2juk.dc.html": {
+   "h": 844,
+   "handmade": true,
+   "title": "Phone",
+   "w": 390,
+   "x": 0,
+   "y": 0
+  },
+  "Main.dc.html": {
+   "x": 520,
+   "y": 260,
+   "w": 1440,
+   "h": 900,
+   "title": "A · ASSEMBLY — Homepage hero",
+   "expand": "fill"
+  },
+  "A-System.dc.html": {
+   "x": 2040,
+   "y": 260,
+   "w": 1440,
+   "h": 1100,
+   "title": "A · ASSEMBLY — System, industries, Real Estate mode"
+  },
+  "B-Hero.dc.html": {
+   "x": 520,
+   "y": 1780,
+   "w": 1440,
+   "h": 900,
+   "title": "B · HEAT — Homepage hero",
+   "expand": "fill"
+  },
+  "B-System.dc.html": {
+   "x": 2040,
+   "y": 1780,
+   "w": 1440,
+   "h": 1100,
+   "title": "B · HEAT — System, industries, Real Estate mode"
+  },
+  "C-Hero.dc.html": {
+   "x": 520,
+   "y": 3300,
+   "w": 1440,
+   "h": 900,
+   "title": "C · HOARDING — Homepage hero",
+   "expand": "fill"
+  },
+  "C-System.dc.html": {
+   "x": 2040,
+   "y": 3300,
+   "w": 1440,
+   "h": 1100,
+   "title": "C · HOARDING — System, industries, Real Estate mode"
+  },
+  "DS-Brand.dc.html": {
+   "x": 0,
+   "y": 260,
+   "w": 1600,
+   "h": 2760,
+   "title": "01 · Brand: wordmark, colour, type, grid",
+   "page": "system"
+  },
+  "DS-Elements.dc.html": {
+   "x": 1680,
+   "y": 260,
+   "w": 1600,
+   "h": 2760,
+   "title": "02 · Graphic kit, image treatment, 3D direction",
+   "page": "system"
+  },
+  "DS-Components.dc.html": {
+   "x": 3360,
+   "y": 260,
+   "w": 1600,
+   "h": 2760,
+   "title": "03 · Components and interactions",
+   "page": "system"
+  },
+  "Home.dc.html": {
+   "x": 0,
+   "y": 260,
+   "w": 1440,
+   "h": 8000,
+   "title": "Home (1/2)",
+   "expand": "fill",
+   "page": "desktop"
+  },
+  "Services.dc.html": {
+   "x": 1520,
+   "y": 260,
+   "w": 1440,
+   "h": 7080,
+   "title": "Services",
+   "expand": "fill",
+   "page": "desktop"
+  },
+  "RealEstate.dc.html": {
+   "x": 3040,
+   "y": 260,
+   "w": 1440,
+   "h": 8000,
+   "title": "Real Estate (1/2)",
+   "expand": "fill",
+   "page": "desktop"
+  },
+  "Work.dc.html": {
+   "x": 4560,
+   "y": 260,
+   "w": 1440,
+   "h": 3460,
+   "title": "Work",
+   "expand": "fill",
+   "page": "desktop"
+  },
+  "NineMonsoons.dc.html": {
+   "x": 6080,
+   "y": 260,
+   "w": 1440,
+   "h": 6200,
+   "title": "Concept · NINE MONSOONS",
+   "expand": "fill",
+   "page": "desktop"
+  },
+  "ColdCutChai.dc.html": {
+   "x": 7600,
+   "y": 260,
+   "w": 1440,
+   "h": 5870,
+   "title": "Concept · COLD CUT CHAI",
+   "expand": "fill",
+   "page": "desktop"
+  },
+  "SlowStation.dc.html": {
+   "x": 9120,
+   "y": 260,
+   "w": 1440,
+   "h": 6040,
+   "title": "Concept · SLOW STATION",
+   "expand": "fill",
+   "page": "desktop"
+  },
+  "Studio.dc.html": {
+   "x": 10640,
+   "y": 260,
+   "w": 1440,
+   "h": 5350,
+   "title": "Studio",
+   "expand": "fill",
+   "page": "desktop"
+  },
+  "Contact.dc.html": {
+   "x": 12160,
+   "y": 260,
+   "w": 1440,
+   "h": 3560,
+   "title": "Contact",
+   "expand": "fill",
+   "page": "desktop"
+  },
+  "M-Home.dc.html": {
+   "x": 0,
+   "y": 260,
+   "w": 390,
+   "h": 8000,
+   "title": "Home · mobile (1/2)",
+   "page": "mobile"
+  },
+  "M-Home-2.dc.html": {
+   "x": 0,
+   "y": 8380,
+   "w": 390,
+   "h": 2200,
+   "title": "Home · mobile (2/2)",
+   "page": "mobile"
+  },
+  "M-Services.dc.html": {
+   "x": 470,
+   "y": 260,
+   "w": 390,
+   "h": 8000,
+   "title": "Services · mobile (1/2)",
+   "page": "mobile"
+  },
+  "M-Services-2.dc.html": {
+   "x": 470,
+   "y": 8380,
+   "w": 390,
+   "h": 1850,
+   "title": "Services · mobile (2/2)",
+   "page": "mobile"
+  },
+  "M-RealEstate.dc.html": {
+   "x": 940,
+   "y": 260,
+   "w": 390,
+   "h": 8000,
+   "title": "Real Estate · mobile (1/2)",
+   "page": "mobile"
+  },
+  "M-RealEstate-2.dc.html": {
+   "x": 940,
+   "y": 8380,
+   "w": 390,
+   "h": 2300,
+   "title": "Real Estate · mobile (2/2)",
+   "page": "mobile"
+  },
+  "M-Work.dc.html": {
+   "x": 1410,
+   "y": 260,
+   "w": 390,
+   "h": 3640,
+   "title": "Work · mobile",
+   "page": "mobile"
+  },
+  "M-NineMonsoons.dc.html": {
+   "x": 1880,
+   "y": 260,
+   "w": 390,
+   "h": 7620,
+   "title": "NINE MONSOONS · mobile",
+   "page": "mobile"
+  },
+  "M-ColdCutChai.dc.html": {
+   "x": 2350,
+   "y": 260,
+   "w": 390,
+   "h": 8000,
+   "title": "COLD CUT CHAI · mobile (1/2)",
+   "page": "mobile"
+  },
+  "M-ColdCutChai-2.dc.html": {
+   "x": 2350,
+   "y": 8380,
+   "w": 390,
+   "h": 450,
+   "title": "COLD CUT CHAI · mobile (2/2)",
+   "page": "mobile"
+  },
+  "M-SlowStation.dc.html": {
+   "x": 2820,
+   "y": 260,
+   "w": 390,
+   "h": 8000,
+   "title": "SLOW STATION · mobile (1/2)",
+   "page": "mobile"
+  },
+  "M-SlowStation-2.dc.html": {
+   "x": 2820,
+   "y": 8380,
+   "w": 390,
+   "h": 280,
+   "title": "SLOW STATION · mobile (2/2)",
+   "page": "mobile"
+  },
+  "M-Studio.dc.html": {
+   "x": 3290,
+   "y": 260,
+   "w": 390,
+   "h": 6940,
+   "title": "Studio · mobile",
+   "page": "mobile"
+  },
+  "M-Contact.dc.html": {
+   "x": 3760,
+   "y": 260,
+   "w": 390,
+   "h": 5200,
+   "title": "Contact · mobile",
+   "page": "mobile"
+  },
+  "Home-2.dc.html": {
+   "x": 0,
+   "y": 8380,
+   "w": 1440,
+   "h": 1400,
+   "title": "Home (2/2)",
+   "page": "desktop"
+  },
+  "RealEstate-2.dc.html": {
+   "x": 3040,
+   "y": 8380,
+   "w": 1440,
+   "h": 700,
+   "title": "Real Estate (2/2)",
+   "page": "desktop"
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-12-10T11:42:09.114Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "view": "canvas",
+  "page": "desktop"
+ },
+ "notes": {
+  "titleA": {
+   "x": 520,
+   "y": 0,
+   "text": "A — ASSEMBLY (recommended)",
+   "kind": "title1",
+   "maxW": 2960
+  },
+  "titleB": {
+   "x": 520,
+   "y": 1520,
+   "text": "B — HEAT",
+   "kind": "title1",
+   "maxW": 2960
+  },
+  "titleC": {
+   "x": 520,
+   "y": 3040,
+   "text": "C — HOARDING",
+   "kind": "title1",
+   "maxW": 2960
+  },
+  "motionA": {
+   "x": 3560,
+   "y": 260,
+   "w": 380,
+   "fill": "orange",
+   "text": "ASSEMBLY · motion\n\n• Hero: each object assembles from floating parts in real-time 3D as the page loads; scroll builds the next one.\n• Hover or drag an object: it explodes into parts, then snaps back.\n• Cursor becomes a tool (hand, pencil, wrench) per section.\n• Real Estate page: the tower assembles floor by floor through the 5 lifecycle phases while the sun moves dawn → night.\n• Phones: pre-rendered object loops (video/Rive) instead of live 3D."
+  },
+  "motionB": {
+   "x": 3560,
+   "y": 1780,
+   "w": 380,
+   "fill": "red",
+   "text": "HEAT · motion\n\n• Full-screen WebGL thermal shader; the cursor leaves heat trails that cool down.\n• Headlines heat from cold slate to white-hot as they scroll into view.\n• The thermal scale is the scroll-progress bar: cold → noticed → wanted.\n• Real Estate page: night skyline whose windows heat up through teaser → reveal → sustain. Never real numbers.\n• Phones: device tilt moves the heat; static thermal stills for reduced motion."
+  },
+  "motionC": {
+   "x": 3560,
+   "y": 3300,
+   "w": 380,
+   "fill": "pink",
+   "text": "HOARDING · motion\n\n• The homepage is a poster wall that re-pastes itself as you scroll (posters slide, overlap, tear).\n• Page transitions: the current page peels off like a poster.\n• Draggable stickers; headlines typeset live, letter by letter.\n• Real Estate page: a construction hoarding peels away floor by floor to reveal the drawing, then the finished building.\n• Cheapest to build: mostly 2D, GSAP-driven."
+  },
+  "titleSystem": {
+   "x": 0,
+   "y": 0,
+   "text": "PREBOLA — Design system (Stage 3B)",
+   "kind": "title1",
+   "maxW": 4960,
+   "page": "system"
+  },
+  "titleDesktop": {
+   "x": 0,
+   "y": 0,
+   "text": "Desktop pages · 1440",
+   "kind": "title1",
+   "maxW": 13600,
+   "page": "desktop"
+  },
+  "titleMobile": {
+   "x": 0,
+   "y": 0,
+   "text": "Mobile pages · 390",
+   "kind": "title1",
+   "maxW": 4150,
+   "page": "mobile"
+  },
+  "guideDesktop": {
+   "x": 13680,
+   "y": 260,
+   "w": 420,
+   "fill": "orange",
+   "page": "desktop",
+   "text": "How to read these designs\n\n• 3D objects are CSS art-direction stand-ins. Real modelled, lit and animated 3D comes in Stages 4–6.\n• Dashed TBC tags = capabilities or facts PREBOLA must confirm before launch.\n• Concept pages carry a permanent concept banner and stamp.\n• No numbers, clients, logos or testimonials are invented anywhere.\n• Motion and interaction notes live on the Design system page (03).\n• Home and Real Estate continue in a (2/2) frame below — a canvas frame tops out at 8,000 px.\n• Verified 2026-12-10: every page rendered in a real browser at 1440 / 1280 / 390 / 360 — no clipping, no horizontal overflow, tap targets ≥ 44 px."
+  },
+  "guideMobile": {
+   "x": 4230,
+   "y": 260,
+   "w": 380,
+   "fill": "orange",
+   "page": "mobile",
+   "text": "Mobile pages render the same page designs at 390 px using the responsive rules.\n\n• The sticky WhatsApp + enquiry bar is shown over the first screen (it stays pinned while scrolling).\n• Long pages continue in a (2/2) frame directly below — a canvas frame tops out at 8,000 px. Frames overlap by 200 px."
+  }
+ },
+ "order": [
+  "Artboard-2juk.dc.html",
+  "Main.dc.html",
+  "A-System.dc.html",
+  "B-Hero.dc.html",
+  "B-System.dc.html",
+  "C-Hero.dc.html",
+  "C-System.dc.html",
+  "DS-Brand.dc.html",
+  "DS-Elements.dc.html",
+  "DS-Components.dc.html",
+  "Home.dc.html",
+  "Home-2.dc.html",
+  "Services.dc.html",
+  "RealEstate.dc.html",
+  "RealEstate-2.dc.html",
+  "Work.dc.html",
+  "NineMonsoons.dc.html",
+  "ColdCutChai.dc.html",
+  "SlowStation.dc.html",
+  "Studio.dc.html",
+  "Contact.dc.html",
+  "M-Home.dc.html",
+  "M-Home-2.dc.html",
+  "M-Services.dc.html",
+  "M-Services-2.dc.html",
+  "M-RealEstate.dc.html",
+  "M-RealEstate-2.dc.html",
+  "M-Work.dc.html",
+  "M-NineMonsoons.dc.html",
+  "M-ColdCutChai.dc.html",
+  "M-ColdCutChai-2.dc.html",
+  "M-SlowStation.dc.html",
+  "M-SlowStation-2.dc.html",
+  "M-Studio.dc.html",
+  "M-Contact.dc.html"
+ ],
+ "pages": [
+  {
+   "id": "directions",
+   "name": "3A Directions"
+  },
+  {
+   "id": "system",
+   "name": "Design system"
+  },
+  {
+   "id": "desktop",
+   "name": "Desktop pages"
+  },
+  {
+   "id": "mobile",
+   "name": "Mobile pages"
+  }
+ ],
+ "title": "Design"
+}

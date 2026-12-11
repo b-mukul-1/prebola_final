@@ -1,0 +1,7 @@
+---
+// 3B: every graphic element annotates something. `annotates` is required and documents what this sticker refers to.
+interface Props { annotates: string; tone?: 'lemon' | 'putty' | 'signal' | 'cobalt'; rotate?: number; class?: string }
+const { annotates, tone = 'lemon', rotate = -3, class: cls = '' } = Astro.props;
+if (!annotates) throw new Error('<Sticker> needs `annotates`: a sticker must point at something specific (3B §5 golden rule).');
+---
+<span class={`sticker ${tone === 'lemon' ? '' : 'sticker--' + tone} ${cls}`} style={`transform:rotate(${rotate}deg)`} data-annotates={annotates}><slot /></span>

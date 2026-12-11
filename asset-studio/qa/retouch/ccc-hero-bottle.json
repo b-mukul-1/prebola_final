@@ -1,0 +1,5 @@
+[
+ { "op": "median", "rect": [0.645, 0.415, 0.676, 0.712], "size": 35, "feather": 6, "why": "pseudo-lettering printed vertically along the right edge of the blank label; small notch at the label's lower-right corner" },
+ { "op": "median", "rect": [0.326, 0.405, 0.352, 0.690], "size": 35, "feather": 5, "why": "pseudo-lettering along the left edge of the label" },
+ { "op": "median", "rect": [0.395, 0.150, 0.585, 0.265], "size": 31, "feather": 10, "why": "foam squiggle in the neck that reads as a face" }
+]

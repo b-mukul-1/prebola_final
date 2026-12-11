@@ -1,0 +1,15 @@
+---
+// Circular stamp with real text on a path (3B type kit #7). The text is also exposed to assistive tech.
+interface Props { text: string; rotate?: number; class?: string; tone?: string }
+const { text, rotate = -10, class: cls = '', tone } = Astro.props;
+const id = 'stamp-' + Math.abs([...text].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7)).toString(36);
+---
+<span class={`stamp ${cls}`} style={`display:inline-block;transform:rotate(${rotate}deg);${tone ? 'color:' + tone : ''}`} role="img" aria-label={text.replace(/·/g, ',').replace(/\s+/g, ' ').trim()}>
+  <svg viewBox="0 0 132 132" aria-hidden="true">
+    <defs><path id={id} d="M66 66 m-48 0 a48 48 0 1 1 96 0 a48 48 0 1 1 -96 0" /></defs>
+    <circle cx="66" cy="66" r="63" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4" />
+    <circle cx="66" cy="66" r="34" fill="none" stroke="currentColor" stroke-width="1.5" />
+    <text><textPath href={`#${id}`} textLength="296" lengthAdjust="spacing">{text}</textPath></text>
+    <path d="M66 50 L70 62 L82 66 L70 70 L66 82 L62 70 L50 66 L62 62 Z" fill="currentColor" />
+  </svg>
+</span>

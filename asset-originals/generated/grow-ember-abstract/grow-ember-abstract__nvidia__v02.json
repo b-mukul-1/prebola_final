@@ -1,0 +1,11 @@
+{
+ "slot": "grow-ember-abstract",
+ "provider": "nvidia",
+ "model": "black-forest-labs/flux-3-image-klein",
+ "costUSD": 0,
+ "seed": null,
+ "size": "896x1152",
+ "aspect": "4:5",
+ "prompt": "PREBOLA HEAT world for performance marketing: night-time and thermal atmosphere. Palette from near-black (#0B0A0A) and cold slate (#2E3A46) through ember red (#E8341C), flame orange (#FF7A00) and hot yellow (#FFD23F) to white-hot cream. High contrast, cinematic, attention drawn to one hot point.\n\nAbstract macro photograph of heat shimmer and drifting ember particles over a black surface, one bright hot core, deep cold-slate shadows around it.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.",
+ "generated": "2026-12-10T15:39:47.935Z"
+}

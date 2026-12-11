@@ -1,0 +1,44 @@
+{
+ "slot": "grow-billboard-night",
+ "retouchedFrom": "asset-originals/generated/grow-billboard-night/grow-billboard-night__nvidia__v04.jpg",
+ "operations": [
+  {
+   "op": "blur",
+   "rect": [
+    0,
+    0.648,
+    1,
+    0.872
+   ],
+   "sigma": 6,
+   "feather": 10,
+   "why": "shallow depth of field on the shopfront band (brief: 'softly out of focus'); removes small pseudo-lettered shop signs"
+  },
+  {
+   "op": "blur",
+   "rect": [
+    0,
+    0.3,
+    0.243,
+    0.645
+   ],
+   "sigma": 6,
+   "feather": 20,
+   "why": "same depth-of-field treatment on the building front left of the billboard (shop signs)"
+  },
+  {
+   "op": "blur",
+   "rect": [
+    0.797,
+    0.3,
+    1,
+    0.645
+   ],
+   "sigma": 6,
+   "feather": 20,
+   "why": "same depth-of-field treatment on the building front right of the billboard (shop signs)"
+  }
+ ],
+ "tool": "asset-studio/tools/retouch.js (sharp median/clone/blur with feathered masks)",
+ "date": "2026-12-10T17:18:16.436Z"
+}

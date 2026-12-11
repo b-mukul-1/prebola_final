@@ -1,0 +1,1011 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PREBOLA Visual QA</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Manrope:wght@400;600&family=DM+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../public/assets/backgrounds/prebola-backgrounds.css">
+<style>
+:root{--putty:#EDE6DA;--paper:#F7F3EC;--ink:#121212;--signal:#FF4A1C;--signal-ink:#C2320B;--cobalt:#2B3DFF;--cobalt-ink:#1E2DCC;--lemon:#FFE14D;--rule:#E0D6C5}
+*{box-sizing:border-box}body{margin:0;background:var(--putty);color:var(--ink);font:14px/1.5 Manrope,system-ui,sans-serif}
+header,section{padding:48px max(16px,4vw)}header{border-bottom:2px solid var(--ink)}
+h1{font:800 clamp(40px,7vw,104px)/.9 Syne,sans-serif;margin:0 0 16px;letter-spacing:-.02em}h2{font:800 clamp(24px,3.4vw,40px)/1 Syne,sans-serif;margin:0}
+.mono,th,.badge,.use,summary,.filters button{font-family:"DM Mono",monospace}
+.lede{max-width:820px;font-size:17px}.stats{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}.stat{background:var(--paper);border:1.5px solid var(--ink);border-radius:12px;padding:10px 14px}.stat b{font:800 26px Syne,sans-serif;display:block}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.filters button{border:1.5px solid var(--ink);background:var(--paper);border-radius:99px;padding:8px 14px;min-height:40px;cursor:pointer;font-size:12px}.filters button[aria-pressed=true]{background:var(--ink);color:var(--putty)}
+.whead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}.sw{display:flex;gap:4px}.sw i{width:20px;height:20px;border-radius:50%;border:1px solid rgb(0 0 0 / .2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+.card{background:var(--paper);border:1.5px solid var(--ink);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card.internal{border-style:dashed;background:repeating-linear-gradient(-45deg,var(--paper) 0 14px,#EFE8DC 14px 28px)}
+.thumb{display:block;background:#ddd;cursor:zoom-in}.thumb img{display:block;width:100%;height:auto;max-height:420px;object-fit:cover}
+.css-pair{display:grid;grid-template-columns:1fr 1fr;cursor:default}.css-pair>*{aspect-ratio:4/3;position:relative;display:flex;align-items:flex-end;padding:8px;color:var(--ink);text-decoration:none}.css-pair span{font:11px "DM Mono",monospace;background:var(--paper);padding:2px 6px;border-radius:99px;position:relative;z-index:1}.retired img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.5) opacity(.7)}
+.meta{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px}.row1{display:flex;justify-content:space-between;gap:8px;align-items:center}.fn{font-weight:600;overflow-wrap:anywhere}
+.badge{font-size:11px;padding:3px 9px;border-radius:99px;border:1.5px solid currentColor;white-space:nowrap}.badge.PASS{color:var(--cobalt-ink)}.badge.FIX{color:var(--signal-ink)}.badge.REGENERATE{color:var(--ink);background:var(--lemon);border-color:var(--ink)}
+.use{font-size:11px}.use.public{color:var(--cobalt-ink)}.use.internal{color:var(--signal-ink);font-weight:600}.use.css{color:#555}
+.role{margin:0;font-size:13px}table{border-collapse:collapse;font-size:12px;width:100%}th{text-align:left;font-weight:400;color:#555;padding:3px 8px 3px 0;vertical-align:top;white-space:nowrap;font-size:11px}td{padding:3px 0;overflow-wrap:anywhere}td a{color:var(--cobalt-ink)}
+.res{margin:4px 0 0;font-size:13px}details p{font-size:12px;margin:6px 0 0}summary{cursor:pointer;font-size:12px}
+#lb{position:fixed;inset:0;background:rgb(18 18 18 / .94);display:none;place-items:center;z-index:9;padding:16px}#lb.on{display:grid}#lb img{max-width:100%;max-height:calc(100vh - 80px);object-fit:contain}#lb p{color:var(--putty);font:12px "DM Mono",monospace;text-align:center}#lb button{position:fixed;top:12px;right:12px;min-width:44px;min-height:44px;border-radius:99px;border:0;background:var(--putty);font:600 16px Manrope;cursor:pointer}
+.css-note{margin-top:10px;font-size:13px}
+@media (max-width:600px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header><p class="mono">PREBOLA · Stage 4.5 · Visual QA contact sheet · 2026-12-10</p><h1>Visual QA</h1>
+<p class="lede">All 54 selected images, grouped by visual world. Click any image to inspect it at full resolution. Dimensions and file sizes are measured from the files on disk. <b>Verdict</b> is what QA found; the line under it is what was done. Every candidate and untouched original is kept.</p>
+<div class="stats"><div class="stat"><b>42</b>PASS</div><div class="stat"><b>7</b>FIX (done)</div><div class="stat"><b>5</b>REGENERATE (done)</div><div class="stat"><b>1</b>internal only</div><div class="stat"><b>2</b>replaced by CSS</div></div>
+<div class="filters" role="group" aria-label="Filter by verdict"><button type="button" data-f="ALL" aria-pressed="true">ALL</button><button type="button" data-f="PASS" aria-pressed="false">PASS</button><button type="button" data-f="FIX" aria-pressed="false">FIX</button><button type="button" data-f="REGENERATE" aria-pressed="false">REGENERATE</button></div>
+<p class="css-note">CSS replacements live in <span class="mono">public/assets/backgrounds/prebola-backgrounds.css</span>. Model: FLUX.3 Image Klein (FLUX Kommunity License v1.0; Qwen text encoder Apache-2.0) via the NVIDIA API trial. <b>These are development and review assets, not cleared for production</b>; a production asset route is a launch requirement.</p></header>
+<section><div class="whead"><h2>PREBOLA studio</h2><div class="sw"><i style="background:#EDE6DA" title="#EDE6DA"></i><i style="background:#FF4A1C" title="#FF4A1C"></i><i style="background:#2B3DFF" title="#2B3DFF"></i><i style="background:#FFE14D" title="#FFE14D"></i><i style="background:#121212" title="#121212"></i></div><span class="mono">20 images</span></div><div class="grid">
+<article class="card public" data-verdict="PASS">
+  <a class="thumb" href="../../asset-originals/upscaled/home-studio-wide@2x.png" data-full="../../asset-originals/upscaled/home-studio-wide@2x.png" title="Open full resolution"><img loading="lazy" src="../../public/assets/homepage/home-studio-wide-half.webp" alt="Cinematic creative studio environment" style="aspect-ratio:21/9"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">home-studio-wide</b><span class="badge PASS">PASS</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Cinematic creative studio environment · <i>Home · studio band below the hero</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/home-studio-wide/home-studio-wide__nvidia__v01.jpg" data-full="../../asset-originals/generated/home-studio-wide/home-studio-wide__nvidia__v01.jpg">home-studio-wide__nvidia__v01.jpg</a> · 1536×640 · 188 KB</td></tr>
+      <tr><th>Hero master</th><td><a href="../../asset-originals/upscaled/home-studio-wide@2x.png" data-full="../../asset-originals/upscaled/home-studio-wide@2x.png">home-studio-wide@2x.png</a> · 3072×1280 · interim upscale</td></tr>
+      <tr><th>Web</th><td>2880×1234 · AVIF 106 KB · WebP 164 KB · half 67 KB</td></tr>
+      <tr><th>Aspect</th><td>21:9 · tone B48 C21 S45 W22</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate home-studio-wide__nvidia__v01 · 2 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Hero check at 1440 CSS px: composition and colour pass; native width suffices at 1×. Interim 2× upscale for retina; AI upscale recommended before launch.</p>
+    <details><summary>Prompt</summary><p>Wide cinematic interior of a sunlit creative studio in a converted warehouse: putty plaster walls, tall steel windows throwing long hard light beams, enormous seamless paper sweeps hanging from the ceiling in signal red-orange, cobalt and lemon, sculptural props on clay plinths, a long work table, no people. Calm, ordered, art-directed.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="PASS">
+  <a class="thumb" href="../../asset-originals/generated/home-studio-wide-mobile/home-studio-wide-mobile__nvidia__v02.jpg" data-full="../../asset-originals/generated/home-studio-wide-mobile/home-studio-wide-mobile__nvidia__v02.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/mobile-fallbacks/home-studio-wide-mobile-half.webp" alt="Vertical version of the studio environment" style="aspect-ratio:9/16"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">home-studio-wide-mobile</b><span class="badge PASS">PASS</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Vertical version of the studio environment · <i>Home · studio band (mobile crop)</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/home-studio-wide-mobile/home-studio-wide-mobile__nvidia__v02.jpg" data-full="../../asset-originals/generated/home-studio-wide-mobile/home-studio-wide-mobile__nvidia__v02.jpg">home-studio-wide-mobile__nvidia__v02.jpg</a> · 768×1344 · 113 KB</td></tr>
+      
+      <tr><th>Web</th><td>768×1365 · AVIF 16 KB · WebP 31 KB · half 12 KB</td></tr>
+      <tr><th>Aspect</th><td>9:16 · tone B56 C22 S47 W18</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate home-studio-wide-mobile__nvidia__v02 · 2 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Checked at sheet size and at 100% for text, logos, watermarks and stray objects: clean.</p>
+    <details><summary>Prompt</summary><p>Vertical view in a sunlit warehouse studio: one tall cobalt paper sweep hanging from high above, a signal red-orange plinth in front, hard window light raking across a putty plaster wall, no people.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="PASS">
+  <a class="thumb" href="../../asset-originals/generated/home-still-life-colourblock/home-still-life-colourblock__nvidia__v01.jpg" data-full="../../asset-originals/generated/home-still-life-colourblock/home-still-life-colourblock__nvidia__v01.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/homepage/home-still-life-colourblock-half.webp" alt="Premium colour-block still life" style="aspect-ratio:4/5"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">home-still-life-colourblock</b><span class="badge PASS">PASS</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Premium colour-block still life · <i>Home · manifesto section</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/home-still-life-colourblock/home-still-life-colourblock__nvidia__v01.jpg" data-full="../../asset-originals/generated/home-still-life-colourblock/home-still-life-colourblock__nvidia__v01.jpg">home-still-life-colourblock__nvidia__v01.jpg</a> · 896×1152 · 126 KB</td></tr>
+      
+      <tr><th>Web</th><td>896×1120 · AVIF 18 KB · WebP 34 KB · half 8 KB</td></tr>
+      <tr><th>Aspect</th><td>4:5 · tone B54 C17 S42 W21</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate home-still-life-colourblock__nvidia__v01 · 2 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Checked at sheet size and at 100% for text, logos, watermarks and stray objects: clean.</p>
+    <details><summary>Prompt</summary><p>Editorial still life: a stack of three sculptural forms — a glossy signal red-orange cylinder, a matte putty sphere, a cobalt lacquer arch — balanced on stepped clay plinths, hard sunlight casting long crisp shadows across a putty wall, one small chrome ball resting on top.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="PASS">
+  <a class="thumb" href="../../asset-originals/generated/home-abstract-campaign/home-abstract-campaign__nvidia__v02.jpg" data-full="../../asset-originals/generated/home-abstract-campaign/home-abstract-campaign__nvidia__v02.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/homepage/home-abstract-campaign-half.webp" alt="Experimental abstract campaign visual" style="aspect-ratio:16/9"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">home-abstract-campaign</b><span class="badge PASS">PASS</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Experimental abstract campaign visual · <i>Home · &quot;what we make&quot; transition</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/home-abstract-campaign/home-abstract-campaign__nvidia__v02.jpg" data-full="../../asset-originals/generated/home-abstract-campaign/home-abstract-campaign__nvidia__v02.jpg">home-abstract-campaign__nvidia__v02.jpg</a> · 1344×768 · 137 KB</td></tr>
+      
+      <tr><th>Web</th><td>1344×756 · AVIF 23 KB · WebP 39 KB · half 14 KB</td></tr>
+      <tr><th>Aspect</th><td>16:9 · tone B43 C23 S55 W22</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate home-abstract-campaign__nvidia__v02 · 2 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Checked at sheet size and at 100% for text, logos, watermarks and stray objects: clean.</p>
+    <details><summary>Prompt</summary><p>Abstract set-design photograph: giant torn sheets of coloured paper in signal red-orange and cobalt overlapping like a collage in physical space, a polished chrome sphere reflecting both colours, a single lemon-yellow gel light from the right, soft haze, deep negative space on the left.</p></details>
+  </div>
+</article>
+<article class="card css" data-verdict="FIX">
+  <div class="thumb css-pair"><div class="bg-putty-daylight"><span>CSS .bg-putty-daylight</span></div><a href="../../asset-originals/generated/home-hero-backdrop/home-hero-backdrop__nvidia__v01.jpg" data-full="../../asset-originals/generated/home-hero-backdrop/home-hero-backdrop__nvidia__v01.jpg" class="retired"><img loading="lazy" src="../../asset-originals/generated/home-hero-backdrop/home-hero-backdrop__nvidia__v01.jpg" alt=""><span>retired image</span></a></div>
+  <div class="meta">
+    <div class="row1"><b class="fn">home-hero-backdrop</b><span class="badge FIX">FIX</span></div>
+    <div class="use css">Replaced by CSS — no image ships</div>
+    <p class="role">Empty putty backdrop to sit behind the 3D objects · <i>Home · behind the live 3D hero</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/home-hero-backdrop/home-hero-backdrop__nvidia__v01.jpg" data-full="../../asset-originals/generated/home-hero-backdrop/home-hero-backdrop__nvidia__v01.jpg">home-hero-backdrop__nvidia__v01.jpg</a> · 1536×640 · 63 KB</td></tr>
+      
+      <tr><th>Web</th><td>none — CSS gradient (≈1 KB, shared file)</td></tr>
+      <tr><th>Aspect</th><td>21:9</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate home-hero-backdrop__nvidia__v01 · 2 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Replaced by CSS .bg-putty-daylight (public/assets/backgrounds/prebola-backgrounds.css). Image retired, original kept.</p>
+    <details><summary>Prompt</summary><p>Completely empty seamless putty-beige paper sweep studio backdrop, very soft daylight gradient from upper left fading to the right, subtle paper texture, faint floor curve, no objects, no props, minimal and calm.</p></details>
+  </div>
+</article>
+<article class="card internal" data-verdict="FIX">
+  <a class="thumb" href="../../asset-originals/generated/home-lookdev-lacquer/home-lookdev-lacquer__nvidia__v02.jpg" data-full="../../asset-originals/generated/home-lookdev-lacquer/home-lookdev-lacquer__nvidia__v02.jpg" title="Open full resolution"><img loading="lazy" src="../../asset-studio/internal-refs/home-lookdev-lacquer-half.webp" alt="Lighting and material reference for the 3D artist" style="aspect-ratio:1/1"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">home-lookdev-lacquer</b><span class="badge FIX">FIX</span></div>
+    <div class="use internal">INTERNAL — 3D lighting reference, never published</div>
+    <p class="role">Lighting and material reference for the 3D artist · <i>Internal · 3D look-development reference</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/home-lookdev-lacquer/home-lookdev-lacquer__nvidia__v02.jpg" data-full="../../asset-originals/generated/home-lookdev-lacquer/home-lookdev-lacquer__nvidia__v02.jpg">home-lookdev-lacquer__nvidia__v02.jpg</a> · 1024×1024 · 97 KB</td></tr>
+      
+      <tr><th>Web</th><td>1024×1024 · AVIF 18 KB · WebP 32 KB · half 13 KB</td></tr>
+      <tr><th>Aspect</th><td>1:1</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate home-lookdev-lacquer__nvidia__v02 · 2 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Marked INTERNAL: removed from public/assets; web copies live in asset-studio/internal-refs only. Lighting reference for the 3D artist.</p>
+    <details><summary>Prompt</summary><p>Product lighting reference: three inflated, rounded glossy lacquer objects (signal red-orange, cobalt, lemon) and one chrome ring on a putty floor, large softbox key light from the upper left, warm orange rim light from behind right, subtle blue bounce from below, soft coloured contact shadows.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="PASS">
+  <a class="thumb" href="../../asset-originals/generated/home-editorial-figure/home-editorial-figure__nvidia__v01.jpg" data-full="../../asset-originals/generated/home-editorial-figure/home-editorial-figure__nvidia__v01.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/homepage/home-editorial-figure-half.webp" alt="Colourful editorial image with a figure (face turned away)" style="aspect-ratio:4/5"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">home-editorial-figure</b><span class="badge PASS">PASS</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Colourful editorial image with a figure (face turned away) · <i>Home · studio / culture strip</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/home-editorial-figure/home-editorial-figure__nvidia__v01.jpg" data-full="../../asset-originals/generated/home-editorial-figure/home-editorial-figure__nvidia__v01.jpg">home-editorial-figure__nvidia__v01.jpg</a> · 896×1152 · 90 KB</td></tr>
+      
+      <tr><th>Web</th><td>896×1120 · AVIF 12 KB · WebP 19 KB · half 8 KB</td></tr>
+      <tr><th>Aspect</th><td>4:5 · tone B45 C21 S64 W36</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate home-editorial-figure__nvidia__v01 · 2 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Checked at sheet size and at 100% for text, logos, watermarks and stray objects: clean.</p>
+    <details><summary>Prompt</summary><p>Fashion-editorial photograph: a person in a tailored cobalt suit seen from behind, standing against a signal red-orange painted wall, holding a lemon-yellow paper sheet at their side, hard midday sun casting a sharp diagonal shadow, face not visible.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="PASS">
+  <a class="thumb" href="../../asset-originals/generated/home-proof-table/home-proof-table__nvidia__v02.jpg" data-full="../../asset-originals/generated/home-proof-table/home-proof-table__nvidia__v02.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/homepage/home-proof-table-half.webp" alt="Studio work table detail" style="aspect-ratio:3/2"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">home-proof-table</b><span class="badge PASS">PASS</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Studio work table detail · <i>Home · process teaser</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/home-proof-table/home-proof-table__nvidia__v02.jpg" data-full="../../asset-originals/generated/home-proof-table/home-proof-table__nvidia__v02.jpg">home-proof-table__nvidia__v02.jpg</a> · 1216×832 · 245 KB</td></tr>
+      
+      <tr><th>Web</th><td>1216×811 · AVIF 100 KB · WebP 135 KB · half 19 KB</td></tr>
+      <tr><th>Aspect</th><td>3:2 · tone B63 C22 S30 W14</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate home-proof-table__nvidia__v02 · 2 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Checked at sheet size and at 100% for text, logos, watermarks and stray objects: clean.</p>
+    <details><summary>Prompt</summary><p>Overhead photograph of a studio work table: blank colour swatches in signal, cobalt, lemon and putty, a brass loupe, blank folded packaging nets, cut paper shapes, a pencil, all neatly arranged on putty linen, soft window light, no writing on anything.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="PASS">
+  <a class="thumb" href="../../asset-originals/generated/think-strategy-wall/think-strategy-wall__nvidia__v02.jpg" data-full="../../asset-originals/generated/think-strategy-wall/think-strategy-wall__nvidia__v02.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/services/think/think-strategy-wall-half.webp" alt="Strategic visual composition" style="aspect-ratio:4/5"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">think-strategy-wall</b><span class="badge PASS">PASS</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Strategic visual composition · <i>Services · THINK</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/think-strategy-wall/think-strategy-wall__nvidia__v02.jpg" data-full="../../asset-originals/generated/think-strategy-wall/think-strategy-wall__nvidia__v02.jpg">think-strategy-wall__nvidia__v02.jpg</a> · 896×1152 · 201 KB</td></tr>
+      
+      <tr><th>Web</th><td>896×1120 · AVIF 60 KB · WebP 87 KB · half 18 KB</td></tr>
+      <tr><th>Aspect</th><td>4:5 · tone B60 C19 S39 W20</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate think-strategy-wall__nvidia__v02 · 2 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Checked at sheet size and at 100% for text, logos, watermarks and stray objects: clean.</p>
+    <details><summary>Prompt</summary><p>A putty plaster wall with blank cards in cobalt, signal and lemon pinned in a precise grid, connected by taut signal-red threads, raking afternoon sunlight casting thread shadows, blank cards with nothing written on them.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="PASS">
+  <a class="thumb" href="../../asset-originals/generated/think-maze-aerial/think-maze-aerial__nvidia__v01.jpg" data-full="../../asset-originals/generated/think-maze-aerial/think-maze-aerial__nvidia__v01.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/services/think/think-maze-aerial-half.webp" alt="Abstract conceptual photography" style="aspect-ratio:4/5"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">think-maze-aerial</b><span class="badge PASS">PASS</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Abstract conceptual photography · <i>Services · THINK (alt)</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/think-maze-aerial/think-maze-aerial__nvidia__v01.jpg" data-full="../../asset-originals/generated/think-maze-aerial/think-maze-aerial__nvidia__v01.jpg">think-maze-aerial__nvidia__v01.jpg</a> · 896×1152 · 142 KB</td></tr>
+      
+      <tr><th>Web</th><td>896×1120 · AVIF 22 KB · WebP 35 KB · half 12 KB</td></tr>
+      <tr><th>Aspect</th><td>4:5 · tone B62 C18 S35 W23</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate think-maze-aerial__nvidia__v01 · 2 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Checked at sheet size and at 100% for text, logos, watermarks and stray objects: clean.</p>
+    <details><summary>Prompt</summary><p>Top-down photograph of a small architectural maze built from putty-coloured plaster walls, one clear path through it painted lemon yellow, low sun casting long shadows, miniature-model feel.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="PASS">
+  <a class="thumb" href="../../asset-originals/generated/think-prism-light/think-prism-light__nvidia__v01.jpg" data-full="../../asset-originals/generated/think-prism-light/think-prism-light__nvidia__v01.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/services/think/think-prism-light-half.webp" alt="Creative thinking: light through a prism" style="aspect-ratio:3/2"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">think-prism-light</b><span class="badge PASS">PASS</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Creative thinking: light through a prism · <i>Services · THINK detail</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/think-prism-light/think-prism-light__nvidia__v01.jpg" data-full="../../asset-originals/generated/think-prism-light/think-prism-light__nvidia__v01.jpg">think-prism-light__nvidia__v01.jpg</a> · 1216×832 · 155 KB</td></tr>
+      
+      <tr><th>Web</th><td>1216×811 · AVIF 19 KB · WebP 42 KB · half 7 KB</td></tr>
+      <tr><th>Aspect</th><td>3:2 · tone B60 C24 S38 W9</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate think-prism-light__nvidia__v01 · 2 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Checked at sheet size and at 100% for text, logos, watermarks and stray objects: clean.</p>
+    <details><summary>Prompt</summary><p>A clear glass prism on putty paper splitting hard sunlight into a band of colour that lands on a cobalt card, dark soft shadow, macro detail, calm and precise.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="PASS">
+  <a class="thumb" href="../../asset-originals/generated/make-packaging-system/make-packaging-system__nvidia__v01.jpg" data-full="../../asset-originals/generated/make-packaging-system/make-packaging-system__nvidia__v01.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/services/make/make-packaging-system-half.webp" alt="Branding and packaging visual" style="aspect-ratio:4/5"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">make-packaging-system</b><span class="badge PASS">PASS</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Branding and packaging visual · <i>Services · MAKE</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/make-packaging-system/make-packaging-system__nvidia__v01.jpg" data-full="../../asset-originals/generated/make-packaging-system/make-packaging-system__nvidia__v01.jpg">make-packaging-system__nvidia__v01.jpg</a> · 896×1152 · 75 KB</td></tr>
+      
+      <tr><th>Web</th><td>896×1120 · AVIF 11 KB · WebP 17 KB · half 7 KB</td></tr>
+      <tr><th>Aspect</th><td>4:5 · tone B55 C17 S42 W23</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate make-packaging-system__nvidia__v01 · 2 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Checked at sheet size and at 100% for text, logos, watermarks and stray objects: clean.</p>
+    <details><summary>Prompt</summary><p>Unbranded packaging family arranged as a sculpture: a tall box, a pouch, a jar and a tube, each solid-coloured in signal red-orange, cobalt, lemon or putty, stacked on stepped plinths, hard sunlight, crisp shadows, every surface blank.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="REGENERATE">
+  <a class="thumb" href="../../asset-originals/generated/make-product-splash/make-product-splash__nvidia__v04.jpg" data-full="../../asset-originals/generated/make-product-splash/make-product-splash__nvidia__v04.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/services/make/make-product-splash-half.webp" alt="Product campaign photography" style="aspect-ratio:4/5"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">make-product-splash</b><span class="badge REGENERATE">REGENERATE</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Product campaign photography · <i>Services · MAKE (alt)</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/make-product-splash/make-product-splash__nvidia__v04.jpg" data-full="../../asset-originals/generated/make-product-splash/make-product-splash__nvidia__v04.jpg">make-product-splash__nvidia__v04.jpg</a> · 896×1152 · 85 KB</td></tr>
+      
+      <tr><th>Web</th><td>896×1120 · AVIF 11 KB · WebP 19 KB · half 7 KB</td></tr>
+      <tr><th>Aspect</th><td>4:5 · tone B39 C11 S79 W59</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate make-product-splash__nvidia__v04 · 5 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Regenerated with one bottle, one plinth, no props (old pick had random AI clutter); v04 selected.</p>
+    <details><summary>Prompt</summary><p>High-speed product photograph: one plain unbranded glossy cobalt bottle frozen mid-air above a single putty-coloured plinth, a crown of milky liquid splashing from its neck, against a seamless signal red-orange backdrop, crisp studio strobe lighting. Only the bottle, the splash and the one plinth — no other props, caps, tools or objects.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="FIX">
+  <a class="thumb" href="../../asset-originals/generated/make-set-stairs/make-set-stairs__nvidia__v02-r4.jpg" data-full="../../asset-originals/generated/make-set-stairs/make-set-stairs__nvidia__v02-r4.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/services/make/make-set-stairs-half.webp" alt="Creative advertising composition" style="aspect-ratio:16/9"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">make-set-stairs</b><span class="badge FIX">FIX</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Creative advertising composition · <i>Services · MAKE campaign set</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/make-set-stairs/make-set-stairs__nvidia__v02-r4.jpg" data-full="../../asset-originals/generated/make-set-stairs/make-set-stairs__nvidia__v02-r4.jpg">make-set-stairs__nvidia__v02-r4.jpg</a> · 1344×768 · 119 KB</td></tr>
+      
+      <tr><th>Web</th><td>1344×756 · AVIF 15 KB · WebP 26 KB · half 7 KB</td></tr>
+      <tr><th>Aspect</th><td>16:9 · tone B50 C15 S48 W29</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate make-set-stairs__nvidia__v02 · 2 candidates kept</td></tr>
+      <tr><th>Retouch</th><td>clone: stray chrome tool lying on the floor in front of the steps (unwanted object)<br>clone: end of the same stray tool, between the blue step and the yellow block<br>blur: blend the cloned floor patch into the surrounding floor gradient</td></tr>
+    </table>
+    <p class="res"><b>QA:</b> Retouched: stray chrome tool on the floor removed (clone + blend). r4 selected.</p>
+    <details><summary>Prompt</summary><p>Surreal advertising set: a giant staircase built from signal red-orange blocks in a putty studio, a single small product box on the top step, long shadows from hard sun, lots of negative space.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="PASS">
+  <a class="thumb" href="../../asset-originals/generated/build-device-desk/build-device-desk__nvidia__v03.jpg" data-full="../../asset-originals/generated/build-device-desk/build-device-desk__nvidia__v03.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/services/build/build-device-desk-half.webp" alt="Premium device photography (blank screens for UI comps)" style="aspect-ratio:16/9"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">build-device-desk</b><span class="badge PASS">PASS</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Premium device photography (blank screens for UI comps) · <i>Services · BUILD</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/build-device-desk/build-device-desk__nvidia__v03.jpg" data-full="../../asset-originals/generated/build-device-desk/build-device-desk__nvidia__v03.jpg">build-device-desk__nvidia__v03.jpg</a> · 1344×768 · 93 KB</td></tr>
+      
+      <tr><th>Web</th><td>1344×756 · AVIF 16 KB · WebP 28 KB · half 10 KB</td></tr>
+      <tr><th>Aspect</th><td>16:9 · tone B59 C24 S30 W17</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate build-device-desk__nvidia__v03 · 4 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Checked at sheet size and at 100% for text, logos, watermarks and stray objects: clean.</p>
+    <details><summary>Prompt</summary><p>Minimal premium device photograph: only one open laptop and one smartphone on a clean honed beige limestone desk, both screens glowing plain white and blank, a single cobalt ceramic cup, nothing else on the desk, soft morning window light, calm negative space.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="PASS">
+  <a class="thumb" href="../../asset-originals/generated/build-glass-layers/build-glass-layers__nvidia__v01.jpg" data-full="../../asset-originals/generated/build-glass-layers/build-glass-layers__nvidia__v01.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/services/build/build-glass-layers-half.webp" alt="Digital environment / interface architecture" style="aspect-ratio:4/5"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">build-glass-layers</b><span class="badge PASS">PASS</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Digital environment / interface architecture · <i>Services · BUILD (alt)</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/build-glass-layers/build-glass-layers__nvidia__v01.jpg" data-full="../../asset-originals/generated/build-glass-layers/build-glass-layers__nvidia__v01.jpg">build-glass-layers__nvidia__v01.jpg</a> · 896×1152 · 105 KB</td></tr>
+      
+      <tr><th>Web</th><td>896×1120 · AVIF 13 KB · WebP 22 KB · half 8 KB</td></tr>
+      <tr><th>Aspect</th><td>4:5 · tone B50 C20 S42 W18</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate build-glass-layers__nvidia__v01 · 2 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Checked at sheet size and at 100% for text, logos, watermarks and stray objects: clean.</p>
+    <details><summary>Prompt</summary><p>Layered translucent frosted-glass panels standing in rows like an interface turned into architecture, lit by cobalt and lemon gel lights, soft reflections on a polished floor, calm and futuristic.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="PASS">
+  <a class="thumb" href="../../asset-originals/generated/build-chrome-macro/build-chrome-macro__nvidia__v02.jpg" data-full="../../asset-originals/generated/build-chrome-macro/build-chrome-macro__nvidia__v02.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/services/build/build-chrome-macro-half.webp" alt="Macro device detail" style="aspect-ratio:3/2"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">build-chrome-macro</b><span class="badge PASS">PASS</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Macro device detail · <i>Services · BUILD detail</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/build-chrome-macro/build-chrome-macro__nvidia__v02.jpg" data-full="../../asset-originals/generated/build-chrome-macro/build-chrome-macro__nvidia__v02.jpg">build-chrome-macro__nvidia__v02.jpg</a> · 1216×832 · 120 KB</td></tr>
+      
+      <tr><th>Web</th><td>1216×811 · AVIF 14 KB · WebP 31 KB · half 11 KB</td></tr>
+      <tr><th>Aspect</th><td>3:2 · tone B37 C24 S38 W20</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate build-chrome-macro__nvidia__v02 · 2 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Checked at sheet size and at 100% for text, logos, watermarks and stray objects: clean.</p>
+    <details><summary>Prompt</summary><p>Macro photograph of the polished chrome edge of a phone and its side button, reflecting a signal red-orange and putty studio, razor-thin depth of field.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="PASS">
+  <a class="thumb" href="../../asset-originals/generated/bg-paper-fibre/bg-paper-fibre__nvidia__v03.jpg" data-full="../../asset-originals/generated/bg-paper-fibre/bg-paper-fibre__nvidia__v03.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/backgrounds/bg-paper-fibre-half.webp" alt="Handmade putty paper macro" style="aspect-ratio:1/1"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">bg-paper-fibre</b><span class="badge PASS">PASS</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Handmade putty paper macro · <i>Global · paper texture overlay</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/bg-paper-fibre/bg-paper-fibre__nvidia__v03.jpg" data-full="../../asset-originals/generated/bg-paper-fibre/bg-paper-fibre__nvidia__v03.jpg">bg-paper-fibre__nvidia__v03.jpg</a> · 1024×1024 · 240 KB</td></tr>
+      
+      <tr><th>Web</th><td>1024×1024 · AVIF 96 KB · WebP 120 KB · half 23 KB</td></tr>
+      <tr><th>Aspect</th><td>1:1 · tone B77 C2 S16 W13</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate bg-paper-fibre__nvidia__v03 · 4 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Checked at sheet size and at 100% for text, logos, watermarks and stray objects: clean.</p>
+    <details><summary>Prompt</summary><p>Full-frame flat macro photograph of the surface of handmade warm beige cotton paper, visible fibres and tiny inclusions, evenly lit, nothing else in frame — only the paper surface filling the entire image.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="PASS">
+  <a class="thumb" href="../../asset-originals/generated/bg-leaf-shadow-wall/bg-leaf-shadow-wall__nvidia__v04.jpg" data-full="../../asset-originals/generated/bg-leaf-shadow-wall/bg-leaf-shadow-wall__nvidia__v04.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/backgrounds/bg-leaf-shadow-wall-half.webp" alt="Warm wall with leaf shadows" style="aspect-ratio:16/9"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">bg-leaf-shadow-wall</b><span class="badge PASS">PASS</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Warm wall with leaf shadows · <i>Global · Studio / Contact background</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/bg-leaf-shadow-wall/bg-leaf-shadow-wall__nvidia__v04.jpg" data-full="../../asset-originals/generated/bg-leaf-shadow-wall/bg-leaf-shadow-wall__nvidia__v04.jpg">bg-leaf-shadow-wall__nvidia__v04.jpg</a> · 1344×768 · 116 KB</td></tr>
+      
+      <tr><th>Web</th><td>1344×756 · AVIF 8 KB · WebP 23 KB · half 6 KB</td></tr>
+      <tr><th>Aspect</th><td>16:9 · tone B63 C16 S37 W26</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate bg-leaf-shadow-wall__nvidia__v04 · 4 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Checked at sheet size and at 100% for text, logos, watermarks and stray objects: clean.</p>
+    <details><summary>Prompt</summary><p>Full-frame photograph of a bare warm beige lime-plaster wall with soft dappled shadows of leaves cast by afternoon sun. Only the wall and the shadows — no objects, no furniture, no floor, no plants visible.</p></details>
+  </div>
+</article>
+<article class="card css" data-verdict="FIX">
+  <div class="thumb css-pair"><div class="bg-gel-wash"><span>CSS .bg-gel-wash</span></div><a href="../../asset-originals/generated/bg-gel-sweep/bg-gel-sweep__nvidia__v03.jpg" data-full="../../asset-originals/generated/bg-gel-sweep/bg-gel-sweep__nvidia__v03.jpg" class="retired"><img loading="lazy" src="../../asset-originals/generated/bg-gel-sweep/bg-gel-sweep__nvidia__v03.jpg" alt=""><span>retired image</span></a></div>
+  <div class="meta">
+    <div class="row1"><b class="fn">bg-gel-sweep</b><span class="badge FIX">FIX</span></div>
+    <div class="use css">Replaced by CSS — no image ships</div>
+    <p class="role">Photographic colour-gel wash · <i>Global · section transitions</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/bg-gel-sweep/bg-gel-sweep__nvidia__v03.jpg" data-full="../../asset-originals/generated/bg-gel-sweep/bg-gel-sweep__nvidia__v03.jpg">bg-gel-sweep__nvidia__v03.jpg</a> · 1344×768 · 72 KB</td></tr>
+      
+      <tr><th>Web</th><td>none — CSS gradient (≈1 KB, shared file)</td></tr>
+      <tr><th>Aspect</th><td>16:9</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate bg-gel-sweep__nvidia__v03 · 4 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Replaced by CSS .bg-gel-wash (signal → cobalt, grain). Image retired, original kept.</p>
+    <details><summary>Prompt</summary><p>Studio photograph of an empty matte white paper backdrop lit with coloured lights: orange light on the left half, blue light on the right half, soft smooth gradient between them, subtle film grain.</p></details>
+  </div>
+</article></div></section><section><div class="whead"><h2>HEAT · GROW</h2><div class="sw"><i style="background:#0B0A0A" title="#0B0A0A"></i><i style="background:#2E3A46" title="#2E3A46"></i><i style="background:#E8341C" title="#E8341C"></i><i style="background:#FF7A00" title="#FF7A00"></i><i style="background:#FFD23F" title="#FFD23F"></i><i style="background:#FFF6E5" title="#FFF6E5"></i></div><span class="mono">3 images</span></div><div class="grid">
+<article class="card public" data-verdict="REGENERATE">
+  <a class="thumb" href="../../asset-originals/generated/grow-thermal-market/grow-thermal-market__nvidia__v04.jpg" data-full="../../asset-originals/generated/grow-thermal-market/grow-thermal-market__nvidia__v04.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/services/grow/grow-thermal-market-half.webp" alt="Thermal / attention-inspired visualisation" style="aspect-ratio:16/9"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">grow-thermal-market</b><span class="badge REGENERATE">REGENERATE</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Thermal / attention-inspired visualisation · <i>Services · GROW</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/grow-thermal-market/grow-thermal-market__nvidia__v04.jpg" data-full="../../asset-originals/generated/grow-thermal-market/grow-thermal-market__nvidia__v04.jpg">grow-thermal-market__nvidia__v04.jpg</a> · 1344×768 · 311 KB</td></tr>
+      
+      <tr><th>Web</th><td>1344×756 · AVIF 141 KB · WebP 157 KB · half 52 KB</td></tr>
+      <tr><th>Aspect</th><td>16:9 · tone B22 C15 S74 W18</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate grow-thermal-market__nvidia__v04 · 5 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Regenerated with a no-signboards brief; v04 selected (no lettered stall signs).</p>
+    <details><summary>Prompt</summary><p>Thermal-imaging style photograph of a busy Indian night market seen from above at an angle, crowd rendered as glowing heat signatures in ember, flame and white-hot against cold slate streets, one stall glowing hottest at the centre. Stalls have plain fabric awnings and plain counters — no signboards, no banners, no lettering anywhere.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="REGENERATE">
+  <a class="thumb" href="../../asset-originals/generated/grow-billboard-night/grow-billboard-night__nvidia__v04-r2.jpg" data-full="../../asset-originals/generated/grow-billboard-night/grow-billboard-night__nvidia__v04-r2.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/services/grow/grow-billboard-night-half.webp" alt="Advertising campaign visual (blank billboard for comp)" style="aspect-ratio:16/9"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">grow-billboard-night</b><span class="badge REGENERATE">REGENERATE</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Advertising campaign visual (blank billboard for comp) · <i>Services · GROW (alt)</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/grow-billboard-night/grow-billboard-night__nvidia__v04-r2.jpg" data-full="../../asset-originals/generated/grow-billboard-night/grow-billboard-night__nvidia__v04-r2.jpg">grow-billboard-night__nvidia__v04-r2.jpg</a> · 1344×768 · 156 KB</td></tr>
+      
+      <tr><th>Web</th><td>1344×756 · AVIF 24 KB · WebP 40 KB · half 12 KB</td></tr>
+      <tr><th>Aspect</th><td>16:9 · tone B36 C34 S43 W13</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate grow-billboard-night__nvidia__v04 · 5 candidates kept</td></tr>
+      <tr><th>Retouch</th><td>blur: shallow depth of field on the shopfront band (brief: 'softly out of focus'); removes small pseudo-lettered shop signs<br>blur: same depth-of-field treatment on the building front left of the billboard (shop signs)<br>blur: same depth-of-field treatment on the building front right of the billboard (shop signs)</td></tr>
+    </table>
+    <p class="res"><b>QA:</b> Regenerated with a no-signage brief (v04), then a photographic depth-of-field blur on the shopfront band to soften residual shop signs; billboard kept sharp. r2 selected.</p>
+    <details><summary>Prompt</summary><p>A large blank glowing billboard above a busy Indian city street at night, long-exposure traffic trails in flame orange and red, the billboard face a plain warm white rectangle (blank, artwork added later). The shopfronts below are softly out of focus with plain unlit shutters and awnings — no shop signs, no signboards, no lettering anywhere. Cinematic.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="PASS">
+  <a class="thumb" href="../../asset-originals/generated/grow-ember-abstract/grow-ember-abstract__nvidia__v01.jpg" data-full="../../asset-originals/generated/grow-ember-abstract/grow-ember-abstract__nvidia__v01.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/services/grow/grow-ember-abstract-half.webp" alt="Abstract heat composition" style="aspect-ratio:4/5"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">grow-ember-abstract</b><span class="badge PASS">PASS</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Abstract heat composition · <i>Services · GROW background</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/grow-ember-abstract/grow-ember-abstract__nvidia__v01.jpg" data-full="../../asset-originals/generated/grow-ember-abstract/grow-ember-abstract__nvidia__v01.jpg">grow-ember-abstract__nvidia__v01.jpg</a> · 896×1152 · 104 KB</td></tr>
+      
+      <tr><th>Web</th><td>896×1120 · AVIF 17 KB · WebP 27 KB · half 8 KB</td></tr>
+      <tr><th>Aspect</th><td>4:5 · tone B6 C11 S64 W6</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate grow-ember-abstract__nvidia__v01 · 2 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Checked at sheet size and at 100% for text, logos, watermarks and stray objects: clean.</p>
+    <details><summary>Prompt</summary><p>Abstract macro photograph of heat shimmer and drifting ember particles over a black surface, one bright hot core, deep cold-slate shadows around it.</p></details>
+  </div>
+</article></div></section><section><div class="whead"><h2>Real estate</h2><div class="sw"><i style="background:#D9C3A0" title="#D9C3A0"></i><i style="background:#8A6A4A" title="#8A6A4A"></i><i style="background:#5B6B5A" title="#5B6B5A"></i><i style="background:#EDE6DA" title="#EDE6DA"></i><i style="background:#22262B" title="#22262B"></i></div><span class="mono">9 images</span></div><div class="grid">
+<article class="card public" data-verdict="PASS">
+  <a class="thumb" href="../../asset-originals/upscaled/re-tower-golden-hour@2x.png" data-full="../../asset-originals/upscaled/re-tower-golden-hour@2x.png" title="Open full resolution"><img loading="lazy" src="../../public/assets/real-estate/re-tower-golden-hour-half.webp" alt="Luxury residential tower, contemporary Indian" style="aspect-ratio:4/5"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">re-tower-golden-hour</b><span class="badge PASS">PASS</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Luxury residential tower, contemporary Indian · <i>Real Estate · hero</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/re-tower-golden-hour/re-tower-golden-hour__nvidia__v01.jpg" data-full="../../asset-originals/generated/re-tower-golden-hour/re-tower-golden-hour__nvidia__v01.jpg">re-tower-golden-hour__nvidia__v01.jpg</a> · 896×1152 · 269 KB</td></tr>
+      <tr><th>Hero master</th><td><a href="../../asset-originals/upscaled/re-tower-golden-hour@2x.png" data-full="../../asset-originals/upscaled/re-tower-golden-hour@2x.png">re-tower-golden-hour@2x.png</a> · 1792×2304 · interim upscale</td></tr>
+      <tr><th>Web</th><td>1792×2240 · AVIF 227 KB · WebP 350 KB · half 134 KB</td></tr>
+      <tr><th>Aspect</th><td>4:5 · tone B42 C25 S45 W12</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate re-tower-golden-hour__nvidia__v01 · 2 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Hero check at ~720 CSS px (half column): passes at 1×. Interim 2× upscale for retina; AI upscale recommended before launch.</p>
+    <details><summary>Prompt</summary><p>Low-angle architectural photograph of a slender luxury residential tower in an Indian city at golden hour: warm sandstone vertical fins, deep balconies with trailing planting, slim bronze window frames, a landscaped forecourt with palms, clear sky with high thin clouds.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="PASS">
+  <a class="thumb" href="../../asset-originals/generated/re-tower-golden-hour-mobile/re-tower-golden-hour-mobile__nvidia__v01.jpg" data-full="../../asset-originals/generated/re-tower-golden-hour-mobile/re-tower-golden-hour-mobile__nvidia__v01.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/mobile-fallbacks/re-tower-golden-hour-mobile-half.webp" alt="Vertical crop for mobile hero" style="aspect-ratio:9/16"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">re-tower-golden-hour-mobile</b><span class="badge PASS">PASS</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Vertical crop for mobile hero · <i>Real Estate · hero (mobile)</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/re-tower-golden-hour-mobile/re-tower-golden-hour-mobile__nvidia__v01.jpg" data-full="../../asset-originals/generated/re-tower-golden-hour-mobile/re-tower-golden-hour-mobile__nvidia__v01.jpg">re-tower-golden-hour-mobile__nvidia__v01.jpg</a> · 768×1344 · 249 KB</td></tr>
+      
+      <tr><th>Web</th><td>768×1365 · AVIF 99 KB · WebP 123 KB · half 38 KB</td></tr>
+      <tr><th>Aspect</th><td>9:16 · tone B51 C27 S40 W11</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate re-tower-golden-hour-mobile__nvidia__v01 · 2 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Checked at sheet size and at 100% for text, logos, watermarks and stray objects: clean.</p>
+    <details><summary>Prompt</summary><p>Vertical architectural photograph looking up a slender sandstone residential tower with deep planted balconies at golden hour, warm light on the fins, clear sky.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="PASS">
+  <a class="thumb" href="../../asset-originals/generated/re-tower-monsoon-dusk/re-tower-monsoon-dusk__nvidia__v04.jpg" data-full="../../asset-originals/generated/re-tower-monsoon-dusk/re-tower-monsoon-dusk__nvidia__v04.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/real-estate/re-tower-monsoon-dusk-half.webp" alt="Cinematic property visual at dusk" style="aspect-ratio:16/9"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">re-tower-monsoon-dusk</b><span class="badge PASS">PASS</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Cinematic property visual at dusk · <i>Real Estate · &quot;site visit&quot; phase</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/re-tower-monsoon-dusk/re-tower-monsoon-dusk__nvidia__v04.jpg" data-full="../../asset-originals/generated/re-tower-monsoon-dusk/re-tower-monsoon-dusk__nvidia__v04.jpg">re-tower-monsoon-dusk__nvidia__v04.jpg</a> · 1344×768 · 365 KB</td></tr>
+      
+      <tr><th>Web</th><td>1344×756 · AVIF 193 KB · WebP 226 KB · half 55 KB</td></tr>
+      <tr><th>Aspect</th><td>16:9 · tone B26 C14 S49 W4</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate re-tower-monsoon-dusk__nvidia__v04 · 4 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Checked at sheet size and at 100% for text, logos, watermarks and stray objects: clean.</p>
+    <details><summary>Prompt</summary><p>Cinematic dusk photograph of a contemporary sandstone residential tower just after heavy monsoon rain: the entrance plaza is soaked and mirror-like with puddles reflecting the warm lit windows, dripping trees, deep blue sky with breaking storm clouds, two tiny figures with umbrellas, faces not visible.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="PASS">
+  <a class="thumb" href="../../asset-originals/generated/re-township-aerial/re-township-aerial__nvidia__v03.jpg" data-full="../../asset-originals/generated/re-township-aerial/re-township-aerial__nvidia__v03.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/real-estate/re-township-aerial-half.webp" alt="Aerial township visual" style="aspect-ratio:16/9"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">re-township-aerial</b><span class="badge PASS">PASS</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Aerial township visual · <i>Real Estate · townships</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/re-township-aerial/re-township-aerial__nvidia__v03.jpg" data-full="../../asset-originals/generated/re-township-aerial/re-township-aerial__nvidia__v03.jpg">re-township-aerial__nvidia__v03.jpg</a> · 1344×768 · 413 KB</td></tr>
+      
+      <tr><th>Web</th><td>1344×756 · AVIF 230 KB · WebP 256 KB · half 75 KB</td></tr>
+      <tr><th>Aspect</th><td>16:9 · tone B43 C22 S44 W21</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate re-township-aerial__nvidia__v03 · 4 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Checked at sheet size and at 100% for text, logos, watermarks and stray objects: clean.</p>
+    <details><summary>Prompt</summary><p>High-altitude drone photograph looking steeply down on a contemporary Indian township in morning haze: mid-rise residential blocks arranged around a large central park with a lake, tree-lined boulevards, sports courts and a clubhouse, orderly and green, warm low sun casting long shadows.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="PASS">
+  <a class="thumb" href="../../asset-originals/generated/re-interior-living/re-interior-living__nvidia__v01.jpg" data-full="../../asset-originals/generated/re-interior-living/re-interior-living__nvidia__v01.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/real-estate/re-interior-living-half.webp" alt="Architectural interior" style="aspect-ratio:3/2"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">re-interior-living</b><span class="badge PASS">PASS</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Architectural interior · <i>Real Estate · interiors</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/re-interior-living/re-interior-living__nvidia__v01.jpg" data-full="../../asset-originals/generated/re-interior-living/re-interior-living__nvidia__v01.jpg">re-interior-living__nvidia__v01.jpg</a> · 1216×832 · 264 KB</td></tr>
+      
+      <tr><th>Web</th><td>1216×811 · AVIF 107 KB · WebP 133 KB · half 36 KB</td></tr>
+      <tr><th>Aspect</th><td>3:2 · tone B37 C24 S51 W18</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate re-interior-living__nvidia__v01 · 2 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Checked at sheet size and at 100% for text, logos, watermarks and stray objects: clean.</p>
+    <details><summary>Prompt</summary><p>Luxury apartment living room with a double-height window to a hazy city skyline: terrazzo floor, low teak furniture, linen sofa, brass floor lamp, a single large plant, soft late-afternoon light.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="PASS">
+  <a class="thumb" href="../../asset-originals/generated/re-commercial-fins/re-commercial-fins__nvidia__v01.jpg" data-full="../../asset-originals/generated/re-commercial-fins/re-commercial-fins__nvidia__v01.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/real-estate/re-commercial-fins-half.webp" alt="Commercial building" style="aspect-ratio:4/5"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">re-commercial-fins</b><span class="badge PASS">PASS</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Commercial building · <i>Real Estate · commercial</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/re-commercial-fins/re-commercial-fins__nvidia__v01.jpg" data-full="../../asset-originals/generated/re-commercial-fins/re-commercial-fins__nvidia__v01.jpg">re-commercial-fins__nvidia__v01.jpg</a> · 896×1152 · 319 KB</td></tr>
+      
+      <tr><th>Web</th><td>896×1120 · AVIF 147 KB · WebP 172 KB · half 48 KB</td></tr>
+      <tr><th>Aspect</th><td>4:5 · tone B29 C18 S55 W15</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate re-commercial-fins__nvidia__v01 · 2 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Checked at sheet size and at 100% for text, logos, watermarks and stray objects: clean.</p>
+    <details><summary>Prompt</summary><p>Contemporary commercial office building with rhythmic vertical terracotta fins and a shaded ground-floor plaza with trees, photographed at blue hour with warm interior light, corrected verticals.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="PASS">
+  <a class="thumb" href="../../asset-originals/generated/re-architectural-model/re-architectural-model__nvidia__v01.jpg" data-full="../../asset-originals/generated/re-architectural-model/re-architectural-model__nvidia__v01.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/real-estate/re-architectural-model-half.webp" alt="Architectural concept model" style="aspect-ratio:3/2"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">re-architectural-model</b><span class="badge PASS">PASS</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Architectural concept model · <i>Real Estate · &quot;site plan&quot; phase</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/re-architectural-model/re-architectural-model__nvidia__v01.jpg" data-full="../../asset-originals/generated/re-architectural-model/re-architectural-model__nvidia__v01.jpg">re-architectural-model__nvidia__v01.jpg</a> · 1216×832 · 201 KB</td></tr>
+      
+      <tr><th>Web</th><td>1216×811 · AVIF 70 KB · WebP 96 KB · half 33 KB</td></tr>
+      <tr><th>Aspect</th><td>3:2 · tone B46 C21 S42 W19</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate re-architectural-model__nvidia__v01 · 2 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Checked at sheet size and at 100% for text, logos, watermarks and stray objects: clean.</p>
+    <details><summary>Prompt</summary><p>A white architectural concept model of a residential tower and landscaped podium on a plywood base, soft directional studio light, shallow depth of field, one tiny signal red-orange element marking the entrance.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="PASS">
+  <a class="thumb" href="../../asset-originals/generated/re-site-dawn/re-site-dawn__nvidia__v04.jpg" data-full="../../asset-originals/generated/re-site-dawn/re-site-dawn__nvidia__v04.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/real-estate/re-site-dawn-half.webp" alt="Land plot before construction" style="aspect-ratio:16/9"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">re-site-dawn</b><span class="badge PASS">PASS</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Land plot before construction · <i>Real Estate · &quot;site&quot; phase</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/re-site-dawn/re-site-dawn__nvidia__v04.jpg" data-full="../../asset-originals/generated/re-site-dawn/re-site-dawn__nvidia__v04.jpg">re-site-dawn__nvidia__v04.jpg</a> · 1344×768 · 354 KB</td></tr>
+      
+      <tr><th>Web</th><td>1344×756 · AVIF 188 KB · WebP 218 KB · half 56 KB</td></tr>
+      <tr><th>Aspect</th><td>16:9 · tone B44 C24 S52 W27</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate re-site-dawn__nvidia__v04 · 4 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Checked at sheet size and at 100% for text, logos, watermarks and stray objects: clean.</p>
+    <details><summary>Prompt</summary><p>A completely empty, undeveloped plot of bare red laterite earth at dawn — no buildings anywhere on it — with wooden survey stakes and taut white string lines marking out a rectangular footprint on the ground, wild grass at the edges, distant trees in haze, long low shadows.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="REGENERATE">
+  <a class="thumb" href="../../asset-originals/generated/re-material-board/re-material-board__nvidia__v03.jpg" data-full="../../asset-originals/generated/re-material-board/re-material-board__nvidia__v03.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/textures/re-material-board-half.webp" alt="Material reference board" style="aspect-ratio:1/1"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">re-material-board</b><span class="badge REGENERATE">REGENERATE</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Material reference board · <i>Real Estate · materials strip</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/re-material-board/re-material-board__nvidia__v03.jpg" data-full="../../asset-originals/generated/re-material-board/re-material-board__nvidia__v03.jpg">re-material-board__nvidia__v03.jpg</a> · 1024×1024 · 343 KB</td></tr>
+      
+      <tr><th>Web</th><td>1024×1024 · AVIF 175 KB · WebP 237 KB · half 32 KB</td></tr>
+      <tr><th>Aspect</th><td>1:1 · tone B60 C20 S36 W21</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate re-material-board__nvidia__v03 · 5 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Regenerated as a pure flat-lay on linen (old pick had a street scene behind the samples); v03 selected.</p>
+    <details><summary>Prompt</summary><p>Overhead photograph of an architectural material board: sandstone, terrazzo, teak, brushed brass and board-formed concrete samples arranged on plain putty linen, photographed straight down, soft studio daylight. Only the samples and the linen fill the frame — no buildings, no street, no background scene.</p></details>
+  </div>
+</article></div></section><section><div class="whead"><h2>NINE MONSOONS (fictional concept)</h2><div class="sw"><i style="background:#0A3440" title="#0A3440"></i><i style="background:#0F4C5C" title="#0F4C5C"></i><i style="background:#A9B7BD" title="#A9B7BD"></i><i style="background:#EEF2F1" title="#EEF2F1"></i><i style="background:#FFB547" title="#FFB547"></i></div><span class="mono">8 images</span></div><div class="grid">
+<article class="card public" data-verdict="PASS">
+  <a class="thumb" href="../../asset-originals/upscaled/nm-hero-cliff@2x.png" data-full="../../asset-originals/upscaled/nm-hero-cliff@2x.png" title="Open full resolution"><img loading="lazy" src="../../public/assets/concepts/nine-monsoons/nm-hero-cliff-half.webp" alt="Architectural render of the fictional development" style="aspect-ratio:16/9"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">nm-hero-cliff</b><span class="badge PASS">PASS</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Architectural render of the fictional development · <i>Nine Monsoons · hero</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/nm-hero-cliff/nm-hero-cliff__nvidia__v02.jpg" data-full="../../asset-originals/generated/nm-hero-cliff/nm-hero-cliff__nvidia__v02.jpg">nm-hero-cliff__nvidia__v02.jpg</a> · 1344×768 · 223 KB</td></tr>
+      <tr><th>Hero master</th><td><a href="../../asset-originals/upscaled/nm-hero-cliff@2x.png" data-full="../../asset-originals/upscaled/nm-hero-cliff@2x.png">nm-hero-cliff@2x.png</a> · 2688×1536 · interim upscale</td></tr>
+      <tr><th>Web</th><td>2688×1512 · AVIF 159 KB · WebP 243 KB · half 95 KB</td></tr>
+      <tr><th>Aspect</th><td>16:9 · tone B40 C22 S43 W-15</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate nm-hero-cliff__nvidia__v02 · 2 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Hero check at 1440 CSS px: passes; native is 7% short at 1×. Interim 2× upscale; AI upscale recommended before launch.</p>
+    <details><summary>Prompt</summary><p>Cinematic photograph of a slim, elegant residential building of stepped terraces on a green Konkan cliff above a slate sea, laterite stone base, deep overhangs, warm amber windows, heavy monsoon clouds and a curtain of rain moving in from the sea.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="PASS">
+  <a class="thumb" href="../../asset-originals/generated/nm-hero-cliff-mobile/nm-hero-cliff-mobile__nvidia__v01.jpg" data-full="../../asset-originals/generated/nm-hero-cliff-mobile/nm-hero-cliff-mobile__nvidia__v01.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/mobile-fallbacks/nm-hero-cliff-mobile-half.webp" alt="Vertical hero" style="aspect-ratio:9/16"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">nm-hero-cliff-mobile</b><span class="badge PASS">PASS</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Vertical hero · <i>Nine Monsoons · hero (mobile)</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/nm-hero-cliff-mobile/nm-hero-cliff-mobile__nvidia__v01.jpg" data-full="../../asset-originals/generated/nm-hero-cliff-mobile/nm-hero-cliff-mobile__nvidia__v01.jpg">nm-hero-cliff-mobile__nvidia__v01.jpg</a> · 768×1344 · 231 KB</td></tr>
+      
+      <tr><th>Web</th><td>768×1365 · AVIF 74 KB · WebP 98 KB · half 31 KB</td></tr>
+      <tr><th>Aspect</th><td>9:16 · tone B31 C20 S44 W-12</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate nm-hero-cliff-mobile__nvidia__v01 · 2 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Checked at sheet size and at 100% for text, logos, watermarks and stray objects: clean.</p>
+    <details><summary>Prompt</summary><p>Vertical view of stepped residential terraces on a green cliff above a slate sea, rain curtain, amber windows, heavy monsoon sky.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="PASS">
+  <a class="thumb" href="../../asset-originals/generated/nm-coast/nm-coast__nvidia__v02.jpg" data-full="../../asset-originals/generated/nm-coast/nm-coast__nvidia__v02.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/concepts/nine-monsoons/nm-coast-half.webp" alt="Coastal landscape" style="aspect-ratio:21/9"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">nm-coast</b><span class="badge PASS">PASS</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Coastal landscape · <i>Nine Monsoons · place</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/nm-coast/nm-coast__nvidia__v02.jpg" data-full="../../asset-originals/generated/nm-coast/nm-coast__nvidia__v02.jpg">nm-coast__nvidia__v02.jpg</a> · 1536×640 · 218 KB</td></tr>
+      
+      <tr><th>Web</th><td>1536×658 · AVIF 73 KB · WebP 95 KB · half 30 KB</td></tr>
+      <tr><th>Aspect</th><td>21:9 · tone B41 C16 S46 W-20</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate nm-coast__nvidia__v02 · 2 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Checked at sheet size and at 100% for text, logos, watermarks and stray objects: clean.</p>
+    <details><summary>Prompt</summary><p>Konkan coastline in full monsoon: black basalt rocks, white surf, a lush green headland, rain sweeping across the sea, a small amber light far away on the cliff.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="PASS">
+  <a class="thumb" href="../../asset-originals/generated/nm-interior-rain/nm-interior-rain__nvidia__v01.jpg" data-full="../../asset-originals/generated/nm-interior-rain/nm-interior-rain__nvidia__v01.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/concepts/nine-monsoons/nm-interior-rain-half.webp" alt="Premium residential interior" style="aspect-ratio:4/5"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">nm-interior-rain</b><span class="badge PASS">PASS</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Premium residential interior · <i>Nine Monsoons · residences</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/nm-interior-rain/nm-interior-rain__nvidia__v01.jpg" data-full="../../asset-originals/generated/nm-interior-rain/nm-interior-rain__nvidia__v01.jpg">nm-interior-rain__nvidia__v01.jpg</a> · 896×1152 · 191 KB</td></tr>
+      
+      <tr><th>Web</th><td>896×1120 · AVIF 60 KB · WebP 82 KB · half 17 KB</td></tr>
+      <tr><th>Aspect</th><td>4:5 · tone B25 C15 S59 W-14</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate nm-interior-rain__nvidia__v01 · 2 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Checked at sheet size and at 100% for text, logos, watermarks and stray objects: clean.</p>
+    <details><summary>Prompt</summary><p>A calm living room facing the sea through floor-to-ceiling glass streaked with rain, teal dusk outside, linen sofa, teak floor, a single warm amber lamp, reflections in the glass.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="PASS">
+  <a class="thumb" href="../../asset-originals/generated/nm-rain-macro/nm-rain-macro__nvidia__v01.jpg" data-full="../../asset-originals/generated/nm-rain-macro/nm-rain-macro__nvidia__v01.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/concepts/nine-monsoons/nm-rain-macro-half.webp" alt="Cinematic rain visual" style="aspect-ratio:3/2"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">nm-rain-macro</b><span class="badge PASS">PASS</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Cinematic rain visual · <i>Nine Monsoons · transition texture</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/nm-rain-macro/nm-rain-macro__nvidia__v01.jpg" data-full="../../asset-originals/generated/nm-rain-macro/nm-rain-macro__nvidia__v01.jpg">nm-rain-macro__nvidia__v01.jpg</a> · 1216×832 · 239 KB</td></tr>
+      
+      <tr><th>Web</th><td>1216×811 · AVIF 92 KB · WebP 106 KB · half 35 KB</td></tr>
+      <tr><th>Aspect</th><td>3:2 · tone B46 C20 S58 W-24</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate nm-rain-macro__nvidia__v01 · 2 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Checked at sheet size and at 100% for text, logos, watermarks and stray objects: clean.</p>
+    <details><summary>Prompt</summary><p>Macro photograph of rain droplets on glass with a blurred teal sea and a single amber light behind, cinematic bokeh.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="PASS">
+  <a class="thumb" href="../../asset-originals/generated/nm-campaign-window/nm-campaign-window__nvidia__v02.jpg" data-full="../../asset-originals/generated/nm-campaign-window/nm-campaign-window__nvidia__v02.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/concepts/nine-monsoons/nm-campaign-window-half.webp" alt="Campaign photography" style="aspect-ratio:4/5"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">nm-campaign-window</b><span class="badge PASS">PASS</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Campaign photography · <i>Nine Monsoons · campaign</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/nm-campaign-window/nm-campaign-window__nvidia__v02.jpg" data-full="../../asset-originals/generated/nm-campaign-window/nm-campaign-window__nvidia__v02.jpg">nm-campaign-window__nvidia__v02.jpg</a> · 896×1152 · 208 KB</td></tr>
+      
+      <tr><th>Web</th><td>896×1120 · AVIF 65 KB · WebP 83 KB · half 26 KB</td></tr>
+      <tr><th>Aspect</th><td>4:5 · tone B34 C23 S54 W-16</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate nm-campaign-window__nvidia__v02 · 2 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Checked at sheet size and at 100% for text, logos, watermarks and stray objects: clean.</p>
+    <details><summary>Prompt</summary><p>Campaign photograph: a person in a cream linen shirt seen from behind, standing at an open terrace door watching rain fall over the sea, teal tones, warm lamp light inside, face not visible.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="PASS">
+  <a class="thumb" href="../../asset-originals/generated/nm-pool-rain/nm-pool-rain__nvidia__v02.jpg" data-full="../../asset-originals/generated/nm-pool-rain/nm-pool-rain__nvidia__v02.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/concepts/nine-monsoons/nm-pool-rain-half.webp" alt="Terrace pool in rain" style="aspect-ratio:16/9"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">nm-pool-rain</b><span class="badge PASS">PASS</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Terrace pool in rain · <i>Nine Monsoons · amenities</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/nm-pool-rain/nm-pool-rain__nvidia__v02.jpg" data-full="../../asset-originals/generated/nm-pool-rain/nm-pool-rain__nvidia__v02.jpg">nm-pool-rain__nvidia__v02.jpg</a> · 1344×768 · 225 KB</td></tr>
+      
+      <tr><th>Web</th><td>1344×756 · AVIF 91 KB · WebP 117 KB · half 29 KB</td></tr>
+      <tr><th>Aspect</th><td>16:9 · tone B47 C24 S32 W-14</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate nm-pool-rain__nvidia__v02 · 2 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Checked at sheet size and at 100% for text, logos, watermarks and stray objects: clean.</p>
+    <details><summary>Prompt</summary><p>An infinity-edge terrace pool in light rain merging visually with the slate sea, laterite stone deck, rain rings on the water, mist on the horizon.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="PASS">
+  <a class="thumb" href="../../asset-originals/generated/nm-materials/nm-materials__nvidia__v01.jpg" data-full="../../asset-originals/generated/nm-materials/nm-materials__nvidia__v01.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/concepts/nine-monsoons/nm-materials-half.webp" alt="Material and texture reference" style="aspect-ratio:1/1"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">nm-materials</b><span class="badge PASS">PASS</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Material and texture reference · <i>Nine Monsoons · materials</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/nm-materials/nm-materials__nvidia__v01.jpg" data-full="../../asset-originals/generated/nm-materials/nm-materials__nvidia__v01.jpg">nm-materials__nvidia__v01.jpg</a> · 1024×1024 · 377 KB</td></tr>
+      
+      <tr><th>Web</th><td>1024×1024 · AVIF 207 KB · WebP 271 KB · half 49 KB</td></tr>
+      <tr><th>Aspect</th><td>1:1 · tone B36 C21 S25 W-5</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate nm-materials__nvidia__v01 · 2 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Checked at sheet size and at 100% for text, logos, watermarks and stray objects: clean.</p>
+    <details><summary>Prompt</summary><p>Overhead photograph of wet laterite stone, dark teak, wet slate and aged brass samples on mist-white linen with a few raindrops, soft overcast light.</p></details>
+  </div>
+</article></div></section><section><div class="whead"><h2>COLD CUT CHAI (fictional concept)</h2><div class="sw"><i style="background:#5A2E1A" title="#5A2E1A"></i><i style="background:#FFF4E2" title="#FFF4E2"></i><i style="background:#FF7A1A" title="#FF7A1A"></i><i style="background:#CDEBFF" title="#CDEBFF"></i><i style="background:#3E7B3A" title="#3E7B3A"></i></div><span class="mono">7 images</span></div><div class="grid">
+<article class="card public" data-verdict="FIX">
+  <a class="thumb" href="../../asset-originals/generated/ccc-hero-bottle/ccc-hero-bottle__nvidia__v01-r3.jpg" data-full="../../asset-originals/generated/ccc-hero-bottle/ccc-hero-bottle__nvidia__v01-r3.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/concepts/cold-cut-chai/ccc-hero-bottle-half.webp" alt="Premium chai bottle photography" style="aspect-ratio:4/5"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">ccc-hero-bottle</b><span class="badge FIX">FIX</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Premium chai bottle photography · <i>Cold Cut Chai · hero</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/ccc-hero-bottle/ccc-hero-bottle__nvidia__v01-r3.jpg" data-full="../../asset-originals/generated/ccc-hero-bottle/ccc-hero-bottle__nvidia__v01-r3.jpg">ccc-hero-bottle__nvidia__v01-r3.jpg</a> · 896×1152 · 161 KB</td></tr>
+      
+      <tr><th>Web</th><td>896×1120 · AVIF 38 KB · WebP 50 KB · half 12 KB</td></tr>
+      <tr><th>Aspect</th><td>4:5 · tone B56 C14 S70 W56</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate ccc-hero-bottle__nvidia__v01 · 2 candidates kept</td></tr>
+      <tr><th>Retouch</th><td>median: pseudo-lettering printed vertically along the right edge of the blank label; small notch at the label's lower-right corner<br>median: pseudo-lettering along the left edge of the label<br>median: foam squiggle in the neck that reads as a face</td></tr>
+    </table>
+    <p class="res"><b>QA:</b> Retouched: pseudo-lettering on both label edges and a face-like foam squiggle removed (median, feathered). r3 selected.</p>
+    <details><summary>Prompt</summary><p>Hero product photograph: a clear glass bottle of creamy iced chai with a blank cream label band, heavy condensation, on a cube of ice in front of a hot orange backdrop, hard summer sun casting a crisp shadow, a few cardamom pods scattered.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="PASS">
+  <a class="thumb" href="../../asset-originals/generated/ccc-splash/ccc-splash__nvidia__v01.jpg" data-full="../../asset-originals/generated/ccc-splash/ccc-splash__nvidia__v01.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/concepts/cold-cut-chai/ccc-splash-half.webp" alt="Liquid and ice composition" style="aspect-ratio:4/5"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">ccc-splash</b><span class="badge PASS">PASS</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Liquid and ice composition · <i>Cold Cut Chai · launch ad</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/ccc-splash/ccc-splash__nvidia__v01.jpg" data-full="../../asset-originals/generated/ccc-splash/ccc-splash__nvidia__v01.jpg">ccc-splash__nvidia__v01.jpg</a> · 896×1152 · 164 KB</td></tr>
+      
+      <tr><th>Web</th><td>896×1120 · AVIF 51 KB · WebP 65 KB · half 24 KB</td></tr>
+      <tr><th>Aspect</th><td>4:5 · tone B71 C23 S30 W9</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate ccc-splash__nvidia__v01 · 2 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Checked at sheet size and at 100% for text, logos, watermarks and stray objects: clean.</p>
+    <details><summary>Prompt</summary><p>High-speed photograph of milky chai splashing over tumbling ice cubes, frozen in motion, against a pale ice-blue backdrop, crisp strobe light, droplets sharp.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="PASS">
+  <a class="thumb" href="../../asset-originals/generated/ccc-flatlay/ccc-flatlay__nvidia__v01.jpg" data-full="../../asset-originals/generated/ccc-flatlay/ccc-flatlay__nvidia__v01.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/concepts/cold-cut-chai/ccc-flatlay-half.webp" alt="Colourful advertising composition" style="aspect-ratio:1/1"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">ccc-flatlay</b><span class="badge PASS">PASS</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Colourful advertising composition · <i>Cold Cut Chai · flavours</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/ccc-flatlay/ccc-flatlay__nvidia__v01.jpg" data-full="../../asset-originals/generated/ccc-flatlay/ccc-flatlay__nvidia__v01.jpg">ccc-flatlay__nvidia__v01.jpg</a> · 1024×1024 · 227 KB</td></tr>
+      
+      <tr><th>Web</th><td>1024×1024 · AVIF 80 KB · WebP 101 KB · half 32 KB</td></tr>
+      <tr><th>Aspect</th><td>1:1 · tone B62 C23 S41 W26</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate ccc-flatlay__nvidia__v01 · 2 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Checked at sheet size and at 100% for text, logos, watermarks and stray objects: clean.</p>
+    <details><summary>Prompt</summary><p>Graphic overhead flat lay: three identical glass chai bottles with blank labels laid diagonally on a cream surface, surrounded by cardamom pods, cinnamon sticks, star anise, fresh ginger and ice cubes, hard sun shadows.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="PASS">
+  <a class="thumb" href="../../asset-originals/generated/ccc-ecom-packshot/ccc-ecom-packshot__nvidia__v02.jpg" data-full="../../asset-originals/generated/ccc-ecom-packshot/ccc-ecom-packshot__nvidia__v02.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/concepts/cold-cut-chai/ccc-ecom-packshot-half.webp" alt="E-commerce product image" style="aspect-ratio:1/1"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">ccc-ecom-packshot</b><span class="badge PASS">PASS</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">E-commerce product image · <i>Cold Cut Chai · product page</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/ccc-ecom-packshot/ccc-ecom-packshot__nvidia__v02.jpg" data-full="../../asset-originals/generated/ccc-ecom-packshot/ccc-ecom-packshot__nvidia__v02.jpg">ccc-ecom-packshot__nvidia__v02.jpg</a> · 1024×1024 · 66 KB</td></tr>
+      
+      <tr><th>Web</th><td>1024×1024 · AVIF 16 KB · WebP 23 KB · half 7 KB</td></tr>
+      <tr><th>Aspect</th><td>1:1 · tone B89 C15 S19 W16</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate ccc-ecom-packshot__nvidia__v02 · 2 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Checked at sheet size and at 100% for text, logos, watermarks and stray objects: clean.</p>
+    <details><summary>Prompt</summary><p>Clean e-commerce pack shot: one glass bottle of creamy iced chai with a blank label, perfectly front-on and symmetrical, on a seamless milky-cream background, soft even light, subtle reflection and shadow.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="PASS">
+  <a class="thumb" href="../../asset-originals/generated/ccc-summer-street/ccc-summer-street__nvidia__v03.jpg" data-full="../../asset-originals/generated/ccc-summer-street/ccc-summer-street__nvidia__v03.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/concepts/cold-cut-chai/ccc-summer-street-half.webp" alt="Product campaign image in context" style="aspect-ratio:4/5"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">ccc-summer-street</b><span class="badge PASS">PASS</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Product campaign image in context · <i>Cold Cut Chai · campaign</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/ccc-summer-street/ccc-summer-street__nvidia__v03.jpg" data-full="../../asset-originals/generated/ccc-summer-street/ccc-summer-street__nvidia__v03.jpg">ccc-summer-street__nvidia__v03.jpg</a> · 896×1152 · 157 KB</td></tr>
+      
+      <tr><th>Web</th><td>896×1120 · AVIF 50 KB · WebP 70 KB · half 25 KB</td></tr>
+      <tr><th>Aspect</th><td>4:5 · tone B61 C13 S60 W52</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate ccc-summer-street__nvidia__v03 · 4 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Checked at sheet size and at 100% for text, logos, watermarks and stray objects: clean.</p>
+    <details><summary>Prompt</summary><p>Campaign photograph: a single sweating glass bottle of iced chai with a plain unprinted cream label resting on a sun-bleached concrete ledge, harsh noon shadows, a weathered hot-orange wall behind, heat haze, shallow depth of field.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="PASS">
+  <a class="thumb" href="../../asset-originals/generated/ccc-unboxing/ccc-unboxing__nvidia__v01.jpg" data-full="../../asset-originals/generated/ccc-unboxing/ccc-unboxing__nvidia__v01.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/concepts/cold-cut-chai/ccc-unboxing-half.webp" alt="Packaging visual" style="aspect-ratio:3/2"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">ccc-unboxing</b><span class="badge PASS">PASS</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Packaging visual · <i>Cold Cut Chai · D2C box</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/ccc-unboxing/ccc-unboxing__nvidia__v01.jpg" data-full="../../asset-originals/generated/ccc-unboxing/ccc-unboxing__nvidia__v01.jpg">ccc-unboxing__nvidia__v01.jpg</a> · 1216×832 · 140 KB</td></tr>
+      
+      <tr><th>Web</th><td>1216×811 · AVIF 30 KB · WebP 44 KB · half 15 KB</td></tr>
+      <tr><th>Aspect</th><td>3:2 · tone B55 C22 S71 W56</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate ccc-unboxing__nvidia__v01 · 2 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Checked at sheet size and at 100% for text, logos, watermarks and stray objects: clean.</p>
+    <details><summary>Prompt</summary><p>A plain hot-orange shipping box opened to reveal six glass chai bottles with blank labels nested in cream paper, overhead, hard sunlight.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="PASS">
+  <a class="thumb" href="../../asset-originals/generated/ccc-ice-texture/ccc-ice-texture__nvidia__v04.jpg" data-full="../../asset-originals/generated/ccc-ice-texture/ccc-ice-texture__nvidia__v04.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/textures/ccc-ice-texture-half.webp" alt="Ice texture" style="aspect-ratio:1/1"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">ccc-ice-texture</b><span class="badge PASS">PASS</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Ice texture · <i>Cold Cut Chai · background texture</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/ccc-ice-texture/ccc-ice-texture__nvidia__v04.jpg" data-full="../../asset-originals/generated/ccc-ice-texture/ccc-ice-texture__nvidia__v04.jpg">ccc-ice-texture__nvidia__v04.jpg</a> · 1024×1024 · 353 KB</td></tr>
+      
+      <tr><th>Web</th><td>1024×1024 · AVIF 188 KB · WebP 212 KB · half 64 KB</td></tr>
+      <tr><th>Aspect</th><td>1:1 · tone B52 C14 S27 W10</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate ccc-ice-texture__nvidia__v04 · 4 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Checked at sheet size and at 100% for text, logos, watermarks and stray objects: clean.</p>
+    <details><summary>Prompt</summary><p>Full-frame overhead macro photograph of crushed ice with milky iced tea trickling through the gaps, warm brown and cream liquid with ice-blue highlights. Only ice and liquid fill the frame — no bottles, no containers, no packaging.</p></details>
+  </div>
+</article></div></section><section><div class="whead"><h2>SLOW STATION (fictional concept)</h2><div class="sw"><i style="background:#F3EEE4" title="#F3EEE4"></i><i style="background:#12241C" title="#12241C"></i><i style="background:#1F4D3A" title="#1F4D3A"></i><i style="background:#FFB38A" title="#FFB38A"></i><i style="background:#C8402B" title="#C8402B"></i></div><span class="mono">7 images</span></div><div class="grid">
+<article class="card public" data-verdict="FIX">
+  <a class="thumb" href="../../asset-originals/upscaled/ss-hotel-exterior@2x.png" data-full="../../asset-originals/upscaled/ss-hotel-exterior@2x.png" title="Open full resolution"><img loading="lazy" src="../../public/assets/concepts/slow-station/ss-hotel-exterior-half.webp" alt="Boutique hotel architecture" style="aspect-ratio:16/9"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">ss-hotel-exterior</b><span class="badge FIX">FIX</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Boutique hotel architecture · <i>Slow Station · hero</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/ss-hotel-exterior/ss-hotel-exterior__nvidia__v01-r3.jpg" data-full="../../asset-originals/generated/ss-hotel-exterior/ss-hotel-exterior__nvidia__v01-r3.jpg">ss-hotel-exterior__nvidia__v01-r3.jpg</a> · 1344×768 · 443 KB</td></tr>
+      <tr><th>Hero master</th><td><a href="../../asset-originals/upscaled/ss-hotel-exterior@2x.png" data-full="../../asset-originals/upscaled/ss-hotel-exterior@2x.png">ss-hotel-exterior@2x.png</a> · 2688×1536 · interim upscale</td></tr>
+      <tr><th>Web</th><td>2688×1512 · AVIF 360 KB · WebP 573 KB · half 226 KB</td></tr>
+      <tr><th>Aspect</th><td>16:9 · tone B27 C18 S41 W14</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate ss-hotel-exterior__nvidia__v01 · 2 candidates kept</td></tr>
+      <tr><th>Retouch</th><td>fill: pseudo-lettering on the small cream signboard under the right-hand porch gable; board and frame kept, lettering replaced with the board's own colour</td></tr>
+    </table>
+    <p class="res"><b>QA:</b> Retouched: lettering on the gable signboard replaced with the board's own colour; frame kept. r3 selected. Hero: interim 2× upscale.</p>
+    <details><summary>Prompt</summary><p>A small stone and timber hill-station building converted into a boutique hotel beside a quiet narrow-gauge platform, pine forest behind, evening mist, warm windows glowing, a single lantern on the platform, no people.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="FIX">
+  <a class="thumb" href="../../asset-originals/generated/ss-hotel-exterior-mobile/ss-hotel-exterior-mobile__nvidia__v01-r3.jpg" data-full="../../asset-originals/generated/ss-hotel-exterior-mobile/ss-hotel-exterior-mobile__nvidia__v01-r3.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/mobile-fallbacks/ss-hotel-exterior-mobile-half.webp" alt="Vertical hero" style="aspect-ratio:9/16"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">ss-hotel-exterior-mobile</b><span class="badge FIX">FIX</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Vertical hero · <i>Slow Station · hero (mobile)</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/ss-hotel-exterior-mobile/ss-hotel-exterior-mobile__nvidia__v01-r3.jpg" data-full="../../asset-originals/generated/ss-hotel-exterior-mobile/ss-hotel-exterior-mobile__nvidia__v01-r3.jpg">ss-hotel-exterior-mobile__nvidia__v01-r3.jpg</a> · 768×1344 · 453 KB</td></tr>
+      
+      <tr><th>Web</th><td>768×1365 · AVIF 196 KB · WebP 236 KB · half 63 KB</td></tr>
+      <tr><th>Aspect</th><td>9:16 · tone B32 C20 S37 W11</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate ss-hotel-exterior-mobile__nvidia__v01 · 2 candidates kept</td></tr>
+      <tr><th>Retouch</th><td>fill: pseudo-lettering on the dark teal board beside the left window; frame kept<br>fill: engraved pseudo-lettering on the wall plaque, right edge</td></tr>
+    </table>
+    <p class="res"><b>QA:</b> Retouched: lettering on two boards replaced with plain board colour. r3 selected.</p>
+    <details><summary>Prompt</summary><p>Vertical view of a stone and timber boutique hotel among tall pines in evening mist, warm windows glowing, a lantern by the door.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="PASS">
+  <a class="thumb" href="../../asset-originals/generated/ss-mountains/ss-mountains__nvidia__v01.jpg" data-full="../../asset-originals/generated/ss-mountains/ss-mountains__nvidia__v01.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/concepts/slow-station/ss-mountains-half.webp" alt="Mountain landscape" style="aspect-ratio:21/9"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">ss-mountains</b><span class="badge PASS">PASS</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Mountain landscape · <i>Slow Station · place</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/ss-mountains/ss-mountains__nvidia__v01.jpg" data-full="../../asset-originals/generated/ss-mountains/ss-mountains__nvidia__v01.jpg">ss-mountains__nvidia__v01.jpg</a> · 1536×640 · 210 KB</td></tr>
+      
+      <tr><th>Web</th><td>1536×658 · AVIF 66 KB · WebP 88 KB · half 28 KB</td></tr>
+      <tr><th>Aspect</th><td>21:9 · tone B48 C25 S38 W0</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate ss-mountains__nvidia__v01 · 2 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Checked at sheet size and at 100% for text, logos, watermarks and stray objects: clean.</p>
+    <details><summary>Prompt</summary><p>Layered Himalayan foothill ridges receding into morning mist in deep greens fading to pale blue, peach sunrise light on the highest ridge, a thin line of a railway curving along one slope.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="PASS">
+  <a class="thumb" href="../../asset-originals/generated/ss-room/ss-room__nvidia__v02.jpg" data-full="../../asset-originals/generated/ss-room/ss-room__nvidia__v02.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/concepts/slow-station/ss-room-half.webp" alt="Boutique hotel room" style="aspect-ratio:4/5"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">ss-room</b><span class="badge PASS">PASS</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Boutique hotel room · <i>Slow Station · rooms</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/ss-room/ss-room__nvidia__v02.jpg" data-full="../../asset-originals/generated/ss-room/ss-room__nvidia__v02.jpg">ss-room__nvidia__v02.jpg</a> · 896×1152 · 245 KB</td></tr>
+      
+      <tr><th>Web</th><td>896×1120 · AVIF 83 KB · WebP 112 KB · half 32 KB</td></tr>
+      <tr><th>Aspect</th><td>4:5 · tone B43 C24 S63 W32</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate ss-room__nvidia__v02 · 2 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Checked at 100%: the teapot mark is a green floral glaze, not text. No change.</p>
+    <details><summary>Prompt</summary><p>Boutique hotel room: timber-panelled walls, a bed with a thick cream wool blanket and terracotta throw, a brass reading lamp, an enamel tea set on a window seat, peach morning light through a window framing pines.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="PASS">
+  <a class="thumb" href="../../asset-originals/generated/ss-lounge/ss-lounge__nvidia__v02.jpg" data-full="../../asset-originals/generated/ss-lounge/ss-lounge__nvidia__v02.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/concepts/slow-station/ss-lounge-half.webp" alt="Restaurant and lounge" style="aspect-ratio:3/2"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">ss-lounge</b><span class="badge PASS">PASS</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Restaurant and lounge · <i>Slow Station · dining</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/ss-lounge/ss-lounge__nvidia__v02.jpg" data-full="../../asset-originals/generated/ss-lounge/ss-lounge__nvidia__v02.jpg">ss-lounge__nvidia__v02.jpg</a> · 1216×832 · 242 KB</td></tr>
+      
+      <tr><th>Web</th><td>1216×811 · AVIF 80 KB · WebP 107 KB · half 32 KB</td></tr>
+      <tr><th>Aspect</th><td>3:2 · tone B27 C18 S61 W22</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate ss-lounge__nvidia__v02 · 2 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Checked at sheet size and at 100% for text, logos, watermarks and stray objects: clean.</p>
+    <details><summary>Prompt</summary><p>A small hotel lounge and dining room in the evening: stone fireplace with a low fire, deep green walls, terracotta and cream textiles, a long wooden table set simply, warm lamps, cosy and quiet, no people.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="REGENERATE">
+  <a class="thumb" href="../../asset-originals/generated/ss-train-curve/ss-train-curve__nvidia__v03.jpg" data-full="../../asset-originals/generated/ss-train-curve/ss-train-curve__nvidia__v03.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/concepts/slow-station/ss-train-curve-half.webp" alt="Cinematic travel visual" style="aspect-ratio:16/9"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">ss-train-curve</b><span class="badge REGENERATE">REGENERATE</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Cinematic travel visual · <i>Slow Station · journey</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/ss-train-curve/ss-train-curve__nvidia__v03.jpg" data-full="../../asset-originals/generated/ss-train-curve/ss-train-curve__nvidia__v03.jpg">ss-train-curve__nvidia__v03.jpg</a> · 1344×768 · 384 KB</td></tr>
+      
+      <tr><th>Web</th><td>1344×756 · AVIF 210 KB · WebP 246 KB · half 63 KB</td></tr>
+      <tr><th>Aspect</th><td>16:9 · tone B47 C27 S26 W9</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate ss-train-curve__nvidia__v03 · 5 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Regenerated with plain unlettered carriages; v03 selected.</p>
+    <details><summary>Prompt</summary><p>A small vintage narrow-gauge train in deep green and cream rounding a misty mountain curve through pines, soft morning light. The carriages are completely plain painted panels — no nameboards, no number plates, no lettering, no logos anywhere on the train.</p></details>
+  </div>
+</article>
+<article class="card public" data-verdict="PASS">
+  <a class="thumb" href="../../asset-originals/generated/ss-detail-key/ss-detail-key__nvidia__v03.jpg" data-full="../../asset-originals/generated/ss-detail-key/ss-detail-key__nvidia__v03.jpg" title="Open full resolution"><img loading="lazy" src="../../public/assets/concepts/slow-station/ss-detail-key-half.webp" alt="Warm hospitality detail" style="aspect-ratio:1/1"></a>
+  <div class="meta">
+    <div class="row1"><b class="fn">ss-detail-key</b><span class="badge PASS">PASS</span></div>
+    <div class="use public">Public website asset</div>
+    <p class="role">Warm hospitality detail · <i>Slow Station · details</i></p>
+    <table>
+      <tr><th>Original</th><td><a href="../../asset-originals/generated/ss-detail-key/ss-detail-key__nvidia__v03.jpg" data-full="../../asset-originals/generated/ss-detail-key/ss-detail-key__nvidia__v03.jpg">ss-detail-key__nvidia__v03.jpg</a> · 1024×1024 · 197 KB</td></tr>
+      
+      <tr><th>Web</th><td>1024×1024 · AVIF 60 KB · WebP 99 KB · half 35 KB</td></tr>
+      <tr><th>Aspect</th><td>1:1 · tone B56 C24 S34 W17</td></tr>
+      <tr><th>Source</th><td>black-forest-labs/flux-3-image-klein via nvidia · candidate ss-detail-key__nvidia__v03 · 4 candidates kept</td></tr>
+      
+    </table>
+    <p class="res"><b>QA:</b> Checked at sheet size and at 100% for text, logos, watermarks and stray objects: clean.</p>
+    <details><summary>Prompt</summary><p>A heavy antique brass room key on a plain smooth terracotta leather fob (completely plain, unstamped, unembossed) resting on cream linen beside a cup of tea and a sprig of pine, soft window light, shallow depth of field.</p></details>
+  </div>
+</article></div></section>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Full-resolution image"><button type="button" aria-label="Close">✕</button><div><img alt=""><p></p></div></div>
+<script>
+const lb=document.getElementById('lb'),li=lb.querySelector('img'),lp=lb.querySelector('p');
+document.addEventListener('click',e=>{const a=e.target.closest('[data-full]');if(!a)return;e.preventDefault();li.src=a.dataset.full;lp.textContent=decodeURI(a.dataset.full.split('/').pop())+' — loading…';li.onload=()=>lp.textContent=decodeURI(a.dataset.full.split('/').pop())+' · '+li.naturalWidth+'×'+li.naturalHeight+' px (full resolution)';lb.classList.add('on');lb.querySelector('button').focus();});
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.closest('button'))lb.classList.remove('on')});addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.card').forEach(c=>c.hidden=!(b.dataset.f==='ALL'||c.dataset.verdict===b.dataset.f));});
+</script></body></html>

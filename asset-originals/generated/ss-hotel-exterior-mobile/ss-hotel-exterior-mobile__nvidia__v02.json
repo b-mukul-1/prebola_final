@@ -1,0 +1,11 @@
+{
+ "slot": "ss-hotel-exterior-mobile",
+ "provider": "nvidia",
+ "model": "black-forest-labs/flux-3-image-klein",
+ "costUSD": 0,
+ "seed": null,
+ "size": "768x1344",
+ "aspect": "9:16",
+ "prompt": "SLOW STATION (fictional twelve-room boutique hotel at the end of a slow hill train in the Indian Himalayan foothills): warm, unhurried hospitality photography. Stone and timber, wool, brass, enamel, pine forest and mist. Palette: warm cream (#F3EEE4), deep forest green (#12241C, #1F4D3A), peach morning light (#FFB38A), terracotta (#C8402B). Film-like softness, gentle grain, human warmth without showing faces.\n\nVertical view of a stone and timber boutique hotel among tall pines in evening mist, warm windows glowing, a lantern by the door.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.",
+ "generated": "2026-12-10T15:47:59.579Z"
+}

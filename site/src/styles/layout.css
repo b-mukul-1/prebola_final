@@ -1,0 +1,32 @@
+/* 3B grid (STAGE_3B_DESIGN_SYSTEM.md §4): desktop 12 · 24 · 56 · content max 1600 · tablet 8 · 20 · 32 · mobile 4 · 16 · 20 */
+@layer layout {
+  .wrap { width: 100%; max-width: calc(var(--content-max) + 2 * var(--m)); margin-inline: auto; padding-inline: var(--m); position: relative; }
+  .sec { padding-block: var(--sec); position: relative; }
+  .sec-loud { padding-block: var(--sec-loud); position: relative; }
+  .grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--gut); row-gap: var(--s-5); }
+
+  /* spans: desktop (≥1024) · tablet (600–1023) · mobile (<600). Mobile is always full width unless stated. */
+  .grid > * { grid-column: 1 / -1; }
+  @media (min-width: 600px) {
+    .t-2 { grid-column: span 2; } .t-3 { grid-column: span 3; } .t-4 { grid-column: span 4; } .t-5 { grid-column: span 5; } .t-6 { grid-column: span 6; } .t-8 { grid-column: 1 / -1; }
+    /* Approved tablet rule (Stage 5 §5.4): portrait images occupy at most 6 of 8 columns */
+    .portrait-cap { grid-column: span 6; }
+  }
+  @media (min-width: 1024px) {
+    .d-2 { grid-column: span 2; } .d-3 { grid-column: span 3; } .d-4 { grid-column: span 4; } .d-5 { grid-column: span 5; } .d-6 { grid-column: span 6; }
+    .d-7 { grid-column: span 7; } .d-8 { grid-column: span 8; } .d-9 { grid-column: span 9; } .d-10 { grid-column: span 10; } .d-12 { grid-column: 1 / -1; }
+    .portrait-cap.d-6 { grid-column: span 6; } .portrait-cap.d-4 { grid-column: span 4; }
+  }
+
+  .stack { display: flex; flex-direction: column; gap: var(--gap, var(--s-5)); }
+  .cluster { display: flex; flex-wrap: wrap; gap: var(--gap, var(--s-4)); align-items: center; }
+  .bleed { margin-inline: calc(var(--m) * -1); }
+
+  /* colour blocks */
+  .bg-ink { background: var(--ink); color: var(--putty); }
+  .bg-signal { background: var(--signal); color: var(--ink); }
+  .bg-cobalt { background: var(--cobalt); color: var(--putty); }
+  .bg-lemon { background: var(--lemon); color: var(--ink); }
+  .bg-paper { background: var(--paper); }
+  .bg-night { background: var(--night); color: var(--white-hot); }
+}

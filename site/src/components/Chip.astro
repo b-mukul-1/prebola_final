@@ -1,0 +1,5 @@
+---
+interface Props { label: string; pressed?: boolean; group?: string }
+const { label, pressed = false, group } = Astro.props;
+---
+<button type="button" class="chip" aria-pressed={pressed ? 'true' : 'false'} data-chip-group={group}>{label}</button>

@@ -1,0 +1,421 @@
+[
+ {
+  "world": "prebola",
+  "id": "home-studio-wide",
+  "brightness": 48,
+  "contrast": 21,
+  "saturation": 45,
+  "warmth": 22
+ },
+ {
+  "world": "prebola",
+  "id": "home-studio-wide-mobile",
+  "brightness": 56,
+  "contrast": 22,
+  "saturation": 47,
+  "warmth": 18
+ },
+ {
+  "world": "prebola",
+  "id": "home-still-life-colourblock",
+  "brightness": 54,
+  "contrast": 17,
+  "saturation": 42,
+  "warmth": 21
+ },
+ {
+  "world": "prebola",
+  "id": "home-abstract-campaign",
+  "brightness": 43,
+  "contrast": 23,
+  "saturation": 55,
+  "warmth": 22
+ },
+ {
+  "world": "prebola",
+  "id": "home-editorial-figure",
+  "brightness": 45,
+  "contrast": 21,
+  "saturation": 64,
+  "warmth": 36
+ },
+ {
+  "world": "prebola",
+  "id": "home-proof-table",
+  "brightness": 63,
+  "contrast": 22,
+  "saturation": 30,
+  "warmth": 14
+ },
+ {
+  "world": "prebola",
+  "id": "think-strategy-wall",
+  "brightness": 60,
+  "contrast": 19,
+  "saturation": 39,
+  "warmth": 20
+ },
+ {
+  "world": "prebola",
+  "id": "think-maze-aerial",
+  "brightness": 62,
+  "contrast": 18,
+  "saturation": 35,
+  "warmth": 23
+ },
+ {
+  "world": "prebola",
+  "id": "think-prism-light",
+  "brightness": 60,
+  "contrast": 24,
+  "saturation": 38,
+  "warmth": 9
+ },
+ {
+  "world": "prebola",
+  "id": "make-packaging-system",
+  "brightness": 55,
+  "contrast": 17,
+  "saturation": 42,
+  "warmth": 23
+ },
+ {
+  "world": "prebola",
+  "id": "make-product-splash",
+  "brightness": 39,
+  "contrast": 11,
+  "saturation": 79,
+  "warmth": 59,
+  "outlier": [
+   "saturation 79 vs world 43",
+   "warmth 59 vs world 23"
+  ]
+ },
+ {
+  "world": "prebola",
+  "id": "make-set-stairs",
+  "brightness": 50,
+  "contrast": 15,
+  "saturation": 48,
+  "warmth": 29
+ },
+ {
+  "world": "prebola",
+  "id": "build-device-desk",
+  "brightness": 59,
+  "contrast": 24,
+  "saturation": 30,
+  "warmth": 17
+ },
+ {
+  "world": "prebola",
+  "id": "build-glass-layers",
+  "brightness": 50,
+  "contrast": 20,
+  "saturation": 42,
+  "warmth": 18
+ },
+ {
+  "world": "prebola",
+  "id": "build-chrome-macro",
+  "brightness": 37,
+  "contrast": 24,
+  "saturation": 38,
+  "warmth": 20
+ },
+ {
+  "world": "heat",
+  "id": "grow-thermal-market",
+  "brightness": 22,
+  "contrast": 15,
+  "saturation": 74,
+  "warmth": 18
+ },
+ {
+  "world": "heat",
+  "id": "grow-billboard-night",
+  "brightness": 36,
+  "contrast": 34,
+  "saturation": 43,
+  "warmth": 13
+ },
+ {
+  "world": "heat",
+  "id": "grow-ember-abstract",
+  "brightness": 6,
+  "contrast": 11,
+  "saturation": 64,
+  "warmth": 6
+ },
+ {
+  "world": "realestate",
+  "id": "re-tower-golden-hour",
+  "brightness": 42,
+  "contrast": 25,
+  "saturation": 45,
+  "warmth": 12
+ },
+ {
+  "world": "realestate",
+  "id": "re-tower-golden-hour-mobile",
+  "brightness": 51,
+  "contrast": 27,
+  "saturation": 40,
+  "warmth": 11
+ },
+ {
+  "world": "realestate",
+  "id": "re-tower-monsoon-dusk",
+  "brightness": 26,
+  "contrast": 14,
+  "saturation": 49,
+  "warmth": 4
+ },
+ {
+  "world": "realestate",
+  "id": "re-township-aerial",
+  "brightness": 43,
+  "contrast": 22,
+  "saturation": 44,
+  "warmth": 21
+ },
+ {
+  "world": "realestate",
+  "id": "re-interior-living",
+  "brightness": 37,
+  "contrast": 24,
+  "saturation": 51,
+  "warmth": 18
+ },
+ {
+  "world": "realestate",
+  "id": "re-commercial-fins",
+  "brightness": 29,
+  "contrast": 18,
+  "saturation": 55,
+  "warmth": 15
+ },
+ {
+  "world": "realestate",
+  "id": "re-architectural-model",
+  "brightness": 46,
+  "contrast": 21,
+  "saturation": 42,
+  "warmth": 19
+ },
+ {
+  "world": "realestate",
+  "id": "re-site-dawn",
+  "brightness": 44,
+  "contrast": 24,
+  "saturation": 52,
+  "warmth": 27
+ },
+ {
+  "world": "realestate",
+  "id": "re-material-board",
+  "brightness": 60,
+  "contrast": 20,
+  "saturation": 36,
+  "warmth": 21
+ },
+ {
+  "world": "ninemonsoons",
+  "id": "nm-hero-cliff",
+  "brightness": 40,
+  "contrast": 22,
+  "saturation": 43,
+  "warmth": -15
+ },
+ {
+  "world": "ninemonsoons",
+  "id": "nm-hero-cliff-mobile",
+  "brightness": 31,
+  "contrast": 20,
+  "saturation": 44,
+  "warmth": -12
+ },
+ {
+  "world": "ninemonsoons",
+  "id": "nm-coast",
+  "brightness": 41,
+  "contrast": 16,
+  "saturation": 46,
+  "warmth": -20
+ },
+ {
+  "world": "ninemonsoons",
+  "id": "nm-interior-rain",
+  "brightness": 25,
+  "contrast": 15,
+  "saturation": 59,
+  "warmth": -14
+ },
+ {
+  "world": "ninemonsoons",
+  "id": "nm-rain-macro",
+  "brightness": 46,
+  "contrast": 20,
+  "saturation": 58,
+  "warmth": -24
+ },
+ {
+  "world": "ninemonsoons",
+  "id": "nm-campaign-window",
+  "brightness": 34,
+  "contrast": 23,
+  "saturation": 54,
+  "warmth": -16
+ },
+ {
+  "world": "ninemonsoons",
+  "id": "nm-pool-rain",
+  "brightness": 47,
+  "contrast": 24,
+  "saturation": 32,
+  "warmth": -14
+ },
+ {
+  "world": "ninemonsoons",
+  "id": "nm-materials",
+  "brightness": 36,
+  "contrast": 21,
+  "saturation": 25,
+  "warmth": -5
+ },
+ {
+  "world": "coldcutchai",
+  "id": "ccc-hero-bottle",
+  "brightness": 56,
+  "contrast": 14,
+  "saturation": 70,
+  "warmth": 56
+ },
+ {
+  "world": "coldcutchai",
+  "id": "ccc-splash",
+  "brightness": 71,
+  "contrast": 23,
+  "saturation": 30,
+  "warmth": 9
+ },
+ {
+  "world": "coldcutchai",
+  "id": "ccc-flatlay",
+  "brightness": 62,
+  "contrast": 23,
+  "saturation": 41,
+  "warmth": 26
+ },
+ {
+  "world": "coldcutchai",
+  "id": "ccc-ecom-packshot",
+  "brightness": 89,
+  "contrast": 15,
+  "saturation": 19,
+  "warmth": 16,
+  "outlier": [
+   "brightness 89 vs world 64"
+  ]
+ },
+ {
+  "world": "coldcutchai",
+  "id": "ccc-summer-street",
+  "brightness": 61,
+  "contrast": 13,
+  "saturation": 60,
+  "warmth": 52
+ },
+ {
+  "world": "coldcutchai",
+  "id": "ccc-unboxing",
+  "brightness": 55,
+  "contrast": 22,
+  "saturation": 71,
+  "warmth": 56
+ },
+ {
+  "world": "coldcutchai",
+  "id": "ccc-ice-texture",
+  "brightness": 52,
+  "contrast": 14,
+  "saturation": 27,
+  "warmth": 10
+ },
+ {
+  "world": "slowstation",
+  "id": "ss-hotel-exterior",
+  "brightness": 27,
+  "contrast": 18,
+  "saturation": 41,
+  "warmth": 14
+ },
+ {
+  "world": "slowstation",
+  "id": "ss-hotel-exterior-mobile",
+  "brightness": 32,
+  "contrast": 20,
+  "saturation": 37,
+  "warmth": 11
+ },
+ {
+  "world": "slowstation",
+  "id": "ss-mountains",
+  "brightness": 48,
+  "contrast": 25,
+  "saturation": 38,
+  "warmth": 0
+ },
+ {
+  "world": "slowstation",
+  "id": "ss-room",
+  "brightness": 43,
+  "contrast": 24,
+  "saturation": 63,
+  "warmth": 32
+ },
+ {
+  "world": "slowstation",
+  "id": "ss-lounge",
+  "brightness": 27,
+  "contrast": 18,
+  "saturation": 61,
+  "warmth": 22
+ },
+ {
+  "world": "slowstation",
+  "id": "ss-train-curve",
+  "brightness": 47,
+  "contrast": 27,
+  "saturation": 26,
+  "warmth": 9
+ },
+ {
+  "world": "slowstation",
+  "id": "ss-detail-key",
+  "brightness": 56,
+  "contrast": 24,
+  "saturation": 34,
+  "warmth": 17
+ },
+ {
+  "world": "prebola",
+  "id": "bg-paper-fibre",
+  "brightness": 77,
+  "contrast": 2,
+  "saturation": 16,
+  "warmth": 13,
+  "outlier": [
+   "brightness 77 vs world 54",
+   "contrast 2 vs world 19"
+  ]
+ },
+ {
+  "world": "prebola",
+  "id": "bg-leaf-shadow-wall",
+  "brightness": 63,
+  "contrast": 16,
+  "saturation": 37,
+  "warmth": 26
+ }
+]

@@ -1,0 +1,29 @@
+/* 3B type scale (STAGE_3B_DESIGN_SYSTEM.md §3), interpolated linearly between the approved mobile (390) and desktop (1440) values.
+   fluid(min,max) = clamp(min, min + (max-min) * (100vw - 390px) / 1050, max) */
+@layer type {
+  .dxxl, .dxl, .dl, .hd, .tt { font-family: var(--f-display); font-weight: 800; margin: 0; text-wrap: balance; }
+  .dxxl { font-size: clamp(76px, calc(76px + 124 * (100vw - 390px) / 1050), 200px); line-height: .86; letter-spacing: -0.045em; }
+  .dxl  { font-size: clamp(56px, calc(56px + 84 * (100vw - 390px) / 1050), 140px);  line-height: .88; letter-spacing: -0.045em; }
+  .dl   { font-size: clamp(44px, calc(44px + 44 * (100vw - 390px) / 1050), 88px);   line-height: .92; letter-spacing: -0.045em; }
+  .hd   { font-size: clamp(30px, calc(30px + 14 * (100vw - 390px) / 1050), 44px);   line-height: 1.05; font-weight: 700; letter-spacing: -0.03em; }
+  .tt   { font-size: clamp(22px, calc(22px + 4 * (100vw - 390px) / 1050), 26px);    line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; }
+  .lead { font-size: clamp(19px, calc(19px + 5 * (100vw - 390px) / 1050), 24px);    line-height: 1.45; font-weight: 500; }
+  .body { font-size: clamp(16px, calc(16px + 1 * (100vw - 390px) / 1050), 17px);    line-height: 1.6; max-width: 64ch; }
+  .small { font-size: 14px; line-height: 1.5; }
+  .lbl  { font-family: var(--f-mono); font-size: clamp(12px, calc(12px + 1 * (100vw - 390px) / 1050), 13px); line-height: 1.3; letter-spacing: .06em; text-transform: uppercase; font-weight: 500; }
+  /* mobile line-heights from the 3B table */
+  @media (max-width: 599px) { .dxxl { line-height: .9; } .dxl { line-height: .92; } .dl { line-height: .95; } .hd { line-height: 1.1; } .tt { line-height: 1.2; } }
+
+  /* accent: Instrument Serif italic, matches the display size it sits in (1–3 words only) */
+  .it { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-spacing: -0.02em; }
+  /* outline + fill */
+  .ol   { color: transparent; -webkit-text-stroke: 2px var(--ink); }
+  .ol-p { color: transparent; -webkit-text-stroke: 2px var(--putty); }
+  /* tilt: one per view, −6° to +6° */
+  .tilt-l { display: inline-block; transform: rotate(-4deg); } .tilt-r { display: inline-block; transform: rotate(4deg); }
+  /* colours for text (signal-ink for signal text under 24 px — contrast rule) */
+  .c-sig { color: var(--signal-ink); } .c-signal { color: var(--signal); } .c-cobalt { color: var(--cobalt); } .c-muted { color: var(--muted); } .c-putty { color: var(--putty); } .c-lemon { color: var(--lemon); }
+  /* big outline numbers (section indexes) */
+  .big-num { font-family: var(--f-display); font-weight: 800; font-size: clamp(110px, calc(110px + 110 * (100vw - 390px) / 1050), 220px); line-height: .8; letter-spacing: -0.06em; color: transparent; -webkit-text-stroke: 2px var(--stroke, var(--ink)); }
+  .bg-ink .big-num, .bg-cobalt .big-num, .bg-night .big-num { --stroke: var(--putty); }
+}

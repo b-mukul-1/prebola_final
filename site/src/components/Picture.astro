@@ -1,0 +1,52 @@
+---
+// <Picture id slot> — the only way images enter pages.
+// Reads the build-time manifest (src/data/assets.generated.json, written by scripts/sync-assets.mjs) and the slot map.
+// • AVIF + WebP, full + half widths, correct `sizes` for the slot, intrinsic width/height (no layout shift)
+// • mobileAlt: a dedicated 9:16 image replaces this one under 600 px (art direction, not a crop)
+// • production builds: assets that are not production-cleared are absent from the manifest → this component throws → build fails
+// • development builds: uncleared images carry a visible DEV IMAGE mark and data-dev-asset (reported by the release gate)
+// Never outputs provenance: only paths, dimensions and alt text.
+import data from '../data/assets.generated.json';
+import slotData from '../data/slots.generated.json';
+
+interface Props {
+  id: string;
+  slot: 'FULL' | 'WIDE' | 'HALF' | 'THIRD' | 'TEXTURE';
+  alt?: string;                 // final copy; falls back to the register description during development
+  decorative?: boolean;         // textures/backgrounds: alt=""
+  mobileAlt?: string;           // id of a dedicated mobile composition
+  loading?: 'lazy' | 'eager';
+  priority?: boolean;           // LCP image only
+  grain?: boolean;
+  caption?: string;
+  class?: string;
+  style?: string;
+}
+const { id, slot, alt, decorative = false, mobileAlt, loading = 'lazy', priority = false, grain = true, caption, class: cls = '', style } = Astro.props;
+const prod = data.mode === 'production';
+const get = (k: string) => {
+  const a = (data.assets as Record<string, any>)[k];
+  if (!a) throw new Error(prod
+    ? `<Picture id="${k}">: not available in a production build (not production-cleared). Use a production-route asset.`
+    : `<Picture id="${k}">: unknown asset id`);
+  if (!a.files?.avif || !a.width) throw new Error(`<Picture id="${k}">: missing web files or dimensions — run the asset studio pipeline`);
+  return a;
+};
+const a = get(id), m = mobileAlt ? get(mobileAlt) : null;
+const sizes = (slotData.sizes as Record<string, string>)[slot];
+if (!sizes) throw new Error(`<Picture>: unknown slot ${slot}`);
+const set = (x: any, kind: 'avif' | 'webp') => [x.files[kind === 'avif' ? 'halfAvif' : 'halfWebp'] && `${x.files[kind === 'avif' ? 'halfAvif' : 'halfWebp']} ${Math.round(x.width / 2)}w`, `${x.files[kind]} ${x.width}w`].filter(Boolean).join(', ');
+const dev = !a.cleared || (m && !m.cleared);
+const altText = decorative ? '' : (alt ?? a.alt);
+---
+<figure class={`pic ${grain ? 'pic--grain' : ''} ${cls}`.trim()} style={style} data-asset-id={id} data-slot={slot} data-dev-asset={dev ? '' : undefined}>
+  {dev && <span class="dev-mark" aria-hidden="true">Dev image · not for launch</span>}
+  <picture>
+    {m && <source media="(max-width: 599px)" type="image/avif" srcset={set(m, 'avif')} sizes="100vw" width={m.width} height={m.height} />}
+    {m && <source media="(max-width: 599px)" type="image/webp" srcset={set(m, 'webp')} sizes="100vw" width={m.width} height={m.height} />}
+    <source type="image/avif" srcset={set(a, 'avif')} sizes={sizes} />
+    <source type="image/webp" srcset={set(a, 'webp')} sizes={sizes} />
+    <img src={a.files.webp} width={a.width} height={a.height} alt={altText} loading={priority ? 'eager' : loading} decoding="async" fetchpriority={priority ? 'high' : undefined} />
+  </picture>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

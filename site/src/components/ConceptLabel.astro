@@ -1,0 +1,12 @@
+---
+// Permanent fictional-concept bar (3B §8, Stage 4.5 approval condition 8). Exact approved wording per concept.
+interface Props { concept: 'nine-monsoons' | 'cold-cut-chai' | 'slow-station' }
+const TEXT = {
+  'nine-monsoons': 'PREBOLA concept · a fictional development created to show how we think · not a real project · not for sale',
+  'cold-cut-chai': 'PREBOLA concept · a fictional brand created to show how we think · not a real business · not for sale',
+  'slow-station': 'PREBOLA concept · a fictional hotel created to show how we think · not a real business · not bookable',
+};
+const { concept } = Astro.props;
+if (!TEXT[concept]) throw new Error(`<ConceptLabel>: unknown concept "${concept}"`);
+---
+<p class="concept-bar" data-concept-label={concept}><span class="spark" style="width:16px;height:16px" aria-hidden="true"></span><span>{TEXT[concept]}</span><span class="spark" style="width:16px;height:16px" aria-hidden="true"></span></p>

@@ -1,0 +1,11 @@
+{
+ "slot": "ss-train-curve",
+ "provider": "nvidia",
+ "model": "black-forest-labs/flux-3-image-klein",
+ "costUSD": 0,
+ "seed": null,
+ "size": "1344x768",
+ "aspect": "16:9",
+ "prompt": "SLOW STATION (fictional twelve-room boutique hotel at the end of a slow hill train in the Indian Himalayan foothills): warm, unhurried hospitality photography. Stone and timber, wool, brass, enamel, pine forest and mist. Palette: warm cream (#F3EEE4), deep forest green (#12241C, #1F4D3A), peach morning light (#FFB38A), terracotta (#C8402B). Film-like softness, gentle grain, human warmth without showing faces.\n\nA small vintage narrow-gauge train in deep green and cream rounding a misty mountain curve through pines, soft morning light, generic with no markings.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.",
+ "generated": "2026-12-10T15:49:03.554Z"
+}

@@ -1,0 +1,11 @@
+{
+ "slot": "bg-paper-fibre",
+ "provider": "nvidia",
+ "model": "black-forest-labs/flux-3-image-klein",
+ "costUSD": 0,
+ "seed": null,
+ "size": "1024x1024",
+ "aspect": "1:1",
+ "prompt": "Full-frame flat macro photograph of the surface of handmade warm beige cotton paper, visible fibres and tiny inclusions, evenly lit, nothing else in frame — only the paper surface filling the entire image.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.",
+ "generated": "2026-12-10T15:53:24.897Z"
+}

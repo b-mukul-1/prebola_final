@@ -1,0 +1,11 @@
+{
+ "slot": "grow-billboard-night",
+ "provider": "nvidia",
+ "model": "black-forest-labs/flux-3-image-klein",
+ "costUSD": 0,
+ "seed": null,
+ "size": "1344x768",
+ "aspect": "16:9",
+ "prompt": "PREBOLA HEAT world for performance marketing: night-time and thermal atmosphere. Palette from near-black (#0B0A0A) and cold slate (#2E3A46) through ember red (#E8341C), flame orange (#FF7A00) and hot yellow (#FFD23F) to white-hot cream. High contrast, cinematic, attention drawn to one hot point.\n\nA large blank glowing billboard above a busy Indian city street at night, long-exposure traffic trails in flame orange and red, the billboard face a plain warm white rectangle (blank, artwork added later). The shopfronts below are softly out of focus with plain unlit shutters and awnings — no shop signs, no signboards, no lettering anywhere. Cinematic.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.",
+ "generated": "2026-12-10T17:15:34.767Z"
+}

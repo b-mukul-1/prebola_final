@@ -1,0 +1,25 @@
+---
+// Second page for the navigation lifecycle test: magnetic buttons + a counter module that must mount once per visit.
+import Button from '../components/Button.astro';
+---
+<div class="wrap sec">
+  <p class="lbl">Page B · transition and lifecycle check</p>
+  <h1 class="dl" style="margin:48px 0 24px" tabindex="-1">Lifecycle check</h1>
+  <p class="lead">Navigate back and forth: every module mounts once per page and cleans up before the next page swaps in.</p>
+  <div class="cluster" style="margin-top:32px"><Button label="Magnetic A" /><Button label="Magnetic B" variant="signal" /></div>
+  <p class="lbl" style="margin-top:32px" data-lc-out>—</p>
+  <p style="margin-top:32px" class="cluster"><a class="lbl" href="/dev/gallery/" style="min-height:44px;display:inline-flex;align-items:center">← Back to the gallery</a><a class="lbl" href="/dev/specimen/" style="min-height:44px;display:inline-flex;align-items:center">Specimen</a></p>
+  <div style="height:120vh" aria-hidden="true"></div>
+</div>
+<script>
+  import { onPage, listen } from '../lib/lifecycle';
+  onPage(() => {
+    const out = document.querySelector('[data-lc-out]'); if (!out) return;
+    const s = (window as any).__lifecycle;
+    out.textContent = `mounts ${s.mounts} · cleanups ${s.cleanups} · active ${s.active}`;
+    let ticks = 0; const id = setInterval(() => { ticks++; }, 250);          // a timer that must be cleared on navigation
+    (window as any).__lcTimers = ((window as any).__lcTimers || 0) + 1;
+    const off = listen(window, 'scroll', () => {});
+    return () => { clearInterval(id); (window as any).__lcTimers--; off(); };
+  });
+</script>

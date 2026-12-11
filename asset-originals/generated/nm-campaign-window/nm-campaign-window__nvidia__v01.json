@@ -1,0 +1,11 @@
+{
+ "slot": "nm-campaign-window",
+ "provider": "nvidia",
+ "model": "black-forest-labs/flux-3-image-klein",
+ "costUSD": 0,
+ "seed": null,
+ "size": "896x1152",
+ "aspect": "4:5",
+ "prompt": "NINE MONSOONS (fictional luxury coastal residences on the Konkan coast of India): moody monsoon atmosphere, rain, mist, slate sea, wet black basalt, laterite stone, teak and linen. Palette: deep sea teal (#0A3440, #0F4C5C), mist white (#EEF2F1), soft slate (#A9B7BD), with warm lamp-amber (#FFB547) light as the only warm accent. Quiet, cinematic, luxurious, never glossy-brochure.\n\nCampaign photograph: a person in a cream linen shirt seen from behind, standing at an open terrace door watching rain fall over the sea, teal tones, warm lamp light inside, face not visible.\n\nPhotorealistic, natural material imperfections, physically plausible light, accurate perspective and proportions, straight verticals. Absolutely no text, letters, numbers, logos, signage or watermarks anywhere in the image.",
+ "generated": "2026-12-10T15:43:48.573Z"
+}

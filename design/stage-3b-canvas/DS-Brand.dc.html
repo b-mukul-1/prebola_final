@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PREBOLA brand: wordmark, colour, type, grid</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./prebola.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;family=Manrope:wght@400;500;600;700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="pb" style="width: 1600px; min-height: 2600px; padding: 72px; display: flex; flex-direction: column; gap: 56px">
+
+  <div class="row between center">
+    <span class="lbl">PREBOLA design system · 01 — Brand</span>
+    <span class="lbl c-muted">Stage 3B · v1 · for review</span>
+  </div>
+
+  <section class="rel" style="height: 400px; display: flex; align-items: center; justify-content: center; background: var(--paper); border: 2px solid var(--ink)">
+    <h1 class="logo" style="font-size: 190px; margin: 0">PREB<span class="o"></span>LA</h1>
+    <span class="spark abs" style="top: 46px; left: 160px; width: 64px; height: 64px"></span>
+    <span class="spark sig abs" style="bottom: 60px; right: 120px; width: 34px; height: 34px"></span>
+    <div class="abs" style="top: 34px; right: 250px; display: flex; align-items: flex-start; gap: 6px">
+      <svg width="150" height="90" viewBox="0 0 150 90" fill="none" stroke="#121212" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M140 10 C 110 6, 60 20, 22 76"/><path d="M14 58 L21 78 L40 70"/></svg>
+      <span class="sticker" style="transform: rotate(4deg); max-width: 270px">The O is a plinth seen from above, a button, a sun</span>
+    </div>
+    <span class="lbl abs" style="bottom: 24px; left: 28px">Syne 800 · −0.045em · O = signal circle</span>
+  </section>
+
+  <section class="col" style="gap: 16px">
+    <span class="lbl">Lockups &amp; the O-dot mark</span>
+    <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; height: 220px">
+      <div style="background: var(--putty); border: 2px solid var(--ink); display: flex; align-items: center; justify-content: center"><span class="logo" style="font-size: 34px">PREB<span class="o"></span>LA</span></div>
+      <div style="background: var(--ink); color: var(--putty); display: flex; align-items: center; justify-content: center"><span class="logo" style="font-size: 34px">PREB<span class="o"></span>LA</span></div>
+      <div style="background: var(--signal); display: flex; align-items: center; justify-content: center"><span class="logo" style="font-size: 34px">PREB<span class="o" style="background: var(--ink)"></span>LA</span></div>
+      <div style="background: var(--cobalt); color: var(--putty); display: flex; align-items: center; justify-content: center"><span class="logo" style="font-size: 34px">PREB<span class="o" style="background: var(--lemon)"></span>LA</span></div>
+      <div style="background: var(--paper); border: 2px solid var(--ink); display: flex; align-items: center; justify-content: space-evenly">
+        <span class="o-dot" style="width: 56px; height: 56px"></span>
+        <span style="position: relative; width: 56px; height: 56px; display: inline-flex; align-items: center; justify-content: center"><span class="o-dot" style="width: 56px; height: 56px; margin: 0"></span><span class="spark abs" style="width: 26px; height: 26px"></span></span>
+        <span style="width: 64px; height: 64px; border-radius: 50%; background: var(--lemon); border: 2px solid var(--ink); display: inline-flex; align-items: center; justify-content: center; transform: rotate(-10deg)"><span class="o-dot" style="width: 30px; height: 30px; margin: 0"></span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="col" style="gap: 16px">
+    <div class="row between end"><span class="lbl">Colour — hierarchy, not equality</span><span class="lbl c-muted">Share of the experience (guide, not a rule)</span></div>
+    <div style="display: flex; height: 120px; border: 2px solid var(--ink)">
+      <div style="width: 55%; background: var(--putty); padding: 14px" class="lbl">Putty 55%</div>
+      <div style="width: 25%; background: var(--ink); color: var(--putty); padding: 14px" class="lbl">Ink 25%</div>
+      <div style="width: 10%; background: var(--signal); padding: 14px" class="lbl">Signal 10%</div>
+      <div style="width: 7%; background: var(--cobalt); color: var(--putty); padding: 14px 8px" class="lbl">Cob. 7%</div>
+      <div style="width: 3%; background: var(--lemon)"></div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px">
+      <div class="col" style="gap: 6px"><span class="tt">Putty</span><span class="lbl">--putty · #EDE6DA</span><span class="small c-muted">Primary ground. Calm sections, the gallery floor.</span></div>
+      <div class="col" style="gap: 6px"><span class="tt">Ink</span><span class="lbl">--ink · #121212</span><span class="small c-muted">Type, dark sections, footer, primary buttons.</span></div>
+      <div class="col" style="gap: 6px"><span class="tt c-sig">Signal</span><span class="lbl">--signal · #FF4A1C</span><span class="small c-muted">Primary accent: CTAs, the O, one hero object. Text on putty uses --signal-ink #C2320B.</span></div>
+      <div class="col" style="gap: 6px"><span class="tt c-cobalt">Cobalt</span><span class="lbl">--cobalt · #2B3DFF</span><span class="small c-muted">Secondary accent: concept labels, links, colour-block sections.</span></div>
+      <div class="col" style="gap: 6px"><span class="tt"><span style="background: var(--lemon); padding: 0 6px">Lemon</span></span><span class="lbl">--lemon · #FFE14D</span><span class="small c-muted">Spark accent: stickers, highlights, hover. Never a big background except one loud band per page.</span></div>
+    </div>
+    <div class="row center" style="gap: 0; margin-top: 12px; height: 96px">
+      <div style="width: 220px; height: 96px; background: var(--night); color: var(--white-hot); padding: 14px; display: flex; flex-direction: column; justify-content: space-between"><span class="lbl">HEAT · GROW only</span><span class="small">night #0B0A0A</span></div>
+      <div style="flex: 1; height: 96px; display: flex">
+        <div style="flex: 1; background: var(--cold); color: var(--white-hot); padding: 12px" class="lbl">cold #2E3A46</div>
+        <div style="flex: 1; background: var(--ember); padding: 12px" class="lbl">ember #E8341C</div>
+        <div style="flex: 1; background: var(--flame); padding: 12px" class="lbl">flame #FF7A00</div>
+        <div style="flex: 1; background: var(--hot); padding: 12px" class="lbl">hot #FFD23F</div>
+        <div style="flex: 1; background: var(--white-hot); padding: 12px; border: 2px solid var(--ink)" class="lbl">white-hot #FFF6E5</div>
+      </div>
+    </div>
+    <div class="row" style="gap: 12px; margin-top: 4px">
+      <span class="chip" style="background: var(--putty)">Ink on putty ✓</span>
+      <span class="chip" style="background: var(--signal)">Ink on signal ✓</span>
+      <span class="chip" style="background: var(--lemon)">Ink on lemon ✓</span>
+      <span class="chip" style="background: var(--cobalt); color: var(--putty)">Putty on cobalt ✓</span>
+      <span class="chip" style="background: var(--ink); color: var(--putty)">Putty on ink ✓</span>
+      <span class="chip" style="border-style: dashed">✕ Putty body text on signal · ✕ Lemon on putty</span>
+    </div>
+  </section>
+
+  <section class="g12" style="row-gap: 0">
+    <div class="s7 col" style="gap: 28px; padding-right: 32px">
+      <span class="lbl">Typography — the loudest asset</span>
+      <p class="dxl" style="font-size: 100px">Built <span class="it c-sig" style="font-size: 116px">to be</span> <span class="ol">WANTED.</span></p>
+      <div class="col" style="gap: 6px"><span class="lbl c-muted">Display · Syne 700–800</span><span style="font-family: var(--f-display); font-weight: 800; font-size: 26px; letter-spacing: -0.02em; line-height: 1.1; word-break: break-all">ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789</span></div>
+      <div class="col" style="gap: 6px"><span class="lbl c-muted">Accent · Instrument Serif Italic — one to three words, never paragraphs</span><span class="it" style="font-size: 48px; line-height: 1">people want, guests love, buyers visit</span></div>
+      <div class="col" style="gap: 6px"><span class="lbl c-muted">Body · Manrope 400–700</span><p class="body">We think, make, build and grow brands that people want: strategy, identity, campaigns, digital experiences and the performance marketing that turns attention into customers.</p></div>
+      <div class="col" style="gap: 6px"><span class="lbl c-muted">Labels · DM Mono 500</span><span class="lbl">Obj. 03 — 32-storey tower · Concept · Not for sale</span></div>
+    </div>
+    <div class="s5" style="border-left: 2px solid var(--ink); padding-left: 32px; display: flex; flex-direction: column">
+      <span class="lbl" style="margin-bottom: 16px">Scale · desktop / mobile</span>
+      <div class="row between end" style="border-top: 2px solid var(--ink); padding: 12px 0"><span style="font-family: var(--f-display); font-weight: 800; font-size: 48px; line-height: 1; letter-spacing: -0.04em">XXL</span><span class="lbl">200 / 76 · Syne 800</span></div>
+      <div class="row between end" style="border-top: 2px solid var(--ink); padding: 12px 0"><span style="font-family: var(--f-display); font-weight: 800; font-size: 40px; line-height: 1; letter-spacing: -0.04em">XL</span><span class="lbl">140 / 56 · Syne 800</span></div>
+      <div class="row between end" style="border-top: 2px solid var(--ink); padding: 12px 0"><span style="font-family: var(--f-display); font-weight: 800; font-size: 34px; line-height: 1; letter-spacing: -0.04em">L</span><span class="lbl">88 / 44 · Syne 800</span></div>
+      <div class="row between end" style="border-top: 2px solid var(--ink); padding: 12px 0"><span class="hd" style="font-size: 30px">Heading</span><span class="lbl">44 / 30 · Syne 700</span></div>
+      <div class="row between end" style="border-top: 2px solid var(--ink); padding: 12px 0"><span class="tt" style="font-size: 24px">Title</span><span class="lbl">26 / 22 · Syne 700</span></div>
+      <div class="row between end" style="border-top: 2px solid var(--ink); padding: 12px 0"><span class="lead" style="font-size: 22px">Lead</span><span class="lbl">24 / 19 · Manrope 500</span></div>
+      <div class="row between end" style="border-top: 2px solid var(--ink); padding: 12px 0"><span style="font-size: 17px">Body</span><span class="lbl">17 / 16 · Manrope 400</span></div>
+      <div class="row between end" style="border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); padding: 12px 0"><span class="lbl">Label</span><span class="lbl">13 / 12 · DM Mono 500</span></div>
+      <span class="small c-muted" style="margin-top: 16px">Alternative to test in Stage 5: Clash Display (display) · Satoshi (body).</span>
+    </div>
+  </section>
+
+  <section class="g12" style="row-gap: 0">
+    <div class="s9 col" style="gap: 14px">
+      <span class="lbl">Grid · desktop 12 col · 24 gutter · 56 margin</span>
+      <div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; height: 150px; padding: 0 56px; border: 2px solid var(--ink); background: var(--paper)">
+        <div style="background: rgba(43,61,255,.16)"></div><div style="background: rgba(43,61,255,.16)"></div><div style="background: rgba(43,61,255,.16)"></div><div style="background: rgba(43,61,255,.16)"></div><div style="background: rgba(43,61,255,.16)"></div><div style="background: rgba(43,61,255,.16)"></div><div style="background: rgba(43,61,255,.16)"></div><div style="background: rgba(43,61,255,.16)"></div><div style="background: rgba(43,61,255,.16)"></div><div style="background: rgba(43,61,255,.16)"></div><div style="background: rgba(43,61,255,.16)"></div><div style="background: rgba(43,61,255,.16)"></div>
+      </div>
+      <span class="lbl" style="margin-top: 14px">Spacing scale (px)</span>
+      <div class="row end" style="gap: 18px">
+        <div class="col center" style="gap: 6px"><div style="width: 4px; height: 4px; background: var(--ink)"></div><span class="lbl">4</span></div>
+        <div class="col center" style="gap: 6px"><div style="width: 8px; height: 8px; background: var(--ink)"></div><span class="lbl">8</span></div>
+        <div class="col center" style="gap: 6px"><div style="width: 16px; height: 16px; background: var(--ink)"></div><span class="lbl">16</span></div>
+        <div class="col center" style="gap: 6px"><div style="width: 24px; height: 24px; background: var(--ink)"></div><span class="lbl">24</span></div>
+        <div class="col center" style="gap: 6px"><div style="width: 32px; height: 32px; background: var(--ink)"></div><span class="lbl">32</span></div>
+        <div class="col center" style="gap: 6px"><div style="width: 48px; height: 48px; background: var(--ink)"></div><span class="lbl">48</span></div>
+        <div class="col center" style="gap: 6px"><div style="width: 64px; height: 64px; background: var(--ink)"></div><span class="lbl">64</span></div>
+        <div class="col center" style="gap: 6px"><div style="width: 96px; height: 96px; background: var(--signal)"></div><span class="lbl">96</span></div>
+        <div class="col center" style="gap: 6px"><div style="width: 140px; height: 96px; background: var(--cobalt)"></div><span class="lbl">140 section</span></div>
+        <div class="col center" style="gap: 6px"><div style="width: 200px; height: 96px; background: var(--lemon); border: 2px solid var(--ink)"></div><span class="lbl">200 loud section</span></div>
+      </div>
+    </div>
+    <div class="s3 col" style="gap: 14px">
+      <span class="lbl">Mobile · 4 col · 16 / 20</span>
+      <div style="width: 190px; height: 330px; border: 2px solid var(--ink); border-radius: 28px; padding: 22px 12px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; background: var(--paper)">
+        <div style="background: rgba(255,74,28,.2)"></div><div style="background: rgba(255,74,28,.2)"></div><div style="background: rgba(255,74,28,.2)"></div><div style="background: rgba(255,74,28,.2)"></div>
+      </div>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":2600}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

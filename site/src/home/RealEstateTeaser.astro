@@ -1,0 +1,86 @@
+---
+// "03 — Our deepest specialisation · From site plan to site visit." (3B Home) · H-19 + condensed tower story (Stage 4 R-series).
+import Picture from '../components/Picture.astro';
+import Button from '../components/Button.astro';
+const PHASES = [
+  { n: '01', name: 'Site', line: 'Positioning before a single brick.', img: 're-site-dawn', alt: 'An empty plot of red earth at dawn, marked out with survey stakes and string' },
+  { n: '02', name: 'Plan', line: 'The story, the name, the launch plan.', img: 're-architectural-model', alt: 'A white architectural model of a residential tower and landscaped podium' },
+  { n: '03', name: 'Build', line: 'Brand, site and sales tools, floor by floor.', img: 'tower-exploded-blueprint', alt: 'The PREBOLA tower with its floors pulled apart' },
+  { n: '04', name: 'Launch', line: 'Campaigns that make the project wanted.', img: 're-interior-living', alt: 'A calm apartment living room with terrazzo floor and a city view' },
+  { n: '05', name: 'Site visit', line: 'Lead flow that ends at your sales gallery.', img: 're-tower-monsoon-dusk', alt: 'A sandstone residential tower at dusk after monsoon rain, windows lit' },
+];
+---
+<section class="ret" data-ret aria-labelledby="ret-h">
+  <div class="ret-sky" aria-hidden="true"><span class="ret-sun" data-ret-sun></span></div>
+  <div class="wrap ret-grid">
+    <div class="ret-copy">
+      <p class="lbl ret-eye">03 — Our deepest specialisation</p>
+      <h2 class="ret-h" id="ret-h">From site plan <span class="it">to</span> site visit.</h2>
+      <p class="lead ret-lead">Real estate, end to end: project positioning, launch campaigns, digital experiences and the lead flow that ends at your sales gallery.</p>
+      <ol class="ret-phases" role="list" data-ret-phases>
+        {PHASES.map((p, i) => <li class={i === 0 ? 'is-on' : ''} data-phase={i}><span class="lbl">{p.n}</span><span class="ret-pn">{p.name}</span><span class="small ret-pl">{p.line}</span></li>)}
+      </ol>
+      <div class="ret-cta">
+        <Button label="Explore Real Estate" href="/real-estate/" variant="lemon" />
+        <p class="lbl ret-for">Developers · Luxury · Commercial · Brokers &amp; consultants</p>
+      </div>
+    </div>
+    <div class="ret-stage">
+      <canvas class="ret-canvas" data-ret-canvas aria-hidden="true"></canvas>
+      <div class="ret-still" data-ret-still><Picture id="tower-dusk-lit" slot="HALF" alt="The PREBOLA tower at dusk with its windows lit" grain={false} /></div>
+      <div class="ret-cards" data-ret-cards tabindex="0" role="region" aria-label="The five phases, as pictures">
+        {PHASES.map((p, i) => (
+          <figure class={`ret-card ${i === 0 ? 'is-on' : ''}`} data-card={i}>
+            <Picture id={p.img} slot="THIRD" alt={p.alt} grain={true} />
+            <figcaption class="lbl"><span>{p.n}</span> {p.name}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ret { position: relative; overflow: hidden; background: var(--cobalt); color: var(--putty); isolation: isolate; --night-mix: 0; }
+  .ret-sky { position: absolute; inset: 0; z-index: -1; background: #0A1030; opacity: var(--night-mix); }
+  .ret-sun { position: absolute; width: clamp(120px, 14vw, 220px); aspect-ratio: 1; border-radius: 50%; background: var(--lemon); right: 8%; top: 12%; box-shadow: 0 0 120px 30px rgb(255 225 77 / .35); transform: translateY(var(--sun-y, 0px)); }
+  .ret-grid { display: grid; gap: 32px; padding-block: clamp(72px, 8vw, 120px); min-height: 100svh; align-items: center; }
+  @media (min-width: 1024px) { .ret-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gut); } }
+  .ret-copy { display: flex; flex-direction: column; gap: 22px; position: relative; z-index: 2; }
+  .ret-eye { color: var(--lemon); }
+  .ret-h { font-family: var(--f-display); font-weight: 800; font-size: clamp(50px, calc(50px + 50 * (100vw - 390px) / 1050), 100px); line-height: .9; letter-spacing: -0.05em; text-transform: uppercase; }
+  .ret-h .it { text-transform: none; color: var(--lemon); }
+  .ret-lead { max-width: 34ch; }
+  .ret-phases { list-style: none; padding: 0; display: grid; gap: 2px; counter-reset: none; }
+  .ret-phases li { display: grid; grid-template-columns: 34px 132px minmax(0, 1fr); gap: 10px; align-items: baseline; padding: 10px 0; border-top: 2px solid rgb(237 230 218 / .25); transition: transform .4s var(--ease-back); }
+  .ret-phases li.is-on { opacity: 1; transform: translateX(10px); }
+  .ret-phases li.is-on .ret-pn { color: var(--lemon); }
+  .ret-pn { font-family: var(--f-display); font-weight: 800; font-size: 19px; letter-spacing: -0.03em; line-height: 1.1; }
+  .ret-pl { color: var(--putty); }
+  .ret-phases li:not(.is-on) .ret-pn { color: #B9BEF0; }
+  .ret-cta { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+  .ret-for { color: var(--putty); }
+  .ret-stage { position: relative; min-height: clamp(420px, 48vw, 760px); }
+  .ret-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ret-still { position: absolute; inset: 6% 10% 22% 10%; display: none; }
+  .ret-still :global(.pic) { background: transparent; border-radius: 24px; overflow: hidden; -webkit-mask-image: radial-gradient(closest-side, #000 75%, transparent); mask-image: radial-gradient(closest-side, #000 75%, transparent); }
+  .ret-cards { position: absolute; right: 0; bottom: 0; width: clamp(200px, 19vw, 300px); aspect-ratio: 4 / 4.6; }
+  .ret-card { position: absolute; inset: 0; margin: 0; border: 2px solid var(--ink); border-radius: 18px; overflow: hidden; background: var(--putty); box-shadow: 6px 6px 0 var(--ink); opacity: 0; transform: rotate(4deg) translateY(16px); transition: opacity .45s, transform .6s var(--ease-back); }
+  .ret-card.is-on { opacity: 1; transform: rotate(-3deg); }
+  .ret-card :global(.pic), .ret-card :global(picture), .ret-card :global(img) { height: 100%; }
+  .ret-card figcaption { position: absolute; left: 10px; bottom: 10px; margin: 0; background: var(--ink); color: var(--lemon); padding: 4px 10px; border-radius: 99px; }
+
+  /* No 3D story (mobile, tablet, reduced motion, no WebGL): composed still tower + a swipeable strip of phase cards */
+  :global(html:not(.ret-live)) .ret-canvas { display: none; }
+  :global(html:not(.ret-live)) .ret-still { display: block; }
+  @media (max-width: 1023px) {
+    .ret-stage { min-height: 0; display: grid; gap: 18px; }
+    .ret-still { position: relative; inset: auto; width: min(100%, 460px); justify-self: center; }
+    .ret-cards { position: relative; width: auto; aspect-ratio: auto; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--m) * -1); padding: 6px var(--m) 14px; scrollbar-width: none; }
+    .ret-cards::-webkit-scrollbar { display: none; }
+    .ret-card { position: relative; flex: 0 0 62vw; max-width: 300px; aspect-ratio: 4 / 4.6; opacity: 1; transform: none; scroll-snap-align: start; }
+    .ret-card.is-on { transform: none; }
+    .ret-sun { top: 4%; right: -6%; }
+    .ret-phases li { grid-template-columns: 30px 96px minmax(0, 1fr); }
+  }
+</style>

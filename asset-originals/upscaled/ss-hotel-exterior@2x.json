@@ -1,0 +1,7 @@
+{
+ "slot": "ss-hotel-exterior",
+ "from": "asset-originals/generated/ss-hotel-exterior/ss-hotel-exterior__nvidia__v01-r3.jpg",
+ "method": "sharp lanczos3 ×2 + unsharp(sigma 0.9, m1 0.4, m2 1.2) — interim, non-AI",
+ "size": "2688x1536",
+ "date": "2026-12-10T17:19:54.206Z"
+}

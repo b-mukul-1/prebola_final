@@ -1,0 +1,5 @@
+---
+interface Props { tone?: 'lemon' | 'ink' | 'signal' | 'cobalt' | 'putty'; size?: number }
+const { tone = 'lemon', size = 40 } = Astro.props;
+---
+<span class={`spark ${tone === 'lemon' ? '' : 'spark--' + tone}`} style={`width:${size}px;height:${size}px`} aria-hidden="true"></span>

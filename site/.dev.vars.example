@@ -1,0 +1,4 @@
+# Copy to .dev.vars for local development (never commit .dev.vars).
+# Test destination only — the final lead-receiving address will be provided by PREBOLA and set as a Worker secret.
+CONTACT_TO=leads-test@prebola.invalid
+CONTACT_FROM=website@prebola.invalid

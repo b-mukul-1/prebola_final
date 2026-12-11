@@ -1,0 +1,78 @@
+/* Elements — from the approved 3B kit (prebola.css · STAGE_3B_DESIGN_SYSTEM.md §5, §8). Values unchanged unless noted. */
+@layer elements {
+  /* ---------- buttons: Primary (ink) · Signal · Ghost · Lemon (dark sections) · Putty ---------- */
+  .btn {
+    --bg: var(--ink); --fg: var(--putty); --bd: var(--ink); --dot: var(--signal); --dot-fg: var(--ink);
+    display: inline-flex; align-items: center; gap: 14px; min-height: 56px; padding: 6px 6px 6px 26px;
+    border-radius: var(--pill); background: var(--bg); color: var(--fg); border: var(--line) solid var(--bd);
+    font-family: var(--f-mono); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; font-weight: 500; white-space: nowrap; text-decoration: none;
+    transition: transform var(--dur-micro) var(--ease-out); will-change: transform;
+  }
+  .btn .dot { width: 40px; height: 40px; border-radius: 50%; background: var(--dot); color: var(--dot-fg); display: inline-grid; place-items: center; transition: transform var(--dur-ui) var(--ease-back); }
+  .btn .dot svg { width: 18px; height: 18px; }
+  .btn:hover .dot, .btn:focus-visible .dot { transform: rotate(45deg); }
+  .btn:active { transform: scale(.97); }
+  .btn:focus-visible { box-shadow: var(--focus); border-radius: var(--pill); }
+  .btn--signal { --bg: var(--signal); --fg: var(--ink); --bd: var(--signal); --dot: var(--ink); --dot-fg: var(--signal); }
+  .btn--ghost  { --bg: transparent; --fg: currentColor; --bd: currentColor; }
+  .btn--lemon  { --bg: var(--lemon); --fg: var(--ink); --bd: var(--lemon); --dot: var(--ink); --dot-fg: var(--lemon); }
+  .btn--putty  { --bg: var(--putty); --fg: var(--ink); --bd: var(--putty); }
+  @media (max-width: 599px) { .btn { min-height: 52px; } }
+
+  /* ---------- chips / tabs ---------- */
+  .chip {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 18px; border: var(--line) solid currentColor; border-radius: var(--pill);
+    font-family: var(--f-mono); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; font-weight: 500; background: transparent; color: inherit; text-decoration: none;
+    transition: background var(--dur-micro), color var(--dur-micro);
+  }
+  .chip[aria-pressed="true"], .chip.is-on { background: var(--ink); color: var(--putty); border-color: var(--ink); }
+  .bg-ink .chip[aria-pressed="true"], .bg-cobalt .chip[aria-pressed="true"], .bg-ink .chip.is-on, .bg-cobalt .chip.is-on { background: var(--putty); color: var(--ink); border-color: var(--putty); }
+  .chip:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+
+  /* ---------- labels ---------- */
+  .tbc { display: inline-block; font-family: var(--f-mono); font-size: 10px; line-height: 1.4; letter-spacing: .06em; padding: 1px 6px; border: 1.5px dashed currentColor; border-radius: 4px; vertical-align: middle; font-weight: 500; text-transform: uppercase; }
+  .rot-label { font-family: var(--f-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 500; writing-mode: vertical-rl; transform: rotate(180deg); }
+  .concept-bar { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; background: var(--cobalt); color: var(--putty); padding: 12px 20px; font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; text-align: center; font-weight: 500; }
+
+  /* ---------- graphic kit ---------- */
+  .spark { display: inline-block; width: 40px; height: 40px; background: var(--lemon); clip-path: polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%); flex-shrink: 0; }
+  .spark--ink { background: var(--ink); } .spark--signal { background: var(--signal); } .spark--cobalt { background: var(--cobalt); } .spark--putty { background: var(--putty); }
+  .burst {
+    display: flex; align-items: center; justify-content: center; text-align: center; width: clamp(112px, calc(112px + 38 * (100vw - 390px) / 1050), 150px); aspect-ratio: 1; background: var(--lemon); color: var(--ink);
+    clip-path: polygon(100% 50%,86.7% 59.8%,93.3% 75%,76.9% 76.9%,75% 93.3%,59.8% 86.7%,50% 100%,40.2% 86.7%,25% 93.3%,23.1% 76.9%,6.7% 75%,13.3% 59.8%,0 50%,13.3% 40.2%,6.7% 25%,23.1% 23.1%,25% 6.7%,40.2% 13.3%,50% 0,59.8% 13.3%,75% 6.7%,76.9% 23.1%,93.3% 25%,86.7% 40.2%);
+    font-family: var(--f-mono); font-size: clamp(10px, calc(10px + 2 * (100vw - 390px) / 1050), 12px); font-weight: 500; letter-spacing: .04em; text-transform: uppercase; line-height: 1.2; padding: 22% ;
+  }
+  .burst--signal { background: var(--signal); } .burst--cobalt { background: var(--cobalt); color: var(--putty); }
+  .sticker {
+    display: inline-block; padding: 10px 16px; background: var(--lemon); color: var(--ink); border: var(--line) solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+    font-family: var(--f-mono); font-size: 13px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; line-height: 1.3; max-width: 30ch;
+  }
+  .sticker--putty { background: var(--putty); } .sticker--signal { background: var(--signal); } .sticker--cobalt { background: var(--cobalt); color: var(--putty); }
+  /* stamp: circular text on a path (inline SVG), dashed ring */
+  .stamp { width: clamp(104px, calc(104px + 28 * (100vw - 390px) / 1050), 132px); aspect-ratio: 1; color: currentColor; }
+  .stamp text { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; font-weight: 500; fill: currentColor; }
+  /* squiggle under one key word, scribble ring around one word, hand-drawn arrow */
+  .u-squig { position: relative; display: inline-block; }
+  .u-squig > svg { position: absolute; left: -2%; width: 104%; bottom: -.18em; height: .26em; overflow: visible; color: var(--signal); pointer-events: none; }
+  .ring { position: relative; display: inline-block; }
+  .ring > svg { position: absolute; left: -10%; top: -32%; width: 120%; height: 164%; overflow: visible; color: var(--cobalt); pointer-events: none; }
+  .arrow { color: var(--ink); width: 88px; height: 64px; overflow: visible; }
+  /* cut-outs: geometric stages behind objects */
+  .cut { display: block; background: var(--c, var(--signal)); }
+  .cut--circle { border-radius: 50%; aspect-ratio: 1; } .cut--half { aspect-ratio: 2 / 1; border-radius: 999px 999px 0 0; } .cut--slab { aspect-ratio: 1 / 2.4; border-radius: 8px 8px 0 0; }
+  /* marquee band (static in M0; motion in M1) */
+  .marquee { display: flex; gap: clamp(18px, 3vw, 40px); align-items: center; white-space: nowrap; font-family: var(--f-display); font-weight: 800; font-size: clamp(46px, calc(46px + 50 * (100vw - 390px) / 1050), 96px); line-height: 1; letter-spacing: -0.045em; padding-block: clamp(16px, 2vw, 26px); transform: rotate(-2deg); margin-inline: -60px; }
+  .marquee .spark { width: .58em; height: .58em; }
+
+  /* ---------- wordmark: Syne 800, −0.04em, the O is a solid signal circle ---------- */
+  .wordmark { font-family: var(--f-display); font-weight: 800; letter-spacing: -0.045em; line-height: 1; display: inline-flex; align-items: center; text-decoration: none; color: inherit; }
+  .wordmark--link { min-height: 44px; min-width: 44px; }
+  .wordmark .o { display: inline-block; width: .7em; height: .7em; border-radius: 50%; background: var(--o, var(--signal)); margin: 0 .03em; flex-shrink: 0; }
+
+  /* ---------- pictures (shared photographic finish: 3B §6 grain + radius) ---------- */
+  .pic { position: relative; display: block; overflow: hidden; border-radius: var(--pic-radius, 0); background: var(--putty-2); }
+  .pic img { width: 100%; height: 100%; object-fit: cover; }
+  .pic--grain::after { content: ""; position: absolute; inset: 0; background: url('/assets/textures/grain-tile-256.webp') repeat; background-size: 256px; mix-blend-mode: overlay; opacity: .08; pointer-events: none; }
+  .pic figcaption, .pic-cap { font-family: var(--f-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; margin-top: 10px; }
+  .dev-mark { position: absolute; top: 10px; left: 10px; z-index: 2; font-family: var(--f-mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; background: var(--ink); color: var(--lemon); padding: 3px 7px; border-radius: 4px; }
+}
