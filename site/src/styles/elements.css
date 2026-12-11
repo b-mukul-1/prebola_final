@@ -8,7 +8,7 @@
     font-family: var(--f-mono); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; font-weight: 500; white-space: nowrap; text-decoration: none;
     transition: transform var(--dur-micro) var(--ease-out); will-change: transform;
   }
-  .btn .dot { width: 40px; height: 40px; border-radius: 50%; background: var(--dot); color: var(--dot-fg); display: inline-grid; place-items: center; transition: transform var(--dur-ui) var(--ease-back); }
+  .btn .dot { width: 40px; height: 40px; border-radius: 50%; background: var(--dot); color: var(--dot-fg); display: inline-grid; place-items: center; transition: transform var(--dur-ui) var(--ease-out); }
   .btn .dot svg { width: 18px; height: 18px; }
   .btn:hover .dot, .btn:focus-visible .dot { transform: rotate(45deg); }
   .btn:active { transform: scale(.97); }

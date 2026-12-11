@@ -7,13 +7,13 @@
     pointer-events: auto; display: flex; align-items: center; gap: 24px; max-width: calc(var(--content-max) + 2 * var(--m) - 2 * var(--m) + 48px); margin-inline: auto;
     min-height: 68px; padding: 6px 8px 6px 22px; border-radius: var(--pill);
     border: var(--line) solid transparent; background: transparent;
-    transition: background 260ms, border-color 260ms, box-shadow 260ms, transform 420ms var(--ease-back);
+    transition: background 260ms, border-color 260ms, box-shadow 260ms, transform 420ms var(--ease-out);
   }
   /* scrolled: the nav becomes a sticker — paper, ink border, hard offset shadow (3B sticker language) */
   .site-nav.is-scrolled .nav-inner { background: var(--paper); border-color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
   .site-nav.is-hidden { transform: translateY(calc(-100% - 24px)); }
   .site-nav.is-hidden .nav-inner { transform: rotate(-1.5deg); }
-  .nav-logo .o { transition: transform 600ms var(--ease-back); }
+  .nav-logo .o { transition: transform 600ms var(--ease-out); }
   .nav-logo:hover .o { transform: scale(1.35) translateY(-6%); }
   .nav-desktop { margin-left: auto; display: none; }
   .nav-desktop ul { display: flex; gap: 6px; }
@@ -29,9 +29,9 @@
   .nav-cta { display: none; }
   .menu-btn, .menu-close {
     margin-left: auto; width: 52px; height: 52px; border-radius: 50%; background: var(--ink); color: var(--putty); border: 0;
-    display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; transition: transform 300ms var(--ease-back);
+    display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; transition: transform 300ms var(--ease-out);
   }
-  .menu-btn i, .menu-close i { display: block; width: 20px; height: 2px; background: currentColor; border-radius: 2px; transition: transform 300ms var(--ease-back); }
+  .menu-btn i, .menu-close i { display: block; width: 20px; height: 2px; background: currentColor; border-radius: 2px; transition: transform 300ms var(--ease-out); }
   .menu-btn:hover { transform: rotate(-12deg) scale(1.05); }
   .menu-btn:hover i:first-child { transform: translateX(3px); } .menu-btn:hover i:last-child { transform: translateX(-3px); }
   .menu-close { position: relative; } .menu-close i { position: absolute; left: 50%; top: 50%; margin: -1px 0 0 -10px; }
@@ -50,7 +50,7 @@
   .menu[hidden] { display: none; }
   .menu.is-open { clip-path: circle(150vmax at var(--ox, calc(100% - 40px)) var(--oy, 40px)); }
   /* the giant ink O: a sun rising behind the links */
-  .menu::before { content: ""; position: absolute; width: 78vmin; aspect-ratio: 1; border-radius: 50%; background: var(--ink); right: -26vmin; bottom: -30vmin; transform: translateY(40%) scale(.6); transition: transform 900ms var(--ease-back) 120ms; z-index: 0; }
+  .menu::before { content: ""; position: absolute; width: 78vmin; aspect-ratio: 1; border-radius: 50%; background: var(--ink); right: -26vmin; bottom: -30vmin; transform: translateY(40%) scale(.6); transition: transform 900ms var(--ease-out) 120ms; z-index: 0; }
   .menu.is-open::before { transform: none; }
   .menu > * { position: relative; z-index: 1; }
   .menu-top { display: flex; align-items: center; justify-content: space-between; min-height: 68px; padding: 6px 8px 6px 8px; }
@@ -59,13 +59,13 @@
   .menu-nav ol { display: grid; gap: clamp(2px, 1vh, 10px); }
   .menu-nav a {
     display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: clamp(10px, 2vw, 22px); text-decoration: none; min-height: 52px; padding: 2px 0;
-    opacity: 0; transform: translateY(40px) rotate(2deg); transition: transform 700ms var(--ease-back), opacity 300ms;
+    opacity: 0; transform: translateY(40px) rotate(2deg); transition: transform 700ms var(--ease-out), opacity 300ms;
     transition-delay: calc(180ms + var(--i, 0) * 60ms);
   }
   .menu-nav li { --i: 0; }
   .menu-nav li > a { transition-delay: calc(180ms + var(--i) * 60ms); }
   .menu.is-open .menu-nav a { opacity: 1; transform: none; }
-  .menu-word { font-family: var(--f-display); font-weight: 800; font-size: clamp(46px, calc(46px + 46 * (100vw - 390px) / 634), 92px); line-height: .95; letter-spacing: -0.045em; transition: transform 300ms var(--ease-back); }
+  .menu-word { font-family: var(--f-display); font-weight: 800; font-size: clamp(46px, calc(46px + 46 * (100vw - 390px) / 634), 92px); line-height: .95; letter-spacing: -0.045em; transition: transform 300ms var(--ease-out); }
   .menu-idx { font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; align-self: start; margin-top: .6em; }
   .menu-nav a:hover .menu-word, .menu-nav a:focus-visible .menu-word { transform: translateX(14px) skewX(-6deg); }
   .menu-nav a[aria-current="page"] .menu-word { -webkit-text-stroke: 2px var(--ink); color: transparent; }
@@ -126,7 +126,7 @@
       position: fixed; z-index: 30; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom));
       display: grid; grid-template-columns: auto 1fr; gap: 6px; padding: 6px; border-radius: var(--pill);
       background: var(--ink); color: var(--putty); box-shadow: 4px 4px 0 var(--signal);
-      transition: transform 360ms var(--ease-back), opacity 200ms;
+      transition: transform 360ms var(--ease-out), opacity 200ms;
     }
     .sticky-bar.is-hidden { transform: translateY(calc(100% + 24px + env(safe-area-inset-bottom))); opacity: 0; pointer-events: none; }
     .sb-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; min-width: 0; padding: 0 12px; border-radius: var(--pill); font-family: var(--f-mono); font-size: 11px; letter-spacing: .03em; text-transform: uppercase; font-weight: 500; text-decoration: none; white-space: nowrap; }
@@ -144,7 +144,7 @@
   .cursor { position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; width: 0; height: 0; }
   .cursor-blob {
     position: absolute; left: 0; top: 0; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--ink);
-    display: grid; place-items: center; transition: width 260ms var(--ease-back), height 260ms var(--ease-back), margin 260ms var(--ease-back), background 200ms, border-color 200ms, opacity 160ms;
+    display: grid; place-items: center; transition: width 260ms var(--ease-out), height 260ms var(--ease-out), margin 260ms var(--ease-out), background 200ms, border-color 200ms, opacity 160ms;
     border: 2px solid transparent; font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 500; color: transparent;
   }
   .cursor.on-dark .cursor-blob { background: var(--putty); }

@@ -1,42 +1,51 @@
 ---
-// "05 — How we work · No mystery. Just steps." (3B Home) · H-21
+// How we work (M2.1 step 6): a quiet paper section. The steps ARE a sequence, so they keep small step numbers, on a rail.
+// Unconfirmed claims (team size, engagement models) are omitted from production via <Unconfirmed>.
 import Picture from '../components/Picture.astro';
-import Tbc from '../components/Tbc.astro';
+import Unconfirmed from '../components/Unconfirmed.astro';
 const STEPS = [
-  ['01', 'Listen', 'A working session on your goals, customers and constraints.'],
-  ['02', 'Plan', "Strategy, scope and what we'll measure — agreed before we spend."],
-  ['03', 'Make & build', 'In short sprints you can see, comment on and steer.'],
-  ['04', 'Grow', 'Launch, learn, improve. Reporting that matches what we agreed.'],
+  ['1', 'Listen', 'A working session on your goals, customers and constraints.'],
+  ['2', 'Plan', "Strategy, scope and what we'll measure — agreed before we spend."],
+  ['3', 'Make & build', 'In short sprints you can see, comment on and steer.'],
+  ['4', 'Grow', 'Launch, learn, improve. Reporting that matches what we agreed.'],
 ];
 ---
-<section class="how sec bg-paper" aria-labelledby="how-h" data-how>
+<section class="how bg-paper" aria-labelledby="how-h" data-how>
   <div class="wrap how-grid">
     <div class="how-head">
-      <p class="lbl">05 — How we work</p>
-      <h2 class="dl" id="how-h">No mystery. <span class="it">Just</span> steps.</h2>
-      <p class="lbl how-team">Small senior team <Tbc what="team size and seniority" /></p>
-      <div class="how-img portrait-cap"><Picture id="home-proof-table" slot="HALF" alt="A studio work table with colour swatches, cut paper and a brass loupe" grain={true} /></div>
+      <h2 class="how-h" id="how-h">No mystery. Just steps.</h2>
+      <Unconfirmed as="p" what="team size and seniority" class="small how-team">Small senior team.</Unconfirmed>
     </div>
+    <figure class="how-img"><Picture id="home-proof-table" slot="HALF" alt="A studio work table with colour swatches, cut paper and a brass loupe" grain={true} /></figure>
     <ol class="how-steps" role="list">
-      {STEPS.map(([n, t, d]) => <li><span class="big-num how-n" aria-hidden="true">{n}</span><div><h3 class="tt">{t}</h3><p class="body">{d}</p></div></li>)}
+      {STEPS.map(([n, t, d]) => <li><span class="lbl how-n">Step {n}</span><h3 class="how-t">{t}</h3><p class="how-d">{d}</p></li>)}
     </ol>
-    <div class="how-ways">
-      <p class="lbl">Ways to work together <Tbc what="engagement models offered" /></p>
-      <ul class="cluster" role="list">{['Launch sprint', 'Always on', 'Build project', 'Strategy session'].map(w => <li class="chip">{w}</li>)}</ul>
-    </div>
+    <Unconfirmed as="div" what="engagement models offered" class="how-ways">
+      <p class="lbl">Ways to work together</p>
+      <ul role="list">{['Launch sprint', 'Always on', 'Build project', 'Strategy session'].map(w => <li>{w}</li>)}</ul>
+    </Unconfirmed>
   </div>
 </section>
+
 <style>
+  .how { padding-block: clamp(96px, 11vw, 180px); }
   .how-grid { display: grid; gap: clamp(32px, 4vw, 56px); }
-  @media (min-width: 1024px) { .how-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--gut); } .how-ways { grid-column: 2; } }
-  .how-head { display: flex; flex-direction: column; gap: 16px; }
-  .how-team { color: var(--muted); }
-  .how-img { border-radius: 22px; overflow: hidden; border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); margin-top: 12px; transform: rotate(-1.5deg); max-width: 520px; }
-  .how-steps { list-style: none; padding: 0; display: grid; }
-  .how-steps li { display: grid; grid-template-columns: clamp(104px, 12vw, 190px) minmax(0, 1fr); gap: 18px; align-items: start; padding: clamp(18px, 2.4vw, 30px) 0; border-top: 2px solid var(--ink); }
-  .how-n { font-size: clamp(56px, 6.2vw, 96px); --stroke: var(--signal); line-height: .85; }
-  .how-steps h3 { margin-bottom: 8px; }
-  .how-ways { display: flex; flex-direction: column; gap: 14px; }
-  .how-ways ul { list-style: none; padding: 0; }
-  .how-ways .chip { min-height: 40px; }
+  .how-h { font-family: var(--f-display); font-weight: 800; font-size: clamp(30px, calc(30px + 22 * (100vw - 390px) / 1050), 52px); line-height: 1; letter-spacing: -0.04em; margin: 0; max-width: 12ch; }
+  .how-team { color: var(--muted); margin-top: 12px; }
+  .how-img { margin: 0; }
+  .how-img :global(.pic) { border-radius: 4px; overflow: hidden; }
+  .how-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
+  .how-steps li { display: grid; gap: 8px; padding: 22px 0; border-top: 2px solid var(--ink); }
+  .how-n { color: var(--signal-ink); }
+  .how-t { font-family: var(--f-display); font-weight: 800; font-size: clamp(22px, 1.9vw, 28px); letter-spacing: -0.03em; line-height: 1.05; margin: 0; }
+  .how-d { margin: 0; max-width: 30ch; color: var(--ink-2); }
+  .how-grid :global(.how-ways) { display: grid; gap: 10px; }
+  .how-grid :global(.how-ways ul) { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; font-weight: 600; }
+  @media (min-width: 1024px) {
+    .how-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); row-gap: clamp(40px, 5vw, 72px); }
+    .how-head { grid-column: 1 / span 5; grid-row: 1; align-self: end; }
+    .how-img { grid-column: 8 / span 5; grid-row: 1; }
+    .how-steps { grid-column: 1 / -1; grid-row: 2; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gut); }
+    .how-grid :global(.how-ways) { grid-column: 1 / span 6; grid-row: 3; }
+  }
 </style>
