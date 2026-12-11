@@ -7,6 +7,7 @@ import { onPage, listen, motionLevel, canHover, emit } from '../lib/lifecycle';
 import { tier, loadHero, resetHeroCache } from '../3d/core';
 import { World } from '../3d/world';
 import { createLine, type Line } from '../3d/line';
+import { createHeat } from '../3d/heat';
 
 onPage(() => {
   const canvas = document.querySelector<HTMLCanvasElement>('[data-world-canvas]'); if (!canvas) return;
@@ -25,6 +26,7 @@ onPage(() => {
     try { root = await loadHero(); } catch { html.classList.remove('line-live', 'line-still'); html.classList.add('no-3d'); return; }
     if (killed || !world) return;
     line = createLine(root, world, { level, small, hover, onCursor: m => emit('prebola:cursor', m ? { mode: m, label: 'Drag' } : null) });
+    if (level !== 'off') world.add(createHeat(world, line, { level, small }));   // HEAT first: the parts draw over the field
     world.add(line.layer);
 
     // H-04 assembly on load. full: parts fly in on curved paths (lead first, decoration last, no elastic bounce)

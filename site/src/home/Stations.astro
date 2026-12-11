@@ -1,0 +1,150 @@
+---
+// THE LINE · four workstations (M2.1 Direction A, H-12). The parts that left the hero arrive here and are transformed:
+// THINK takes them apart (exploded system) · MAKE re-paints them (tactile colour flood) · BUILD snaps them into a working
+// grid · GROW turns them into heat sources inside the contained HEAT world. Each station is its own art direction.
+// Layering: section colour (0) · slot decorations (2) · shared canvas (5) · text (6). No station creates a stacking context.
+// Fallback (no WebGL / still motion): each slot shows its approved render poster instead of the live parts.
+import Picture from '../components/Picture.astro';
+import Unconfirmed from '../components/Unconfirmed.astro';
+const THINK_LABELS = ['Audience', 'Position', 'Offer', 'Channels', 'Measures'];
+---
+<h2 class="visually-hidden" id="what-we-do">What we do: think, make, build and grow</h2>
+
+<!-- THINK · lemon · precise -->
+<section class="st st-think bg-lemon" data-station="think" aria-labelledby="st-think">
+  <div class="wrap st-grid">
+    <div class="st-copy">
+      <h3 class="st-word" id="st-think">Think</h3>
+      <p class="lead st-line">Strategy before pixels. We find what makes you worth wanting.</p>
+      <ul class="st-list" role="list"><li>Digital marketing strategy</li><li>Brand strategy</li><li>Creative direction</li></ul>
+      <p class="lbl st-hint" aria-hidden="true">Move across the system to x-ray it</p>
+    </div>
+    <div class="st-slot think-slot" data-slot>
+      <span class="think-grid" aria-hidden="true"></span>
+      <svg class="think-leads" data-think-svg aria-hidden="true">{THINK_LABELS.map(() => <line />)}</svg>
+      <ul class="think-labels" aria-label="What strategy decides">{THINK_LABELS.map((l, i) => <li class={`lbl tl tl-${i}`} data-think-label>{l}</li>)}</ul>
+      <div class="st-poster"><Picture id="think-exploded-system" slot="HALF" alt="Every PREBOLA object taken apart and laid out from above, on lemon" grain={false} /></div>
+    </div>
+  </div>
+</section>
+
+<!-- MAKE · signal · tactile -->
+<section class="st st-make bg-signal" data-station="make" aria-labelledby="st-make">
+  <div class="wrap st-grid">
+    <div class="st-copy">
+      <p class="lead st-line">Identities, campaigns and content you can see, hold and share.</p>
+      <ul class="st-list" role="list"><li>Brand identity</li><li>Campaign production</li><li>Social content</li><Unconfirmed as="li" what="video production capability">Video</Unconfirmed></ul>
+      <p class="lbl st-hint" aria-hidden="true">Move across to turn the set</p>
+    </div>
+    <div class="st-slot make-slot" data-slot>
+      <figure class="make-print" aria-hidden="true"><Picture id="home-abstract-campaign" slot="HALF" decorative grain={true} /></figure>
+      <h3 class="make-plinth" id="st-make">Make</h3>
+      <div class="st-poster"><Picture id="make-bottle-signal" slot="HALF" alt="The cobalt PREBOLA bottle on a signal plinth" grain={false} /></div>
+    </div>
+  </div>
+</section>
+
+<!-- BUILD · cobalt · structured -->
+<section class="st st-build bg-cobalt" data-station="build" aria-labelledby="st-build">
+  <div class="wrap st-grid">
+    <div class="st-copy">
+      <h3 class="st-word" id="st-build">Build</h3>
+      <p class="lead st-line">Websites and landing pages that feel like places, not pamphlets.</p>
+      <ul class="st-list" role="list"><li>Websites</li><li>Landing pages</li><Unconfirmed as="li" what="3D capability in-house or partner">3D and interactive</Unconfirmed></ul>
+      <p class="lbl st-hint" aria-hidden="true">Hover a component to lift it</p>
+    </div>
+    <div class="build-frame">
+      <div class="build-bar" aria-hidden="true"><i></i><i></i><i></i><span class="lbl">yourbrand.com</span><span class="lbl build-count" data-build-count></span></div>
+      <div class="st-slot build-slot" data-slot>
+        <span class="build-cells" aria-hidden="true"></span>
+        <div class="st-poster"><Picture id="build-phone-cobalt" slot="HALF" alt="The chrome PREBOLA phone, partly taken apart, on cobalt" grain={false} /></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GROW · HEAT world (contained) -->
+<section class="st st-grow bg-night" data-station="grow" data-world="heat" aria-labelledby="st-grow">
+  <div class="st-slot grow-slot" data-slot>
+    <div class="st-poster grow-poster"><Picture id="grow-bag-heat" slot="HALF" alt="The signal PREBOLA bag under hot, ember light" grain={false} /></div>
+  </div>
+  <div class="wrap st-grid grow-grid">
+    <div class="st-copy">
+      <h3 class="st-word grow-word" id="st-grow" data-heat-word>Grow</h3>
+      <p class="lead st-line">Attention, turned into customers. Measured honestly.</p>
+      <ul class="st-list" role="list"><li>Performance and paid</li><li>Social media</li><li>SEO</li><Unconfirmed as="li" what="automation and CRO capability">Automation and CRO</Unconfirmed></ul>
+      <div class="heat-scale" aria-hidden="true"><div class="hs-bar"></div><span class="hs-needle" data-heat-needle></span><div class="hs-labels lbl"><span>Cold</span><span>Noticed</span><span>Wanted</span></div></div>
+      <p class="lbl st-hint" aria-hidden="true">Move through the field: the parts ignite</p>
+    </div>
+    <figure class="grow-cam"><Picture id="grow-thermal-market" slot="HALF" alt="A thermal view of a busy night market: crowds as heat signatures" grain={false} /><figcaption class="lbl">Attention map</figcaption></figure>
+  </div>
+</section>
+
+<style>
+  .st { position: relative; overflow: clip; }
+  .st-grid { display: grid; gap: clamp(28px, 4vw, 56px); padding-block: clamp(72px, 9vw, 140px); position: static; }
+  .st-copy { position: relative; z-index: 6; display: flex; flex-direction: column; gap: 18px; align-self: center; }
+  .st-word { font-family: var(--f-display); font-weight: 800; font-size: clamp(60px, calc(60px + 56 * (100vw - 390px) / 1050), 116px); line-height: .82; letter-spacing: -0.06em; text-transform: uppercase; margin: 0; }
+  .st-line { max-width: 24ch; }
+  .st-list { list-style: none; padding: 0; margin: 4px 0 0; display: grid; gap: 0; max-width: 340px; }
+  .st-list > :global(li) { font-family: var(--f-body); font-weight: 600; font-size: 16px; padding: 11px 0; border-top: 2px solid currentColor; display: flex; align-items: center; gap: 10px; }
+  .st-list > :global(li:last-child) { border-bottom: 2px solid currentColor; }
+  .st-hint { opacity: .8; }
+  .st-slot { position: relative; min-height: 0; }
+  .st-poster { position: absolute; inset: 0; display: grid; place-items: center; z-index: 2; }
+  .st-poster :global(.pic) { background: transparent; width: min(100%, 520px); -webkit-mask-image: radial-gradient(closest-side, #000 64%, transparent 100%); mask-image: radial-gradient(closest-side, #000 64%, transparent 100%); }
+  :global(html.line-live) .st-poster { visibility: hidden; }
+  :global(html.line-live) .st-hint { display: block; }
+  .st-hint { display: none; }
+  @media (min-width: 1024px) {
+    .st { min-height: 100svh; display: flex; align-items: center; }
+    .st-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); width: 100%; }
+  }
+
+  /* THINK — blueprint field, annotations, x-ray */
+  .think-slot { aspect-ratio: 1 / 1; }
+  .think-grid { position: absolute; inset: -6% -10%; z-index: 1; background: url('/assets/textures/blueprint-grid-2048.webp') center / 300px; mix-blend-mode: multiply; opacity: .35; -webkit-mask-image: radial-gradient(closest-side, #000 50%, transparent 100%); mask-image: radial-gradient(closest-side, #000 50%, transparent 100%); }
+  .think-leads { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; overflow: visible; pointer-events: none; }
+  .think-leads :global(line) { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 3 4; opacity: 0; }
+  .think-labels { list-style: none; padding: 0; margin: 0; position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+  .tl { position: absolute; background: var(--ink); color: var(--lemon); padding: 5px 10px; border-radius: 3px; white-space: nowrap; }
+  .tl-0 { left: 0; top: 4%; } .tl-1 { right: 0; top: 0; } .tl-2 { right: 6%; top: 50%; } .tl-3 { left: 0; bottom: 3%; } .tl-4 { right: 0; bottom: 0; }
+  :global(html:not(.line-live)) .think-labels, :global(html:not(.line-live)) .think-leads { display: none; }
+  @media (min-width: 1024px) { .st-think .st-copy { grid-column: 1 / span 5; } .think-slot { grid-column: 6 / span 7; } }
+
+  /* MAKE — still-life standing on the word, a print on the wall, paper texture */
+  .st-make::before { content: ""; position: absolute; inset: 0; background: url('/assets/textures/putty-paper-1024.webp') center / 512px; mix-blend-mode: multiply; opacity: .28; pointer-events: none; }
+  .make-slot { aspect-ratio: 5 / 4; }
+  .make-print { position: absolute; margin: 0; left: 4%; top: 2%; width: 46%; transform: rotate(-4deg); z-index: 2; box-shadow: 14px 16px 0 rgb(18 18 18 / .9); }
+  .make-plinth { position: absolute; left: -2%; right: -2%; bottom: -4%; z-index: 2; margin: 0; font-family: var(--f-display); font-weight: 800; font-size: clamp(90px, 15vw, 230px); line-height: .76; letter-spacing: -0.07em; text-align: center; text-transform: uppercase; color: var(--ink); pointer-events: none; }
+  :global(html:not(.line-live)) .make-slot .st-poster { bottom: 18%; }
+  @media (min-width: 1024px) { .st-make .st-copy { grid-column: 9 / span 4; grid-row: 1; } .make-slot { grid-column: 1 / span 8; grid-row: 1; } }
+
+  /* BUILD — a browser frame whose grid cells receive the parts */
+  .st-build { color: var(--putty); }
+  .build-frame { position: relative; z-index: 2; border: 2px solid var(--putty); border-radius: 10px; background: rgb(18 18 18 / .14); overflow: hidden; }
+  .build-bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; border-bottom: 2px solid var(--putty); }
+  .build-bar i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--putty); }
+  .build-bar .lbl { margin-left: 8px; opacity: .8; }
+  .build-count { margin-left: auto !important; opacity: 1 !important; color: var(--lemon); }
+  .build-slot { aspect-ratio: 9 / 6; margin: 16px; }
+  .build-cells { position: absolute; inset: 0; z-index: 1; background-image: linear-gradient(rgb(237 230 218 / .22) 1.5px, transparent 1.5px), linear-gradient(90deg, rgb(237 230 218 / .22) 1.5px, transparent 1.5px); background-size: calc(100% / 9) calc(100% / 6); border: 1.5px solid rgb(237 230 218 / .22); }
+  @media (max-width: 833px) { .build-slot { aspect-ratio: 1 / 1; } .build-cells { background-size: calc(100% / 7) calc(100% / 7); } }
+  @media (min-width: 1024px) { .st-build .st-copy { grid-column: 1 / span 4; } .build-frame { grid-column: 6 / span 7; } }
+
+  /* GROW — the HEAT world, contained to this section */
+  .st-grow { color: var(--white-hot); }
+  .grow-slot { position: absolute; inset: 0; z-index: 1; }
+  .grow-poster { display: none; }
+  :global(html:not(.line-live)) .st-grow { background: radial-gradient(60% 70% at 70% 40%, var(--flame), var(--ember) 30%, var(--cold) 70%, var(--night)); }
+  .grow-word { color: var(--cold); transition: color .2s; }
+  :global(html:not(.line-live)) .grow-word { color: var(--flame); }
+  .heat-scale { position: relative; margin-top: 8px; max-width: 340px; }
+  .hs-bar { height: 10px; border-radius: 99px; background: linear-gradient(90deg, var(--cold), #5B6B78 22%, var(--ember) 52%, var(--flame) 70%, var(--hot) 86%, var(--white-hot)); }
+  .hs-needle { position: absolute; top: -6px; left: var(--heat, 72%); width: 4px; height: 22px; background: var(--white-hot); border-radius: 2px; box-shadow: 0 0 0 2px var(--night); }
+  .hs-labels { display: flex; justify-content: space-between; margin-top: 10px; color: rgb(255 246 229 / .8); }
+  .grow-cam { position: relative; z-index: 6; margin: 0; align-self: end; border: 2px solid rgb(255 246 229 / .5); border-radius: 6px; overflow: hidden; }
+  .grow-cam figcaption { position: absolute; left: 10px; top: 10px; color: var(--hot); background: rgb(11 10 10 / .65); padding: 4px 10px; border-radius: 99px; }
+  @media (min-width: 1024px) { .grow-grid .st-copy { grid-column: 1 / span 4; } .grow-cam { grid-column: 9 / span 4; } }
+  @media (max-width: 1023px) { .grow-cam { max-width: 420px; } }
+</style>

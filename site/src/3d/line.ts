@@ -22,7 +22,7 @@ export interface Part {
   mesh: THREE.Object3D; obj: number; i: number; name: string;
   restP: THREE.Vector3; restQ: THREE.Quaternion; restS: THREE.Vector3; ex: THREE.Vector3; radius: number;
   a: { x: number; y: number; z: number; rx: number; ry: number; rz: number; s: number };   // load-assembly offsets
-  mats: THREE.MeshPhysicalMaterial[]; heat: number; lift: { v: number; vel: number };
+  mats: THREE.MeshPhysicalMaterial[]; ms: THREE.Mesh[]; heat: number; lift: { v: number; vel: number }; ti: number; xray: boolean;
   A: Pose; B: Pose; cur: Pose; screen: THREE.Vector2;
 }
 interface Obj { name: string; parts: Part[]; height: number; width: number; lean: { x: number; y: number; vx: number; vy: number }; ex: { v: number; vel: number }; drag: { v: number; vel: number }; tap: boolean; minY: number; maxY: number; flood: THREE.Color; }
@@ -40,7 +40,7 @@ const HERO: Record<string, { L: number; at: 'top' | 'base' | 'mid'; depth: numbe
 export const FRONT_LETTERS = [0, 3, 4, 5]; // W, T, E, D are drawn over the objects behind them (DOM front layer)
 
 // MAKE re-paints the objects (the colour flood keeps its colour for the rest of the line)
-const FLOOD: Record<string, string> = { bottle: '#FFE14D', phone: '#2B3DFF', tower: '#FFE14D', key: '#FF4A1C', bag: '#2B3DFF' };
+const FLOOD: Record<string, string> = { bottle: '#FFE14D', phone: '#2B3DFF', tower: '#FFE14D', key: '#F7F3EC', bag: '#2B3DFF' };
 
 export interface LineOpts { level: MotionLevel; small: boolean; hover: boolean; onCursor(mode: 'drag' | null): void; }
 
@@ -74,7 +74,7 @@ export function createLine(root: THREE.Group, world: World, opts: LineOpts) {
     box.setFromObject(g);
     const o: Obj = { name, parts: [], height: box.max.y - box.min.y, width: Math.max(box.max.x - box.min.x, box.max.z - box.min.z), lean: { x: 0, y: 0, vx: 0, vy: 0 }, ex: { v: 0, vel: 0 }, drag: { v: 0, vel: 0 }, tap: false, minY: 0, maxY: 0, flood: new THREE.Color(FLOOD[name]) };
     for (const c of [...g.children]) {
-      const mats: THREE.MeshPhysicalMaterial[] = [];
+      const mats: THREE.MeshPhysicalMaterial[] = []; const ms: THREE.Mesh[] = [];
       c.traverse(n => {
         const m = n as THREE.Mesh; if (!m.isMesh) return;
         m.castShadow = true; m.receiveShadow = false;
@@ -86,7 +86,7 @@ export function createLine(root: THREE.Group, world: World, opts: LineOpts) {
         if (/clay/.test(src.name)) { pm.sheen = 0.4; pm.sheenRoughness = 0.8; }
         pm.userData.e0 = { c: pm.emissive.clone(), i: pm.emissiveIntensity };
         installFlood(pm);
-        m.material = pm; mats.push(pm); meshes.push(m); m.userData.part = parts.length;
+        m.material = pm; m.userData.mat0 = pm; mats.push(pm); ms.push(m); meshes.push(m); m.userData.part = parts.length;
       });
       g.remove(c);
       const geo = (c as THREE.Mesh).geometry; let radius = 0.5;
@@ -96,7 +96,7 @@ export function createLine(root: THREE.Group, world: World, opts: LineOpts) {
         mesh: c, obj: oi, i: parts.length, name: c.name,
         restP: c.position.clone(), restQ: c.quaternion.clone(), restS: c.scale.clone(),
         ex: new THREE.Vector3(...((c.userData?.explode as number[]) || [0, 0, 0])), radius,
-        a: { x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0, s: 1 }, mats, heat: 0, lift: { v: 0, vel: 0 },
+        a: { x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0, s: 1 }, mats, ms, heat: 0, lift: { v: 0, vel: 0 }, ti: 0, xray: false,
         A: pose(), B: pose(), cur: pose(), screen: new THREE.Vector2(-9999, -9999),
       };
       c.matrixAutoUpdate = true; scene.add(c);
@@ -143,6 +143,14 @@ export function createLine(root: THREE.Group, world: World, opts: LineOpts) {
     stationEls.set(id, { el, slot });
   }
   const ORDERED: StationId[] = (['hero', 'think', 'make', 'build', 'grow', 'estate'] as StationId[]).filter(s => s === 'hero' || stationEls.has(s));
+
+  // station DOM (optional)
+  const thinkSlot = stationEls.get('think')?.slot ?? null;
+  const thinkSvg = document.querySelector<SVGSVGElement>('[data-think-svg]');
+  const thinkLines = thinkSvg ? [...thinkSvg.querySelectorAll('line')] : [];
+  const thinkLabels = [...document.querySelectorAll<HTMLElement>('[data-think-label]')];
+  const buildCount = document.querySelector<HTMLElement>('[data-build-count]'); let lastCount = -1;
+  const wireMat = new THREE.MeshBasicMaterial({ color: '#121212', wireframe: true });
 
   // ---------- interaction state ----------
   const pointer = { x: -1, y: -1, nx: 0, ny: 0, inside: false, moved: false };
@@ -219,7 +227,8 @@ export function createLine(root: THREE.Group, world: World, opts: LineOpts) {
   }
 
   const ISO = new THREE.Quaternion().setFromEuler(new THREE.Euler(0.42, -0.62, 0));
-  const bySize = () => [...parts].sort((a, b) => b.radius / b.restS.x - a.radius / a.restS.x);
+  // a component library, not a stack of floor plates: round-robin across the five objects, largest first within each
+  const bySize = () => { const lists = objs.map(o => [...o.parts].sort((a, b) => b.radius / b.restS.x - a.radius / a.restS.x)); const out: Part[] = []; for (let k = 0; out.length < parts.length; k++) for (const l of lists) if (l[k]) out.push(l[k]); return out; };
   let buildOrder: Part[] = [];
   function buildFormation(out: 'A' | 'B', t: number, slot: DOMRect) {
     // every part snapped into a component grid: a functional system
@@ -277,6 +286,9 @@ export function createLine(root: THREE.Group, world: World, opts: LineOpts) {
     state.presence[state.a] = 1 - state.t; state.presence[state.b] = Math.max(state.presence[state.b] || 0, state.t);
   }
 
+  /** settled at a station: either leaving it barely, or arrived at it */
+  const at = (id: StationId, tol = 0.15) => (state.a === id && state.t < tol) || (state.b === id && state.t > 1 - tol);
+
   // ---------- frame ----------
   const side = new THREE.Vector3(), up = new THREE.Vector3(), spinQ = new THREE.Quaternion(), axis = new THREE.Vector3();
   let anyVisible = true;
@@ -293,7 +305,7 @@ export function createLine(root: THREE.Group, world: World, opts: LineOpts) {
 
       // interaction (hero objects / build parts / grow ignition)
       if (pointer.moved) { pick(); pointer.moved = false; }
-      const inHero = state.a === 'hero' && state.t < 0.05;
+      const inHero = at('hero', 0.05);
       const over = opts.hover && inHero && (hovered > -1 || dragging > -1);
       if (over !== forced) { forced = over; opts.onCursor(over ? 'drag' : null); }
       objs.forEach((o, oi) => {
@@ -304,7 +316,7 @@ export function createLine(root: THREE.Group, world: World, opts: LineOpts) {
         const hoverObj = hovered > -1 && parts[hovered].obj === oi;
         spring(o.ex, still || !inHero ? 0 : ((hoverObj && dragging < 0 && opts.hover) || o.tap ? 1 : 0), 160, 13, v.dt);
       });
-      const inBuild = state.a === 'build' && state.t < 0.2;
+      const inBuild = at('build', 0.2);
       parts.forEach(p => spring(p.lift, inBuild && hovered === p.i ? 1 : 0, 120, 14, v.dt));
       makeSpin += (makeSpinT - makeSpin) * Math.min(1, v.dt * 4);
 
@@ -314,16 +326,16 @@ export function createLine(root: THREE.Group, world: World, opts: LineOpts) {
       const n = parts.length, T = state.t, upx = unitsPerPx(0);
       camera.getWorldDirection(fwd); side.set(1, 0, 0).applyQuaternion(camera.quaternion); up.set(0, 1, 0).applyQuaternion(camera.quaternion);
       for (const p of parts) {
-        if (T <= 0 || state.b === state.a) { p.cur.p.copy(p.A.p); p.cur.q.copy(p.A.q); p.cur.s.copy(p.A.s); }
+        if (T <= 0 || state.b === state.a) { p.ti = 0; p.cur.p.copy(p.A.p); p.cur.q.copy(p.A.q); p.cur.s.copy(p.A.s); }
         else {
           // staggered, arced flight: the lead parts leave first, every part swings toward the camera mid-flight
           const delay = (hash(p.i * 2.3) * 0.5 + (p.i / n) * 0.2) * 0.5;
-          const ti = smoother((T - delay) / (1 - 0.5 * 0.7));
+          const ti = smoother((T - delay) / (1 - 0.5 * 0.7)); p.ti = ti;
           const arc = Math.sin(Math.PI * ti);
           p.cur.p.lerpVectors(p.A.p, p.B.p, ti)
             .addScaledVector(side, (hash(p.i) - 0.5) * arc * H * upx * 0.35)
             .addScaledVector(up, arc * H * upx * 0.08)
-            .addScaledVector(fwd, -arc * (3 + hash(p.i * 4.1) * 6));
+            .addScaledVector(fwd, -arc * (2 + hash(p.i * 4.1) * 4));
           p.cur.q.slerpQuaternions(p.A.q, p.B.q, ti);
           axis.set(hash(p.i * 1.7) - 0.5, hash(p.i * 2.9) - 0.5, hash(p.i * 3.7) - 0.5).normalize();
           p.cur.q.premultiply(spinQ.setFromAxisAngle(axis, arc * Math.PI * 0.9));
@@ -344,7 +356,7 @@ export function createLine(root: THREE.Group, world: World, opts: LineOpts) {
       // GROW: parts become heat sources; the pointer ignites the ones near it
       const growP = state.presence.grow || 0;
       for (const p of parts) {
-        let target = growP > 0.5 ? 0.35 + 0.25 * hash(p.i * 6.1) : 0;
+        let target = growP > 0.5 ? 0.08 + 0.22 * Math.pow(hash(p.i * 6.1), 3) : 0;      // mostly cold embers; the pointer ignites
         if (growP > 0.5 && pointer.x >= 0) { const d = Math.hypot(p.screen.x - pointer.x, p.screen.y - pointer.y); target += Math.max(0, 1 - d / 180) * 1.4; }
         p.heat += (target - p.heat) * Math.min(1, v.dt * 5);
         for (const m of p.mats) {
@@ -368,11 +380,35 @@ export function createLine(root: THREE.Group, world: World, opts: LineOpts) {
       rim.position.copy(cc).add(tmpV.set(0.8, 0.4, -0.6).multiplyScalar(40));
       key.castShadow = heroOn;
 
+      // THINK: leader lines from each label to its exploded object + x-ray under the pointer
+      const thinkP = state.presence.think || 0;
+      if (thinkSvg && thinkSlot) {
+        const sr = rectOf(thinkSlot), op = smooth(0.65, 1, thinkP);
+        thinkLines.forEach((ln, oi) => {
+          const lab = thinkLabels[oi]; if (!lab || !objs[oi]) return;
+          let sx = 0, sy = 0; for (const p of objs[oi].parts) { sx += p.screen.x; sy += p.screen.y; } sx /= objs[oi].parts.length; sy /= objs[oi].parts.length;
+          const lb = lab.getBoundingClientRect(); const lx = lb.left + lb.width / 2, ly = lb.top + lb.height / 2;
+          ln.setAttribute('x1', String(lx - sr.left)); ln.setAttribute('y1', String(ly - sr.top)); ln.setAttribute('x2', String(sx - sr.left)); ln.setAttribute('y2', String(sy - sr.top));
+          ln.style.opacity = String(op);
+        });
+        thinkLabels.forEach(l => (l.style.opacity = String(op)));
+        const inThink = thinkP > 0.8 && pointer.x >= sr.left && pointer.x <= sr.right && pointer.y >= sr.top && pointer.y <= sr.bottom;
+        for (const p of parts) {
+          const on = inThink && Math.hypot(p.screen.x - pointer.x, p.screen.y - pointer.y) < Math.min(sr.width, sr.height) * 0.2;
+          if (on !== p.xray) { p.xray = on; for (const m of p.ms) m.material = on ? wireMat : m.userData.mat0; }
+        }
+      }
+      // BUILD: live count of components snapped into the grid
+      if (buildCount) {
+        const bP = state.a === 'build' ? (state.t > 0 && state.b !== 'build' ? parts.filter(p => p.ti < 0.02).length : parts.length) : state.b === 'build' ? (state.t >= 1 ? parts.length : parts.filter(p => p.ti > 0.985).length) : 0;
+        if (bP !== lastCount) { lastCount = bP; buildCount.textContent = bP ? `${bP}/${parts.length} components placed` : ''; }
+      }
+
       w.clip(null);
       w.renderer.render(scene, camera);
       (window as any).__line = { a: state.a, b: state.b, t: +state.t.toFixed(3), level, hovered, explode: objs.map(o => +o.ex.v.toFixed(2)), spin: objs.map(o => +o.drag.v.toFixed(2)), lean: +(objs[0]?.lean.y ?? 0).toFixed(3), flood: +floodP.toFixed(2), heat: +(parts.reduce((s, p) => s + p.heat, 0) / parts.length).toFixed(3), lift: +Math.max(...parts.map(p => p.lift.v)).toFixed(2), makeSpin: +makeSpin.toFixed(2) };
     },
-    dispose() { disposeTree(scene); },
+    dispose() { for (const p of parts) for (const m of p.ms) m.material = m.userData.mat0; wireMat.dispose(); disposeTree(scene); },
   };
 
   // ---------- public API for the island ----------
@@ -383,7 +419,7 @@ export function createLine(root: THREE.Group, world: World, opts: LineOpts) {
     clearPointer() { pointer.x = -1; pointer.y = -1; hovered = -1; pointer.moved = false; },
     pointerDown(x: number, y: number, touch: boolean) {
       this.setPointer(x, y); pick(); if (hovered < 0) return false;
-      const inHero = state.a === 'hero' && state.t < 0.05; if (!inHero) return false;
+      if (!at('hero', 0.05)) return false;
       const oi = parts[hovered].obj; dragging = oi; lastX = x; if (touch) objs[oi].tap = !objs[oi].tap; return true;
     },
     pointerUp() { dragging = -1; },

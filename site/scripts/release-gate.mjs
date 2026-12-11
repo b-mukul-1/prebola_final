@@ -41,6 +41,7 @@ export function gate({ dist = path.join(SITE, 'dist'), mode = 'development', reg
     }
     if (/data-dev-asset/.test(txt)) fail(`${f}: contains development-only markers`);
     if (/data-tbc/.test(txt)) fail(`${f}: contains unconfirmed [TBC] content`);
+    if (/data-pending/.test(txt)) fail(`${f}: contains copy awaiting client approval [data-pending]`);
     if (/"(prompt|candidates_kept|selected_candidate|provider_model)"/.test(txt) || /flux-3-image-klein|nvidia__v\d/.test(txt)) errors.push(`${f}: leaks internal provenance`);
   }
   // 2 · files physically present

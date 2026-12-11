@@ -30,7 +30,8 @@
   .chip:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
 
   /* ---------- labels ---------- */
-  .tbc { display: inline-block; font-family: var(--f-mono); font-size: 10px; line-height: 1.4; letter-spacing: .06em; padding: 1px 6px; border: 1.5px dashed currentColor; border-radius: 4px; vertical-align: middle; font-weight: 500; text-transform: uppercase; }
+  .tbc, .pending-mark { display: inline-block; font-family: var(--f-mono); font-size: 11px; line-height: 1.4; letter-spacing: .06em; padding: 1px 6px; border: 1.5px dashed currentColor; border-radius: 4px; vertical-align: middle; font-weight: 500; text-transform: uppercase; }
+  .pending-mark { color: var(--ink); background: var(--lemon); border-color: var(--ink); margin-left: 8px; white-space: nowrap; }
   .rot-label { font-family: var(--f-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 500; writing-mode: vertical-rl; transform: rotate(180deg); }
   .concept-bar { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; background: var(--cobalt); color: var(--putty); padding: 12px 20px; font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; text-align: center; font-weight: 500; }
 

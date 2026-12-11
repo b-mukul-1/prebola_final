@@ -1,0 +1,16 @@
+---
+// Content that is NOT confirmed by PREBOLA. Development: the content renders with a visible marker.
+// Production: the whole item is omitted (never just the marker). The release gate fails a production build if any
+// data-tbc / data-pending survives, so unconfirmed claims and unapproved copy can never ship silently.
+import data from '../data/assets.generated.json';
+interface Props { what: string; kind?: 'tbc' | 'copy'; as?: string; class?: string }
+const { what, kind = 'tbc', as: Tag = 'span', class: cls = '' } = Astro.props;
+const dev = data.mode !== 'production';
+const T = Tag as any;
+---
+{dev && (
+  <T class={`unconfirmed ${cls}`} data-tbc={kind === 'tbc' ? what : undefined} data-pending={kind === 'copy' ? what : undefined}>
+    <slot />
+    <span class={kind === 'copy' ? 'pending-mark' : 'tbc'} title={kind === 'copy' ? `Copy awaiting client approval: ${what}` : `To be confirmed by PREBOLA: ${what}`}>{kind === 'copy' ? 'Copy awaiting approval' : 'TBC'}</span>
+  </T>
+)}
