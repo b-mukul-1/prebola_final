@@ -3,7 +3,7 @@
 This is the single source of truth for the PREBOLA website: approved decisions, references, assets, technical choices and open questions. Update it whenever something changes. Nothing counts as approved until it is recorded here.
 
 **Last updated:** 2026-12-11
-**Current stage:** 5 · M2.1 (Direction A · THE LINE) **implemented, awaiting approval** ([M2.1 review](architecture/STAGE_5_M2.1_REVIEW.md) · [proposal](architecture/STAGE_5_M2.1_CREATIVE_PROPOSAL.md)). M3 not started.
+**Current stage:** 5 · **M2.1 APPROVED** (new homepage baseline, tag `m2.1-approved`) · M3 (Services) authorised, paused pending the Git/remote decision ([investigation](architecture/GIT_INVESTIGATION_b1fffa0.md)).
 
 ---
 
@@ -67,6 +67,16 @@ Client decisions given at the start of Stage 1 (2026-12-10):
 - **Stage 1 research direction approved** (2026-12-10).
 
 _Design decisions (none approved yet)._
+
+## 6N. M2.1 APPROVED (client, 2026-12-11)
+- M2.1 THE LINE is the approved homepage baseline. Do not revert to M2, and do not redesign without a specific reason.
+- **Outstanding M7 QA checklist (NOT met; the 50 fps mobile target still applies):**
+  - mobile estate scroll 41 fps;
+  - mobile stations scroll 48 fps;
+  - first-scroll GPU warm-up stall;
+  - real-device testing on iOS Safari and mid-range Android.
+- The development-image production restriction is unchanged. Never bypass the release gate.
+- **Git:** commit `b1fffa0` was made by hand (GitHub quick-start) and **pushed** to `github.com/b-mukul-1/prebola_final`, including `asset-originals/` (NVIDIA trial images and provenance). Client decision needed on repository visibility. Nothing was pushed by Claude.
 
 ## 6M. M2.1 decisions and delivery (client, 2026-12-11)
 - **Approved:** Direction A (THE LINE), PRODUCT.md as the product record, Taste stays removed.
