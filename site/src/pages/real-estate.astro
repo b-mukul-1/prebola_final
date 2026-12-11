@@ -1,0 +1,25 @@
+---
+// M4 · REAL ESTATE — "the site": an architectural presentation that moves from dawn to night as you scroll.
+// Sun Study hero (live model) · the leak · Sheet A-02 lifecycle (tower built band by band, one pin on desktop) ·
+// who it's for · what we measure (HEAT) · compliance & craft · concept · fair questions · start.
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ReTop from '../realestate/ReTop.astro';
+import ReLife from '../realestate/ReLife.astro';
+import ReRest from '../realestate/ReRest.astro';
+---
+<SiteLayout title="Real Estate — PREBOLA · From site plan to site visit" description="Real estate marketing from the first drawing to the site visit: positioning, launch campaigns, digital experiences and lead flow, measured by visits." current="/real-estate/" world="realestate">
+  <canvas class="world-canvas" data-world-canvas aria-hidden="true"></canvas>
+  <div data-re>
+    <ReTop />
+    <ReLife />
+    <ReRest />
+  </div>
+</SiteLayout>
+<script>
+  import '../islands/realestate.ts';
+  import '../islands/re-motion.ts';
+</script>
+<style>
+  .world-canvas { position: fixed; left: 0; top: 0; width: 100vw; height: 100lvh; z-index: 5; pointer-events: none; display: block; }
+  :global(html:not(.line-live):not(.line-still)) .world-canvas { display: none; }
+</style>

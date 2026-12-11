@@ -1,0 +1,96 @@
+---
+// SHEET A-02 — "Your project's digital life, in five phases." (approved 3B copy). The tower is built band by band, one
+// band per phase, on a near-orthographic elevation; the floor index rides each band's true height. Desktop: pinned.
+import Picture from '../components/Picture.astro';
+import Unconfirmed from '../components/Unconfirmed.astro';
+const PHASES = [
+  { n: '01', name: 'Ground', sub: 'positioning & brand', q: 'Why would anyone choose this project?', d: 'Market and buyer insight, positioning, naming, identity.', t: 'clarity of the proposition with sales.', img: 're-site-dawn', alt: 'An empty plot of red earth at dawn, marked out with survey stakes and string' },
+  { n: '02', name: 'Build-up', sub: 'pre-launch', q: 'Are we ready before the first rupee is spent?', d: 'Project site, landing pages, creative kit, tracking, RERA-compliant assets, EOI flow.', t: 'readiness checklist complete.', img: 're-architectural-model', alt: 'A white architectural model of a residential tower and landscaped podium' },
+  { n: '03', name: 'Launch', sub: 'campaign & advertising', q: 'How do we create a moment, not just a media plan?', d: 'A staged campaign — teaser, reveal, sustain — with channel mix and creative rotation.', t: 'qualified leads by channel.', img: 're-interior-living', alt: 'A calm apartment living room with terrazzo floor and a city view' },
+  { n: '04', name: 'Convert', sub: 'enquiries to visits', q: "Why aren't our leads turning into visits?", d: 'Qualifying forms, instant WhatsApp response, routing to sales, retargeting.', t: 'cost per site visit.', tbc: 'CRM and WhatsApp integrations', img: 're-tower-monsoon-dusk', alt: 'A sandstone residential tower at dusk after monsoon rain, windows lit' },
+  { n: '05', name: 'Sustain', sub: 'through construction', q: 'How do we keep selling for three years?', d: 'Construction-progress content, phase launches, referrals, NRI pushes, honest reporting.', t: 'cost per booking.', img: 're-township-aerial', alt: 'An aerial view of a township of sandstone mid-rise blocks around green courtyards, in golden light' },
+];
+---
+<section class="life" data-re-life aria-labelledby="lf-h">
+  <div class="lf-stage">
+    <div class="wrap lf-grid">
+      <header class="lf-head">
+        <p class="lbl lf-sheet">Sheet A-02 · the lifecycle</p>
+        <h2 class="lf-h" id="lf-h">Your project's digital life, in <span class="it">five</span> phases.</h2>
+        <p class="lbl lf-hint" aria-hidden="true">Scroll: the tower builds floor by floor</p>
+      </header>
+      <div class="lf-drawing">
+        <div class="lf-frame" aria-hidden="true"><span class="lbl lf-tb">PREBOLA · Sheet A-02 · Elevation · not to scale</span></div>
+        <div class="lf-sheet-slot" data-re-sheet aria-hidden="true"></div>
+        <ol class="lf-index" aria-label="Phases, bottom to top">
+          {PHASES.map((p, i) => <li><button type="button" class="lf-floor" data-floor={i}><span class="lbl">{p.n}</span> {p.name}<span class="lf-here" aria-hidden="true"> ← you are here</span></button></li>)}
+        </ol>
+      </div>
+      <div class="lf-panels">
+        {PHASES.map((p, i) => (
+          <article class={`lf-panel ${i === 0 ? 'is-on' : ''}`} data-phase-panel aria-labelledby={`ph-${i}`}>
+            <p class="lbl">{p.n} · {p.sub}</p>
+            <h3 class="lf-pn" id={`ph-${i}`}>{p.name}</h3>
+            <p class="lf-q">“{p.q}”</p>
+            <p class="lf-d">{p.d}</p>
+            {p.tbc && <Unconfirmed as="p" what={p.tbc} class="small">Integrations</Unconfirmed>}
+            <p class="lf-t"><span class="lbl">We'd track</span> {p.t}</p>
+            <div class="lf-ev"><Picture id={p.img} slot="THIRD" alt={p.alt} grain={true} /></div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .life { background: #EFE3CC; color: #22262B; }
+  .lf-stage { min-height: 100svh; display: flex; align-items: center; overflow: clip; position: relative; }
+  .lf-stage::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgb(34 38 43 / .06) 1px, transparent 1px), linear-gradient(90deg, rgb(34 38 43 / .06) 1px, transparent 1px); background-size: 32px 32px; pointer-events: none; }
+  .lf-grid { display: grid; gap: clamp(20px, 3vw, 40px); padding-block: clamp(80px, 8vw, 120px) clamp(32px, 4vw, 56px); width: 100%; position: static; }
+  .lf-head { position: relative; z-index: 6; display: grid; gap: 12px; }
+  .lf-sheet { margin: 0; color: #8A6A4A; }
+  .lf-h { font-family: var(--f-display); font-weight: 800; font-size: clamp(32px, calc(32px + 28 * (100vw - 390px) / 1050), 60px); line-height: .95; letter-spacing: -0.045em; margin: 0; max-width: 14ch; }
+  .lf-h .it { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-spacing: -0.02em; }
+  .lf-hint { margin: 0; display: none; } :global(html.line-live) .lf-hint { display: block; }
+  .lf-drawing { position: relative; min-height: clamp(380px, 62vh, 640px); }
+  .lf-frame { position: absolute; inset: 0; border: 2px solid #22262B; z-index: 2; pointer-events: none; }
+  .lf-tb { position: absolute; right: 0; bottom: 0; background: #22262B; color: #EFE3CC; padding: 6px 10px; }
+  .lf-sheet-slot { position: absolute; inset: 0; z-index: 1; }
+  .lf-index { list-style: none; padding: 0; margin: 0; position: absolute; left: 10px; top: 0; bottom: 0; z-index: 6; }
+  :global(html.line-live) .lf-index > li { position: absolute; left: 0; top: 0; }
+  :global(html:not(.line-live)) .lf-index { position: relative; display: flex; flex-direction: column-reverse; gap: 6px; padding: 16px; }
+  .lf-floor { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 10px; font-family: var(--f-display); font-weight: 700; font-size: 15px; letter-spacing: -0.02em; white-space: nowrap; background: rgb(239 227 204 / .9); border: 2px solid transparent; transform: translateY(-50%); }
+  :global(html:not(.line-live)) .lf-floor { transform: none; }
+  .lf-floor:focus-visible { box-shadow: var(--focus); }
+  .lf-floor.is-built { border-color: #22262B; }
+  .lf-floor.is-on { background: var(--lemon); border-color: #22262B; }
+  .lf-here { display: none; font-family: var(--f-mono); font-size: 12px; font-weight: 500; }
+  .lf-floor.is-on .lf-here { display: inline; }
+  .lf-panels { position: relative; z-index: 6; display: grid; }
+  .lf-panel { display: grid; gap: 10px; align-content: start; }
+  .lf-pn { font-family: var(--f-display); font-weight: 800; font-size: clamp(30px, 2.8vw, 46px); letter-spacing: -0.045em; line-height: .95; margin: 0; }
+  .lf-q { font-family: var(--f-serif); font-style: italic; font-size: clamp(20px, 1.7vw, 26px); line-height: 1.2; margin: 0; }
+  .lf-d, .lf-t { margin: 0; max-width: 40ch; line-height: 1.5; }
+  .lf-t .lbl { margin-right: 6px; }
+  .lf-ev { margin-top: 8px; max-width: 360px; }
+  .lf-ev :global(.pic) { border-radius: 3px; overflow: hidden; }
+  @media (min-width: 1024px) {
+    .lf-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); grid-template-rows: auto 1fr; padding-block: clamp(88px, 8vw, 110px) clamp(24px, 3vw, 40px); min-height: 100svh; }
+    .lf-head { grid-column: 7 / span 6; grid-row: 1; }
+    .lf-drawing { grid-column: 1 / span 6; grid-row: 1 / span 2; min-height: 0; height: calc(100svh - clamp(112px, 11vw, 150px)); }
+    .lf-panels { grid-column: 7 / span 5; grid-row: 2; align-self: start; padding-top: 12px; }
+    .lf-panel { grid-area: 1 / 1; opacity: 0; transform: translateY(14px); transition: opacity .35s var(--ease-out), transform .35s var(--ease-out); pointer-events: none; }
+    .lf-panel.is-on { opacity: 1; transform: none; pointer-events: auto; }
+    :global(html:not(.line-live)) .lf-panel { opacity: 1; transform: none; grid-area: auto; pointer-events: auto; }
+    :global(html:not(.line-live)) .lf-panels { gap: 40px; }
+  }
+  @media (max-width: 1023px) {
+    .lf-stage { display: block; }
+    .lf-drawing { position: sticky; top: 0; }
+    .lf-drawing { position: relative; height: 70vw; max-height: 520px; min-height: 340px; }
+    .lf-panels { gap: 48px; padding-top: 12px; }
+    .lf-panel { padding: 18px 0; border-top: 2px solid #22262B; }
+    .lf-panel.is-on .lf-pn { text-decoration: underline; text-decoration-color: var(--lemon); text-decoration-thickness: 6px; }
+  }
+</style>

@@ -1,0 +1,178 @@
+---
+// REAL ESTATE · who it's for · what we measure (HEAT) · compliance & craft · concept · fair questions · start (M4).
+// Approved 3B copy. Unconfirmed capabilities → <Unconfirmed> (omitted in production). Never a fake RERA number.
+import Picture from '../components/Picture.astro';
+import Button from '../components/Button.astro';
+import ConceptStamp from '../components/ConceptStamp.astro';
+import Unconfirmed from '../components/Unconfirmed.astro';
+const RUNGS = [['Impressions', 'Who saw it', 0.25], ['Qualified leads', 'Who could really buy', 0.5], ['Site visits', 'Who walked in — our focus', 1.25], ['Bookings', 'Who signed', 0.7]] as const;
+const STAGES = ['Planning', 'Pre-launch', 'Launched', 'Sustaining'];
+---
+<section class="aud" aria-labelledby="au-h">
+  <div class="wrap au-grid">
+    <h2 class="visually-hidden" id="au-h">Who it's for</h2>
+    <ul class="au-list" role="list"><li>Developers</li><li>Luxury &amp; branded</li><li>Commercial</li><li>Brokers &amp; consultants</li></ul>
+    <p class="au-line">You have one launch window. We plan it like it's the <span class="it">only</span> one you'll get.</p>
+    <div class="au-bring">
+      <p class="lbl">For developers we'd bring</p>
+      <ul class="au-b" role="list"><li>A launch plan your sales head signs off</li><li>Project site and landing pages, mobile first</li><li>Campaigns that support channel partners</li><li>Weekly reporting on visits, not just leads</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="meas" data-re-heat data-world="heat" aria-labelledby="ms-h">
+  <div class="wrap ms-grid">
+    <h2 class="ms-h" id="ms-h">Clicks are cheap. <span class="it">Visits</span> aren't.</h2>
+    <ol class="ms-ladder" role="list">
+      {RUNGS.map(([k, d, h], i) => <li class={i === 2 ? 'is-focus' : ''} data-rung={h}><span class="ms-k">{k}</span><span class="small">{d}</span></li>)}
+    </ol>
+    <p class="lbl ms-note">Illustrative shape · what we measure, never what we claim</p>
+  </div>
+</section>
+
+<section class="comp" aria-labelledby="cp-h">
+  <div class="wrap cp-grid">
+    <div class="cp-copy">
+      <h2 class="cp-h" id="cp-h">Beautiful ads that are also <span class="it">compliant.</span></h2>
+      <p class="cp-lead">RERA rules on real estate advertising differ by state. Every creative we make is checked against the current rules for that project's state.</p>
+      <ul class="cp-check" role="list"><li>Registration number on every ad</li><li>QR code where the state requires it</li><li>Authority website and promoter details</li><li>Video: on-screen duration rules checked</li></ul>
+      <p class="small cp-legal">Awareness and process — not legal advice.</p>
+    </div>
+    <figure class="cp-ad">
+      <div class="ad" aria-label="A concept ad for the fictional Nine Monsoons project, annotated">
+        <Picture id="nm-hero-cliff" slot="HALF" alt="Stepped terraces of a fictional residence on a green cliff above a monsoon sea" grain={true} />
+        <div class="ad-copy"><span class="lbl">Concept ad · Nine Monsoons</span><p class="ad-line">The view changes. The rain stays.</p></div>
+        <div class="ad-foot"><span>RERA No. [placeholder]</span><span>authority website</span><span>promoter details</span><span class="ad-qr" aria-hidden="true"></span></div>
+        <span class="ad-note n1" aria-hidden="true">Registration number</span>
+        <span class="ad-note n2" aria-hidden="true">QR where required</span>
+      </div>
+      <figcaption><span class="lbl">Fig. 05 — a compliant ad, annotated</span><span class="small">Never a fake RERA number.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="rc" aria-labelledby="rc-h">
+  <a class="wrap rc-card" href="/work/nine-monsoons/">
+    <span class="lbl rc-tag">✱ Concept · luxury real estate · fictional</span>
+    <h2 class="rc-h" id="rc-h">Nine Monsoons</h2>
+    <span class="rc-go">See the full launch kit <span aria-hidden="true">→</span></span>
+    <span class="rc-stamp"><ConceptStamp concept="nine-monsoons" tone="#22262B" /></span>
+  </a>
+</section>
+
+<section class="faq" aria-labelledby="fq-h">
+  <div class="wrap fq-grid">
+    <h2 class="fq-h" id="fq-h">Fair <span class="it">questions.</span></h2>
+    <div class="fq-list">
+      <details open><summary>Do you only do real estate?</summary><p>No — we're a creative digital marketing agency. Real estate is our deepest specialisation, with its own playbook.</p></details>
+      <details><summary>Can you work with our channel partners?</summary><Unconfirmed as="p" what="channel-partner campaign support">Yes — campaigns are planned to support your channel partners, not compete with them.</Unconfirmed></details>
+      <details><summary>Do you run campaigns for NRI buyers?</summary><Unconfirmed as="p" what="NRI campaign capability">NRI pushes are part of how we'd plan the Sustain phase.</Unconfirmed></details>
+      <details><summary>Will you show us results from other projects?</summary><p>Not borrowed ones. We don't show other people's results or invent numbers. You'll see our concept work, clearly labelled — and your own real numbers once we start.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="start" id="start" aria-labelledby="st-h">
+  <div class="wrap sr-grid">
+    <h2 class="sr-h" id="st-h">Plan a project <span class="it">launch.</span></h2>
+    <form class="sr-form" action="/contact/" method="get">
+      <fieldset><legend class="lbl">Where is your project?</legend>
+        <div class="sr-chips">{STAGES.map((s, i) => <label class="sr-chip"><input type="radio" name="stage" value={s.toLowerCase()} checked={i === 0} /><span>{s}</span></label>)}</div>
+      </fieldset>
+      <input type="hidden" name="topic" value="real-estate" />
+      <div class="cluster"><button class="btn sr-go" type="submit">Continue <span aria-hidden="true">→</span></button><Unconfirmed as="span" what="WhatsApp Business number"><a class="sr-wa" href="/contact/">WhatsApp us ↗</a></Unconfirmed></div>
+    </form>
+  </div>
+</section>
+
+<style>
+  /* WHO IT'S FOR — a typographic band */
+  .aud { padding-block: clamp(96px, 11vw, 180px); }
+  .au-grid { display: grid; gap: clamp(28px, 4vw, 56px); }
+  .au-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0 clamp(14px, 2vw, 34px); font-family: var(--f-display); font-weight: 800; font-size: clamp(30px, calc(30px + 34 * (100vw - 390px) / 1050), 64px); line-height: 1; letter-spacing: -0.05em; }
+  .au-list li:not(:last-child)::after { content: "·"; margin-left: clamp(14px, 2vw, 34px); color: #8A6A4A; }
+  .au-line { font-family: var(--f-serif); font-size: clamp(26px, 2.6vw, 42px); line-height: 1.15; max-width: 24ch; margin: 0; }
+  .au-line .it { font-style: italic; color: #2B3DFF; }
+  .au-bring { display: grid; gap: 12px; }
+  .au-b { list-style: none; padding: 0; margin: 0; display: grid; border-top: 2px solid var(--ink); }
+  .au-b li { padding: 12px 0; border-bottom: 2px solid var(--ink); font-weight: 600; }
+  .au-b li::before { content: "✱ "; color: var(--signal-ink); }
+  @media (min-width: 1024px) { .au-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); } .au-list { grid-column: 1 / -1; } .au-line { grid-column: 1 / span 7; } .au-bring { grid-column: 8 / span 5; } }
+
+  /* WHAT WE MEASURE — HEAT, hottest at site visits */
+  .meas { background: var(--night); color: var(--white-hot); padding-block: clamp(96px, 11vw, 180px); position: relative; overflow: clip; }
+  .meas::before { content: ""; position: absolute; inset: 0; background: radial-gradient(50% 60% at 60% 60%, rgb(232 52 28 / .45), transparent 70%); }
+  :global(html.line-live) .meas::before { display: none; }
+  .ms-grid { display: grid; gap: clamp(28px, 4vw, 56px); position: relative; z-index: 6; }
+  .ms-h { font-family: var(--f-display); font-weight: 800; font-size: clamp(36px, calc(36px + 40 * (100vw - 390px) / 1050), 76px); line-height: .95; letter-spacing: -0.05em; margin: 0; max-width: 12ch; }
+  .ms-h .it { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: var(--hot); letter-spacing: -0.02em; }
+  .ms-ladder { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; border-top: 2px solid rgb(255 246 229 / .5); max-width: 720px; }
+  .ms-ladder li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 16px; padding: 18px 0; border-bottom: 2px solid rgb(255 246 229 / .5); }
+  .ms-k { font-family: var(--f-display); font-weight: 800; font-size: clamp(22px, 2.2vw, 34px); letter-spacing: -0.03em; }
+  .ms-ladder li.is-focus .ms-k { color: var(--hot); }
+  .ms-note { margin: 0; color: rgb(255 246 229 / .9); }
+
+  /* COMPLIANCE & CRAFT — an annotated concept ad, built in HTML */
+  .comp { background: var(--paper); padding-block: clamp(96px, 11vw, 180px); }
+  .cp-grid { display: grid; gap: clamp(32px, 4vw, 64px); align-items: center; }
+  @media (min-width: 1024px) { .cp-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--gut); } }
+  .cp-copy { display: grid; gap: 16px; }
+  .cp-h { font-family: var(--f-display); font-weight: 800; font-size: clamp(32px, calc(32px + 26 * (100vw - 390px) / 1050), 58px); line-height: .95; letter-spacing: -0.045em; margin: 0; max-width: 12ch; }
+  .cp-h .it { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-spacing: -0.02em; }
+  .cp-lead { margin: 0; max-width: 42ch; line-height: 1.5; }
+  .cp-check { list-style: none; padding: 0; margin: 0; display: grid; border-top: 2px solid var(--ink); }
+  .cp-check li { padding: 11px 0; border-bottom: 2px solid var(--ink); font-weight: 600; }
+  .cp-check li::before { content: "✓ "; color: #3E7B3A; font-weight: 800; }
+  .cp-legal { color: var(--muted); margin: 0; }
+  .cp-ad { margin: 0; display: grid; gap: 12px; }
+  .ad { position: relative; overflow: hidden; border: 3px solid var(--ink); box-shadow: 12px 12px 0 var(--ink); background: #0A3440; color: #EEF2F1; }
+  .ad :global(.pic) { display: block; }
+  .ad-copy { position: absolute; left: 6%; top: 8%; display: grid; gap: 8px; max-width: 70%; }
+  .ad-copy .lbl { background: rgb(10 52 64 / .8); padding: 4px 10px; justify-self: start; }
+  .ad-line { font-family: var(--f-serif); font-size: clamp(28px, 3.2vw, 52px); line-height: 1; margin: 0; text-shadow: 0 2px 18px rgb(10 52 64 / .7); }
+  .ad-foot { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; padding: 10px 14px; background: rgb(10 52 64 / .92); font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .04em; }
+  .ad-qr { margin-left: auto; width: 34px; height: 34px; background: repeating-conic-gradient(#EEF2F1 0 25%, #0A3440 0 50%) 0 0 / 8px 8px; border: 3px solid #EEF2F1; }
+  .ad-note { position: absolute; background: var(--lemon); color: var(--ink); font-family: var(--f-mono); font-size: 12px; padding: 4px 8px; border: 2px solid var(--ink); }
+  .n1 { left: 3%; bottom: 58px; } .n2 { right: 3%; bottom: 58px; }
+  .cp-ad figcaption { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+
+  /* the concept */
+  .rc { background: #D9C3A0; }
+  .rc-card { display: grid; gap: 10px; padding-block: clamp(56px, 7vw, 110px); color: #22262B; text-decoration: none; position: relative; }
+  .rc-h { font-family: var(--f-serif); font-weight: 400; font-size: clamp(56px, calc(56px + 64 * (100vw - 390px) / 1050), 120px); line-height: .88; letter-spacing: -0.03em; margin: 0; }
+  .rc-go { font-weight: 700; border-bottom: 2px solid; justify-self: start; }
+  .rc-stamp { position: absolute; right: var(--m); top: 50%; transform: translateY(-50%); width: 110px; }
+  .rc-card:focus-visible { box-shadow: inset 0 0 0 3px var(--cobalt); }
+
+  /* fair questions */
+  .faq { background: #EFE3CC; padding-block: clamp(96px, 11vw, 160px); color: #22262B; }
+  .fq-grid { display: grid; gap: clamp(24px, 4vw, 56px); }
+  @media (min-width: 1024px) { .fq-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--gut); } }
+  .fq-h { font-family: var(--f-display); font-weight: 800; font-size: clamp(36px, calc(36px + 28 * (100vw - 390px) / 1050), 64px); line-height: .95; letter-spacing: -0.05em; margin: 0; }
+  .fq-h .it { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-spacing: -0.02em; }
+  .fq-list { border-top: 2px solid #22262B; }
+  .fq-list details { border-bottom: 2px solid #22262B; }
+  .fq-list summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; align-items: center; min-height: 56px; padding: 12px 0; font-family: var(--f-display); font-weight: 700; font-size: clamp(18px, 1.5vw, 23px); letter-spacing: -0.02em; }
+  .fq-list summary::-webkit-details-marker { display: none; }
+  .fq-list summary::after { content: "+"; font-size: 28px; transition: transform .25s var(--ease-out); }
+  .fq-list details[open] summary::after { transform: rotate(45deg); }
+  .fq-list summary:focus-visible { box-shadow: var(--focus); }
+  .fq-list details > :global(p) { margin: 0 0 18px; max-width: 54ch; line-height: 1.55; }
+
+  /* start — night has fallen */
+  .start { background: #1B2140; color: #F3E7D3; padding-block: clamp(96px, 12vw, 200px); }
+  .sr-grid { display: grid; gap: clamp(24px, 3vw, 44px); }
+  .sr-h { font-family: var(--f-display); font-weight: 800; font-size: clamp(44px, calc(44px + 60 * (100vw - 390px) / 1050), 104px); line-height: .9; letter-spacing: -0.05em; margin: 0; max-width: 10ch; }
+  .sr-h .it { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: var(--lemon); letter-spacing: -0.02em; }
+  .sr-form { display: grid; gap: 22px; }
+  .sr-form fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .sr-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .sr-chip { position: relative; }
+  .sr-chip input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .sr-chip span { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border: 2px solid #F3E7D3; border-radius: 999px; font-weight: 700; }
+  .sr-chip input:checked + span { background: var(--lemon); color: var(--ink); border-color: var(--lemon); }
+  .sr-chip input:focus-visible + span { box-shadow: 0 0 0 3px #1B2140, 0 0 0 6px var(--lemon); }
+  .sr-go { background: var(--lemon); color: var(--ink); border: 0; min-height: 52px; padding: 0 26px; border-radius: 999px; font-weight: 800; cursor: pointer; font-family: var(--f-body); font-size: 16px; }
+  .sr-go:focus-visible { box-shadow: 0 0 0 3px #1B2140, 0 0 0 6px var(--lemon); }
+  .sr-wa { color: inherit; font-weight: 700; border-bottom: 2px solid; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+</style>

@@ -1,0 +1,85 @@
+---
+// REAL ESTATE · hero (Sun Study) + "the leak" (M4). Approved 3B copy.
+import Button from '../components/Button.astro';
+import Picture from '../components/Picture.astro';
+---
+<section class="rh" aria-labelledby="rh-h">
+  <div class="rh-sky" aria-hidden="true"></div>
+  <div class="rh-model" data-re-model aria-hidden="true"></div>
+  <div class="rh-still" aria-hidden="true"><Picture id="tower-dusk-lit" slot="HALF" decorative grain={false} /></div>
+  <div class="wrap rh-grid">
+    <p class="lbl rh-tag">Our deepest specialisation</p>
+    <h1 class="rh-h" id="rh-h">From site plan to <span class="it">site visit.</span></h1>
+    <p class="rh-lead">We take a project from its first drawing to the day buyers walk into your sales gallery — brand, launch, digital experience and lead flow, measured by visits, not clicks.</p>
+    <div class="cluster rh-cta"><Button label="Plan a project launch" href="#start" /><Button label="See Nine Monsoons" href="/work/nine-monsoons/" variant="ghost" /></div>
+    <p class="small rh-for">For developers, luxury and branded residences, commercial projects, brokers and consultants.</p>
+    <p class="rh-clock" aria-live="off"><span class="lbl">Sun study</span><span class="rh-time" data-sun-time>06:40</span><span class="lbl" data-sun-label>dawn</span><span class="lbl rh-hint">The sun follows your scroll · drag to turn the model</span></p>
+  </div>
+</section>
+
+<section class="leak" aria-labelledby="lk-h">
+  <div class="wrap lk-grid">
+    <h2 class="lk-h" id="lk-h">Real estate marketing has a <span class="it">leak.</span></h2>
+    <figure class="lk-fig" data-leak>
+      <svg viewBox="0 0 640 220" role="img" aria-label="Diagram: a pipe runs from the click to the site visit, and leaks in between">
+        <text x="0" y="40" class="lk-t">The click</text>
+        <text x="640" y="40" class="lk-t" text-anchor="end">The site visit</text>
+        <path class="lk-pipe" data-leak-pipe d="M10 90 H 270 M 370 90 H 630" />
+        <path class="lk-break" d="M270 90 q 25 -18 50 0 M 320 90 q 25 18 50 0" />
+        <g class="lk-drops" data-leak-drops><circle cx="320" cy="122" r="7" /><circle cx="312" cy="160" r="5" /><circle cx="326" cy="196" r="4" /></g>
+        <text x="320" y="62" class="lk-x" text-anchor="middle">✕</text>
+      </svg>
+      <figcaption>It's between the click and the site visit.</figcaption>
+    </figure>
+    <p class="lk-copy">Developers are moving from cost per lead to cost per site visit and cost per booking. We design every phase of a launch to close that gap — and we report on the measures that matter to your sales team.</p>
+  </div>
+</section>
+
+<style>
+  /* SUN STUDY — the sky follows --day (0 dawn → 1 night) */
+  .rh { position: relative; min-height: 100svh; margin-top: -96px; padding-top: 96px; overflow: clip; color: #22262B; display: flex; align-items: flex-end; }
+  .rh-sky { position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg,
+      color-mix(in srgb, #F6E3C8 calc(100% - var(--day, 0) * 100%), #1B2140) 0%,
+      color-mix(in srgb, #EAD5B5 calc(100% - var(--day, 0) * 100%), #6B4A5E) 55%,
+      color-mix(in srgb, #D9C3A0 calc(100% - var(--day, 0) * 100%), #3B2B48) 100%); }
+  .rh-model { position: absolute; z-index: 1; right: 0; top: 0; bottom: 0; width: 58%; touch-action: pan-y; cursor: grab; }
+  .rh-model:active { cursor: grabbing; }
+  .rh-still { display: none; }
+  :global(html:not(.line-live):not(.line-still)) .rh-still { display: grid; position: absolute; right: 4%; bottom: 8%; width: min(40%, 460px); z-index: 1; }
+  :global(html:not(.line-live):not(.line-still)) .rh-still :global(.pic) { background: transparent; -webkit-mask-image: radial-gradient(closest-side, #000 66%, transparent 100%); mask-image: radial-gradient(closest-side, #000 66%, transparent 100%); }
+  .rh-grid { position: static; display: grid; gap: 18px; padding-bottom: clamp(28px, 4vw, 56px); width: 100%; }
+  .rh-grid > * { position: relative; z-index: 6; }
+  .rh-tag { margin: 0; color: #8A6A4A; }
+  .rh-h { font-family: var(--f-display); font-weight: 800; font-size: clamp(42px, calc(42px + 46 * (100vw - 390px) / 1050), 88px); line-height: .88; letter-spacing: -0.05em; text-transform: uppercase; margin: 0; max-width: 8.5ch; }
+  .rh-h .it { font-family: var(--f-serif); font-style: italic; font-weight: 400; text-transform: none; letter-spacing: -0.02em; display: block; }
+  .rh-lead { max-width: 40ch; font-size: clamp(17px, 1.35vw, 21px); line-height: 1.45; font-weight: 500; margin: 0; }
+  .rh-for { margin: 0; max-width: 40ch; }
+  .rh-clock { position: absolute !important; right: var(--m); bottom: clamp(28px, 4vw, 56px); display: grid; justify-items: end; gap: 2px; margin: 0; text-align: right; }
+  .rh-time { font-family: var(--f-display); font-weight: 800; font-size: clamp(36px, 4vw, 64px); letter-spacing: -0.04em; line-height: .9; font-variant-numeric: tabular-nums; }
+  .rh-hint { opacity: .85; margin-top: 6px; }
+  :global(html:not(.line-live)) .rh-hint { display: none; }
+  @media (max-width: 833px) {
+    .rh { margin-top: -84px; padding-top: 84px; align-items: stretch; }
+    .rh-model { left: 0; width: 100%; top: 330px; bottom: auto; height: 92vw; }
+    .rh-grid { grid-template-rows: auto auto auto auto auto auto; padding-bottom: calc(96px + env(safe-area-inset-bottom)); padding-top: 12px; }
+    .rh-lead { grid-row: 4; margin-top: calc(92vw - 40px); }
+    .rh-clock { position: relative !important; right: auto; bottom: auto; justify-items: start; text-align: left; grid-row: 3; align-self: start; }
+    .rh-time { font-size: 30px; }
+  }
+
+  /* THE LEAK — a pipe drawn on scroll */
+  .leak { background: var(--paper); padding-block: clamp(96px, 11vw, 180px); }
+  .lk-grid { display: grid; gap: clamp(28px, 4vw, 56px); }
+  @media (min-width: 1024px) { .lk-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); } .lk-h { grid-column: 1 / span 6; } .lk-fig { grid-column: 7 / span 6; grid-row: 1 / span 2; align-self: center; } .lk-copy { grid-column: 1 / span 5; } }
+  .lk-h { font-family: var(--f-display); font-weight: 800; font-size: clamp(36px, calc(36px + 36 * (100vw - 390px) / 1050), 72px); line-height: .95; letter-spacing: -0.05em; margin: 0; max-width: 11ch; }
+  .lk-h .it { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: #2B3DFF; letter-spacing: -0.02em; }
+  .lk-copy { max-width: 46ch; font-size: clamp(16px, 1.2vw, 19px); line-height: 1.55; margin: 0; }
+  .lk-fig { margin: 0; }
+  .lk-fig svg { width: 100%; height: auto; overflow: visible; }
+  .lk-t { font-family: var(--f-display); font-weight: 800; font-size: 26px; letter-spacing: -0.03em; fill: #22262B; }
+  .lk-pipe { stroke: #22262B; stroke-width: 14; fill: none; stroke-linecap: round; }
+  .lk-break { stroke: #22262B; stroke-width: 4; fill: none; stroke-dasharray: 6 6; }
+  .lk-drops circle { fill: #2B3DFF; }
+  .lk-x { font-size: 30px; fill: var(--signal-ink); font-weight: 700; }
+  .lk-fig figcaption { font-family: var(--f-serif); font-style: italic; font-size: clamp(20px, 1.7vw, 26px); margin-top: 10px; }
+</style>

@@ -3,7 +3,8 @@
 // CPU twin drives the GROW word colour and the needle (no numbers anywhere).
 import * as THREE from 'three';
 import type { Layer, View, World } from './world';
-import type { Line } from './line';
+/** anything with heat sources at screen positions (the line's parts, or a page's own sources) */
+export interface HeatSources { parts: { screen: { x: number; y: number }; heat: number }[] }
 import type { MotionLevel } from '../lib/lifecycle';
 
 const FS = /* glsl */`
@@ -25,8 +26,8 @@ void main(){
 }`;
 const COLD = [91, 107, 120], HOT = [[232, 52, 28], [255, 122, 0], [255, 210, 63], [255, 246, 229]];
 
-export function createHeat(world: World, line: Line, { level, small }: { level: MotionLevel; small: boolean }) {
-  const station = document.querySelector<HTMLElement>('[data-station="grow"]');
+export function createHeat(world: World, line: HeatSources, { level, small, station: stationEl }: { level: MotionLevel; small: boolean; station?: HTMLElement | null }) {
+  const station = stationEl ?? document.querySelector<HTMLElement>('[data-station="grow"]');
   const word = document.querySelector<HTMLElement>('[data-heat-word]'), needle = document.querySelector<HTMLElement>('[data-heat-needle]');
   const scale = small ? 0.4 : 0.5;                                     // Stage 4 budget: 50% desktop / 40% mobile
   const rt = new THREE.WebGLRenderTarget(4, 4, { depthBuffer: false }); rt.texture.colorSpace = THREE.SRGBColorSpace;
