@@ -23,7 +23,7 @@ void main(){
   float bands = abs(fract(h*7.) - .5); col += smoothstep(.06, 0., bands) * .07 * step(.08, h);
   col += (hash(gl_FragCoord.xy + uTime) - .5) * .035; o = vec4(col, 1.);
 }`;
-const COLD = [46, 58, 70], HOT = [[232, 52, 28], [255, 122, 0], [255, 210, 63], [255, 246, 229]];
+const COLD = [91, 107, 120], HOT = [[232, 52, 28], [255, 122, 0], [255, 210, 63], [255, 246, 229]];
 
 export function createHeat(world: World, line: Line, { level, small }: { level: MotionLevel; small: boolean }) {
   const station = document.querySelector<HTMLElement>('[data-station="grow"]');
@@ -46,6 +46,7 @@ export function createHeat(world: World, line: Line, { level, small }: { level: 
 
   const layer: Layer = {
     name: 'heat',
+    idle(v: View) { if (!station) return true; const r = station.getBoundingClientRect(); return r.bottom < 0 || r.top > v.H; },
     frame(v: View, w: World) {
       if (!station) return;
       const r = station.getBoundingClientRect();

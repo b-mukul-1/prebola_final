@@ -19,7 +19,7 @@ onPage(() => {
   if (tier() === 'C') { html.classList.add('no-3d'); return () => html.classList.remove('no-3d'); }
 
   html.classList.add(level === 'off' ? 'line-still' : 'line-live');
-  let world: World | null = null, line: Line | null = null, killed = false;
+  let world: World | null = null, line: Line | null = null, killed = false, assembling = level !== 'off';
   const offs: Array<() => void> = [];
   // ESTATE journey progress: desktop = the one pinned scene (scrubbed); mobile/tablet = no pin, read from the section's passage
   const estateEl = document.querySelector<HTMLElement>('[data-station="estate"]');
@@ -42,13 +42,13 @@ onPage(() => {
     let root;
     try { root = await loadHero(); } catch { html.classList.remove('line-live', 'line-still'); html.classList.add('no-3d'); return; }
     if (killed || !world) return;
-    line = createLine(root, world, { level, small, hover, estateProgress, onCursor: m => emit('prebola:cursor', m ? { mode: m, label: 'Drag' } : null) });
+    line = createLine(root, world, { level, small, hover, estateProgress, isAnimating: () => assembling, onCursor: m => emit('prebola:cursor', m ? { mode: m, label: 'Drag' } : null) });
     if (level !== 'off') world.add(createHeat(world, line, { level, small }));   // HEAT first: the parts draw over the field
     world.add(line.layer);
 
     // H-04 assembly on load. full: parts fly in on curved paths (lead first, decoration last, no elastic bounce)
     // calm: a short settle from just above · off: already assembled
-    const tl = gsap.timeline({ paused: true });
+    const tl = gsap.timeline({ paused: true, onComplete: () => { assembling = false; } });
     line.objs.forEach((o, i) => {
       const isTower = o.name === 'tower';
       o.parts.forEach((p, j) => {
@@ -66,11 +66,13 @@ onPage(() => {
           .to(p.a, { s: 1, duration: 0.55, ease: 'power3.out' }, t0);
       });
     });
-    if (level === 'off') tl.progress(1); else tl.play();
+    if (level === 'off') { tl.progress(1); assembling = false; } else tl.play();
     (window as any).__assembly = () => +tl.progress().toFixed(2);
     offs.push(() => tl.kill());
     world.start();
     requestAnimationFrame(() => ScrollTrigger.refresh());
+    const idle = (cb: () => void) => ('requestIdleCallback' in window ? (window as any).requestIdleCallback(cb, { timeout: 2500 }) : setTimeout(cb, 1200));
+    idle(() => { if (!killed && world && line) line.precompile(world.renderer); });
   })();
 
   // pointer routing (canvas is pointer-events: none; the page stays fully interactive)

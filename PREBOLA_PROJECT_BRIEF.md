@@ -3,7 +3,7 @@
 This is the single source of truth for the PREBOLA website: approved decisions, references, assets, technical choices and open questions. Update it whenever something changes. Nothing counts as approved until it is recorded here.
 
 **Last updated:** 2026-12-11
-**Current stage:** 5 · M0 and M1 APPROVED · M2 NOT approved → **M2.1 creative upgrade: proposal delivered, awaiting direction** ([M2.1 proposal](architecture/STAGE_5_M2.1_CREATIVE_PROPOSAL.md)) ([M2 review](architecture/STAGE_5_M2_REVIEW.md) · [M1 review](architecture/STAGE_5_M1_REVIEW.md) · [M0 review](architecture/STAGE_5_M0_REVIEW.md) · [plan](architecture/PREBOLA_STAGE_5_IMPLEMENTATION_PLAN.md)). Stage 4 still awaiting approval (6F). Next is Stage 5 (frontend architecture). ([research/STAGE_3B_DESIGN_SYSTEM.md](research/STAGE_3B_DESIGN_SYSTEM.md) · [design canvas](https://claude.ai/artifact/VQhaQqCt44jBDRecwyuXw6))
+**Current stage:** 5 · M2.1 (Direction A · THE LINE) **implemented, awaiting approval** ([M2.1 review](architecture/STAGE_5_M2.1_REVIEW.md) · [proposal](architecture/STAGE_5_M2.1_CREATIVE_PROPOSAL.md)). M3 not started.
 
 ---
 
@@ -67,6 +67,12 @@ Client decisions given at the start of Stage 1 (2026-12-10):
 - **Stage 1 research direction approved** (2026-12-10).
 
 _Design decisions (none approved yet)._
+
+## 6M. M2.1 decisions and delivery (client, 2026-12-11)
+- **Approved:** Direction A (THE LINE), PRODUCT.md as the product record, Taste stays removed.
+- **Delivered:** one shared renderer; hero as a physical stage; H-12 hand-off through four stations; the estate flagship (top-down to dusk at the entrance); three concept compositions; industries list. Tests 37/38.
+- **Accepted by the client:** mobile estate scrub at 4× CPU runs at 37 fps ("let it be").
+- **Pending:** five industry descriptions (gated from production); new microcopy listed in the review.
 
 ## 6L. M2.1 creative quality upgrade (client, 2026-12-11)
 - **M2 is not approved.** The client asked for an exceptional creative level. Specialist skills were installed at project level with strong creative authority (see the [M2.1 proposal](architecture/STAGE_5_M2.1_CREATIVE_PROPOSAL.md)).

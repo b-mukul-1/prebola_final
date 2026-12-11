@@ -23,7 +23,7 @@ export interface Part {
   mesh: THREE.Object3D; obj: number; i: number; name: string;
   restP: THREE.Vector3; restQ: THREE.Quaternion; restS: THREE.Vector3; ex: THREE.Vector3; radius: number;
   a: { x: number; y: number; z: number; rx: number; ry: number; rz: number; s: number };   // load-assembly offsets
-  mats: THREE.MeshPhysicalMaterial[]; ms: THREE.Mesh[]; heat: number; lift: { v: number; vel: number }; ti: number; xray: boolean;
+  mats: THREE.MeshStandardMaterial[]; ms: THREE.Mesh[]; heat: number; lift: { v: number; vel: number }; ti: number; xray: boolean;
   A: Pose; B: Pose; cur: Pose; screen: THREE.Vector2;
 }
 interface Obj { name: string; parts: Part[]; height: number; width: number; lean: { x: number; y: number; vx: number; vy: number }; ex: { v: number; vel: number }; drag: { v: number; vel: number }; tap: boolean; minY: number; maxY: number; flood: THREE.Color; }
@@ -44,7 +44,7 @@ export const FRONT_LETTERS = [0, 3, 4, 5]; // W, T, E, D are drawn over the obje
 const SANDSTONE = new THREE.Color('#E2CFAE');
 const FLOOD: Record<string, string> = { bottle: '#FFE14D', phone: '#2B3DFF', tower: '#FFE14D', key: '#F7F3EC', bag: '#2B3DFF' };
 
-export interface LineOpts { level: MotionLevel; small: boolean; hover: boolean; onCursor(mode: 'drag' | null): void; estateProgress(): number; }
+export interface LineOpts { level: MotionLevel; small: boolean; hover: boolean; onCursor(mode: 'drag' | null): void; estateProgress(): number; isAnimating(): boolean; }
 
 export function createLine(root: THREE.Group, world: World, opts: LineOpts) {
   const { level, small } = opts;
@@ -56,7 +56,7 @@ export function createLine(root: THREE.Group, world: World, opts: LineOpts) {
 
   // ---------- light: one strong late-afternoon key with hard shadows, a warm rim, a cool bounce ----------
   const key = new THREE.DirectionalLight('#fff0dc', 2.6); key.castShadow = true;
-  key.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02; key.shadow.radius = 2;
+  key.shadow.mapSize.set(small ? 512 : 2048, small ? 512 : 2048); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02; key.shadow.radius = 2;
   const rim = new THREE.DirectionalLight('#ffb36b', 1.6);
   const bounce = new THREE.HemisphereLight('#fff6e8', '#2B3DFF', 0.42);
   scene.add(key, key.target, rim, bounce);
@@ -76,16 +76,17 @@ export function createLine(root: THREE.Group, world: World, opts: LineOpts) {
     box.setFromObject(g);
     const o: Obj = { name, parts: [], height: box.max.y - box.min.y, width: Math.max(box.max.x - box.min.x, box.max.z - box.min.z), lean: { x: 0, y: 0, vx: 0, vy: 0 }, ex: { v: 0, vel: 0 }, drag: { v: 0, vel: 0 }, tap: false, minY: 0, maxY: 0, flood: new THREE.Color(FLOOD[name]) };
     for (const c of [...g.children]) {
-      const mats: THREE.MeshPhysicalMaterial[] = []; const ms: THREE.Mesh[] = [];
+      const mats: THREE.MeshStandardMaterial[] = []; const ms: THREE.Mesh[] = [];
       c.traverse(n => {
         const m = n as THREE.Mesh; if (!m.isMesh) return;
         m.castShadow = true; m.receiveShadow = false;
         const src = m.material as THREE.MeshStandardMaterial;
-        const pm = new THREE.MeshPhysicalMaterial({ color: src.color, roughness: src.roughness, metalness: src.metalness, map: src.map, emissive: src.emissive, emissiveMap: src.emissiveMap, emissiveIntensity: src.emissiveIntensity, transparent: src.transparent, opacity: src.opacity, side: src.side });
+        const pm: THREE.MeshStandardMaterial = new (small ? THREE.MeshStandardMaterial : THREE.MeshPhysicalMaterial)({ color: src.color, roughness: src.roughness, metalness: src.metalness, map: src.map, emissive: src.emissive, emissiveMap: src.emissiveMap, emissiveIntensity: src.emissiveIntensity, transparent: src.transparent, opacity: src.opacity, side: src.side });
         pm.name = src.name;
-        if (/lacquer/.test(src.name)) { pm.clearcoat = 0.7; pm.clearcoatRoughness = 0.16; pm.roughness = 0.34; }   // glossy lacquer toy-plastic
+        const phys = pm as THREE.MeshPhysicalMaterial;
+        if (/lacquer/.test(src.name)) { pm.roughness = 0.34; if (!small) { phys.clearcoat = 0.7; phys.clearcoatRoughness = 0.16; } }   // glossy lacquer toy-plastic
         if (/chrome/.test(src.name)) { pm.metalness = 1; pm.roughness = 0.12; }
-        if (/clay/.test(src.name)) { pm.sheen = 0.4; pm.sheenRoughness = 0.8; }
+        if (/clay/.test(src.name) && !small) { phys.sheen = 0.4; phys.sheenRoughness = 0.8; }
         pm.userData.e0 = { c: pm.emissive.clone(), i: pm.emissiveIntensity };
         if (src.name !== 'glass-window') installFlood(pm);
         m.material = pm; m.userData.mat0 = pm; mats.push(pm); ms.push(m); meshes.push(m); m.userData.part = parts.length;
@@ -156,6 +157,16 @@ export function createLine(root: THREE.Group, world: World, opts: LineOpts) {
   const thinkLabels = [...document.querySelectorAll<HTMLElement>('[data-think-label]')];
   const buildCount = document.querySelector<HTMLElement>('[data-build-count]'); let lastCount = -1;
   const wireMat = new THREE.MeshBasicMaterial({ color: '#121212', wireframe: true });
+
+  // DOM writes only when a value actually changes (avoids per-frame style recalculation)
+  const lastW = new WeakMap<Element, Record<string, string>>();
+  const put = (el: Element, key: string, val: string) => {
+    let m = lastW.get(el); if (!m) { m = {}; lastW.set(el, m); }
+    if (m[key] === val) return; m[key] = val;
+    if (key.startsWith('--')) (el as HTMLElement).style.setProperty(key, val);
+    else if (key === 'opacity') (el as HTMLElement).style.opacity = val;
+    else el.setAttribute(key, val);
+  };
 
   // ---------- interaction state ----------
   const pointer = { x: -1, y: -1, nx: 0, ny: 0, inside: false, moved: false };
@@ -341,9 +352,17 @@ export function createLine(root: THREE.Group, world: World, opts: LineOpts) {
 
   // ---------- frame ----------
   const side = new THREE.Vector3(), up = new THREE.Vector3(), spinQ = new THREE.Quaternion(), axis = new THREE.Vector3();
-  let anyVisible = true;
+  let anyVisible = true, lastSig = '';
   const layer: Layer = {
     name: 'line',
+    /** nothing moved (scroll, pointer, size, springs, load assembly, estate scrub) and no autonomous motion on screen */
+    idle() {
+      const springs = objs.some(o => Math.abs(o.lean.vx) + Math.abs(o.lean.vy) + Math.abs(o.ex.vel) + Math.abs(o.drag.vel) > 1e-3 || Math.abs(o.drag.v) > 1e-3) || parts.some(p => Math.abs(p.lift.vel) > 1e-3 || p.lift.v > 1e-3) || Math.abs(makeSpinT - makeSpin) > 1e-3;
+      const autonomous = level === 'full' && ((state.presence.think || 0) + (state.presence.make || 0) + (state.presence.grow || 0) > 0.01);
+      const sig = `${Math.round(scrollY)}|${pointer.x}|${pointer.y}|${innerWidth}|${innerHeight}|${opts.estateProgress().toFixed(4)}|${state.presence.grow > 0.5}`;
+      const idle = !springs && !autonomous && !opts.isAnimating() && sig === lastSig && !(state.presence.grow > 0.3);
+      lastSig = sig; return idle;
+    },
     frame(v: View, w: World) {
       W = v.W; H = v.H;
       lineCam.aspect = W / H; lineCam.position.set(0, 0, D0); lineCam.lookAt(0, 0, 0); lineCam.updateProjectionMatrix(); lineCam.updateMatrixWorld();
@@ -430,7 +449,7 @@ export function createLine(root: THREE.Group, world: World, opts: LineOpts) {
       }
 
       // light + shadows follow the hero composition (shadows only while the hero is on screen)
-      const heroOn = state.a === 'hero' && !!heroR && heroR.bottom > 0;
+      const heroOn = state.a === 'hero' && state.t < 0.04 && !!heroR && heroR.bottom > 0;   // shadows only while the parts rest on the WANTED stage
       wall.visible = heroOn; contacts.forEach(c => (c.visible = heroOn && T < 0.2));
       if (heroOn) {
         toWorld(W * 0.5, heroR!.bottom - H * 0.3, 0, cc);
@@ -450,10 +469,10 @@ export function createLine(root: THREE.Group, world: World, opts: LineOpts) {
           const lab = thinkLabels[oi]; if (!lab || !objs[oi]) return;
           let sx = 0, sy = 0; for (const p of objs[oi].parts) { sx += p.screen.x; sy += p.screen.y; } sx /= objs[oi].parts.length; sy /= objs[oi].parts.length;
           const lb = lab.getBoundingClientRect(); const lx = lb.left + lb.width / 2, ly = lb.top + lb.height / 2;
-          ln.setAttribute('x1', String(lx - sr.left)); ln.setAttribute('y1', String(ly - sr.top)); ln.setAttribute('x2', String(sx - sr.left)); ln.setAttribute('y2', String(sy - sr.top));
-          ln.style.opacity = String(op);
+          if (op > 0.01) { put(ln, 'x1', (lx - sr.left).toFixed(0)); put(ln, 'y1', (ly - sr.top).toFixed(0)); put(ln, 'x2', (sx - sr.left).toFixed(0)); put(ln, 'y2', (sy - sr.top).toFixed(0)); }
+          put(ln, 'opacity', op.toFixed(2));
         });
-        thinkLabels.forEach(l => (l.style.opacity = String(op)));
+        thinkLabels.forEach(l => put(l, 'opacity', op.toFixed(2)));
         const inThink = thinkP > 0.8 && pointer.x >= sr.left && pointer.x <= sr.right && pointer.y >= sr.top && pointer.y <= sr.bottom;
         for (const p of parts) {
           const on = inThink && Math.hypot(p.screen.x - pointer.x, p.screen.y - pointer.y) < Math.min(sr.width, sr.height) * 0.2;
@@ -470,7 +489,7 @@ export function createLine(root: THREE.Group, world: World, opts: LineOpts) {
       site.group.visible = e > 0.001;
       if (e > 0) {
         site.update(ep, night);
-        (estateSec?.closest<HTMLElement>('[data-es-wrap]') ?? estateSec)?.style.setProperty('--night-mix', night.toFixed(3));
+        { const wrap = estateSec?.closest<HTMLElement>('[data-es-wrap]') ?? estateSec; if (wrap) put(wrap, '--night-mix', night.toFixed(2)); }
         // sun: high and neutral by day → low and warm at dusk; long shadows across the site plan
         tmpV.set(-0.4 - night * 0.6, 1 - night * 0.72, 0.35 + night * 0.2).normalize();
         key.position.copy(S).addScaledVector(tmpV, 40 * kE); key.target.position.copy(S);
@@ -481,18 +500,18 @@ export function createLine(root: THREE.Group, world: World, opts: LineOpts) {
           key.castShadow = true; w.renderer.shadowMap.needsUpdate = true;
         }
         // anchored annotations: one phase at a time, each pinned to a point on the site
-        const ph = Math.min(4, Math.floor(ep / 0.2));
+        const ph = Math.min(4, Math.floor(ep / 0.2)); const secTop = estateSec ? rectOf(estateSec).top : 0;
         notes.forEach((n, i) => {
           nv.copy(NOTE_AT[i]).multiplyScalar(kE).add(S); toScreen(nv, ns);
           const win = still ? 1 : smooth(i * 0.2 - 0.02, i * 0.2 + 0.04, ep) * (1 - smooth((i + 1) * 0.2 + 0.02, (i + 1) * 0.2 + 0.07, ep));
           const show = e > 0.95 ? (i === 4 ? smooth(0.78, 0.84, ep) * (1 - smooth(0.93, 0.97, ep)) : win) : 0;
-          n.style.setProperty('--x', ns.x.toFixed(1) + 'px'); n.style.setProperty('--y', (ns.y - (estateSec ? rectOf(estateSec).top : 0)).toFixed(1) + 'px'); n.style.setProperty('--o', show.toFixed(3));
-          n.dataset.side = ns.x > W * 0.64 ? 'l' : 'r';
+          put(n, '--o', show.toFixed(2));
+          if (show > 0.005) { put(n, '--x', ns.x.toFixed(0) + 'px'); put(n, '--y', (ns.y - secTop).toFixed(0) + 'px'); put(n, 'data-side', ns.x > W * 0.64 ? 'l' : 'r'); }
         });
         if (visit) {
           nv.copy(SITE.entrance).multiplyScalar(kE).add(S); toScreen(nv, ns); const sr = estateSec ? rectOf(estateSec) : { left: 0, top: 0, width: W, height: H };
-          visit.style.setProperty('--vx', ((ns.x - sr.left) / sr.width * 100).toFixed(1) + '%'); visit.style.setProperty('--vy', ((ns.y - sr.top) / sr.height * 100).toFixed(1) + '%');
-          visit.style.setProperty('--vr', (smooth(0.93, 1, ep) * 150).toFixed(1) + '%');
+          const vr = smooth(0.93, 1, ep) * 150; put(visit, '--vr', vr.toFixed(1) + '%');
+          if (vr > 0) { put(visit, '--vx', ((ns.x - sr.left) / sr.width * 100).toFixed(1) + '%'); put(visit, '--vy', ((ns.y - sr.top) / sr.height * 100).toFixed(1) + '%'); }
         }
         (window as any).__estate = { p: +ep.toFixed(3), e: +e.toFixed(3), phase: ph, night: +night.toFixed(2) };
       } else if (state.a !== 'hero' || state.t > 0) { key.castShadow = false; bounce.intensity = 0.42; w.renderer.toneMappingExposure = 0.86; }
@@ -512,12 +531,22 @@ export function createLine(root: THREE.Group, world: World, opts: LineOpts) {
       } else { w.clip(null); w.renderer.render(scene, camera); }
       (window as any).__line = { a: state.a, b: state.b, t: +state.t.toFixed(3), level, hovered, explode: objs.map(o => +o.ex.v.toFixed(2)), spin: objs.map(o => +o.drag.v.toFixed(2)), lean: +(objs[0]?.lean.y ?? 0).toFixed(3), flood: +floodP.toFixed(2), heat: +(parts.reduce((s, p) => s + p.heat, 0) / parts.length).toFixed(3), lift: +Math.max(...parts.map(p => p.lift.v)).toFixed(2), makeSpin: +makeSpin.toFixed(2) };
     },
-    dispose() { for (const p of parts) for (const m of p.ms) m.material = m.userData.mat0; wireMat.dispose(); disposeTree(scene); },
+    dispose() { delete (window as any).__lineParts; for (const p of parts) for (const m of p.ms) m.material = m.userData.mat0; wireMat.dispose(); disposeTree(scene); },
   };
+
+  (window as any).__lineParts = () => parts.map(p => [Math.round(p.screen.x), Math.round(p.screen.y), p.xray ? 1 : 0]);   // read by the review harness
+
+  /** compile every program up front so the first trip down the page never hitches */
+  async function precompile(renderer: THREE.WebGLRenderer) {
+    const was = site.group.visible; site.group.visible = true;
+    const probe = new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.01, 0.01), wireMat); probe.position.set(0, 0, -50); scene.add(probe);
+    try { await renderer.compileAsync(scene, camera); } catch { renderer.compile(scene, camera); }
+    scene.remove(probe); probe.geometry.dispose(); site.group.visible = was;
+  }
 
   // ---------- public API for the island ----------
   return {
-    layer, parts, objs, scene, camera, toScreen, unitsPerPx, state,
+    layer, parts, objs, scene, camera, toScreen, unitsPerPx, state, precompile,
     get hovered() { return hovered; },
     setPointer(x: number, y: number) { pointer.x = x; pointer.y = y; pointer.nx = (x / Math.max(W, 1)) * 2 - 1; pointer.ny = -(y / Math.max(H, 1)) * 2 + 1; pointer.moved = true; if (dragging > -1) { objs[dragging].drag.v += (x - lastX) * 0.012; lastX = x; } },
     clearPointer() { pointer.x = -1; pointer.y = -1; hovered = -1; pointer.moved = false; },
@@ -534,7 +563,7 @@ export function createLine(root: THREE.Group, world: World, opts: LineOpts) {
 export type Line = ReturnType<typeof createLine>;
 
 // The colour flood: a world-height sweep repaints a material (MAKE) and turns it matte/tactile at the paint front.
-function installFlood(m: THREE.MeshPhysicalMaterial) {
+function installFlood(m: THREE.MeshStandardMaterial) {
   const u = { uSweep: { value: -1e4 }, uFloodColor: { value: new THREE.Color() } };
   m.userData.flood = u;
   m.onBeforeCompile = sh => {

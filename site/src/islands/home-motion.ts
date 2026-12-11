@@ -12,7 +12,10 @@ const MASK: Record<string, [string, string]> = {
 };
 onPage(() => {
   const page = document.querySelector('[data-home]'); if (!page) return;
-  const level = motionLevel(); if (level === 'off') return;
+  // decode photographs ~1.5 viewports AHEAD of the reader, so the first trip down the line never stalls on image decode
+  const pre = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { const i = e.target as HTMLImageElement; pre.unobserve(i); i.loading = 'eager'; i.decode?.().catch(() => {}); } }, { rootMargin: '150% 0px 150% 0px' });
+  page.querySelectorAll('img').forEach(i => { if (!i.closest('.st-poster, [data-hero-poster], .es-still')) pre.observe(i); });   // posters stay lazy: they are only shown without live 3D
+  const level = motionLevel(); if (level === 'off') return () => pre.disconnect();
   const ctx = gsap.context(() => {
     gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach(el => {
       const kind = el.dataset.reveal!; const st = { trigger: el, start: 'top 82%', once: true };
@@ -24,5 +27,5 @@ onPage(() => {
     });
     gsap.from('[data-how] .how-steps li', { y: 32, opacity: 0, duration: 0.8, ease: 'power3.out', stagger: 0.08, scrollTrigger: { trigger: '[data-how] .how-steps', start: 'top 80%', once: true } });
   }, page as Element);
-  return () => ctx.revert();
+  return () => { pre.disconnect(); ctx.revert(); };
 });

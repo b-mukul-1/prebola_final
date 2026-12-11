@@ -6,19 +6,19 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 export interface View { W: number; H: number; t: number; dt: number; }
-export interface Layer { name: string; frame(v: View, w: World): void; dispose(): void; }
+export interface Layer { name: string; frame(v: View, w: World): void; dispose(): void; /** true = nothing to redraw this frame */ idle?(v: View): boolean; }
 
 export class World {
   readonly renderer: THREE.WebGLRenderer;
   readonly env: THREE.WebGLRenderTarget;
-  W = 0; H = 0;
+  W = 0; H = 0; idleFrames = 0;
   private layers: Layer[] = [];
   private raf = 0; private running = false; private last = 0; private readonly t0 = performance.now();
   private onVis = () => (document.hidden ? this.stop() : this.start());
 
   constructor(readonly canvas: HTMLCanvasElement, { small = false } = {}) {
     const r = this.renderer = new THREE.WebGLRenderer({ canvas, antialias: !small, alpha: true, powerPreference: 'high-performance' });
-    r.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 1.75));
+    r.setPixelRatio(Math.min(devicePixelRatio, 1.5));
     r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 0.86;      // brand colours stay true
     r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.shadowMap.autoUpdate = false;   // layers request shadow updates only when they show shadows
     r.autoClear = false; r.info.autoReset = false;
@@ -50,11 +50,13 @@ export class World {
       this.raf = requestAnimationFrame(tick);
       const dt = Math.min((now - this.last) / 1000, 1 / 30); this.last = now;
       this.size();
-      const r = this.renderer; r.info.reset(); this.clip(null); r.clear();
       const v: View = { W: this.W, H: this.H, t: (now - this.t0) / 1000, dt };
+      // every layer idle → skip the whole frame: the canvas keeps its last image, the GPU and main thread rest
+      if (this.layers.length && this.layers.every(l => l.idle?.(v) ?? false)) { this.idleFrames++; return; }
+      const r = this.renderer; r.info.reset(); this.clip(null); r.clear();
       for (const l of this.layers) l.frame(v, this);
       this.clip(null);
-      (window as any).__world = { calls: r.info.render.calls, tris: r.info.render.triangles, contexts: 1, programs: r.info.programs?.length ?? 0, layers: this.layers.map(l => l.name) };
+      (window as any).__world = { idleFrames: this.idleFrames, calls: r.info.render.calls, tris: r.info.render.triangles, contexts: 1, programs: r.info.programs?.length ?? 0, layers: this.layers.map(l => l.name) };
     };
     this.raf = requestAnimationFrame(tick);
   }
