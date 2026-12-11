@@ -1,17 +1,17 @@
 ---
 // Who we build for (M2.1 step 6). A quiet putty section after the flagship: real estate is one row of six, marked as the
 // deepest specialisation, never the whole agency. A vertical type list (accessible tablist) drives a stage that opens with
-// a circle wipe from the chosen row. Copy status: D2C is approved 3B copy; the other five descriptions are AWAITING CLIENT
-// APPROVAL — visible with a marker in development, omitted from production builds (release gate enforces it).
+// a circle wipe from the chosen row. Copy status: all six descriptions approved by the client (2026-12-11).
+// The <Unconfirmed kind="copy"> path stays for any future unapproved copy (omitted from production, gated).
 import Picture from '../components/Picture.astro';
 import Unconfirmed from '../components/Unconfirmed.astro';
 const IND = [
-  { id: 'startups', label: 'Startups & tech', bg: '#EDE6DA', ink: '#121212', img: 'mobile-phone', approved: false, head: 'Version one, made to look inevitable.', body: 'Positioning, product websites and launch campaigns for teams that need to look ready before they are big.' },
+  { id: 'startups', label: 'Startups & tech', bg: '#EDE6DA', ink: '#121212', img: 'mobile-phone', approved: true, head: 'From first idea to first impression.', body: 'Positioning, digital experiences and launch creative for ambitious teams bringing new products to market.' },
   { id: 'd2c', label: 'D2C & e-commerce', bg: '#FF4A1C', ink: '#121212', img: 'make-bottle-signal', approved: true, head: 'Products people want to hold.', body: 'Packaging that stops thumbs, launch campaigns that sell out, product pages that close the deal — and the paid media that keeps it moving.', link: { href: '/work/cold-cut-chai/', label: 'See it as a concept: Cold Cut Chai' } },
-  { id: 'hospitality', label: 'Hospitality', bg: '#2B3DFF', ink: '#EDE6DA', img: 'key-hospitality-cobalt', approved: false, head: 'Places people want to stay.', body: 'Brand worlds, direct-booking websites and seasonal campaigns, so more guests book with you and fewer through aggregators.', link: { href: '/work/slow-station/', label: 'See it as a concept: Slow Station' } },
-  { id: 'lifestyle', label: 'Lifestyle', bg: '#0B0A0A', ink: '#FFF6E5', img: 'grow-bag-heat', approved: false, head: 'Taste, made visible.', body: 'Identities, content and social that give a lifestyle brand a point of view — then the performance work that turns attention into orders.' },
-  { id: 'established', label: 'Established brands', bg: '#FFE14D', ink: '#121212', img: 'think-exploded-system', approved: false, head: 'Taken apart. Put back sharper.', body: 'Strategy and creative direction for brands that are known, but not wanted the way they used to be.' },
-  { id: 'realestate', label: 'Real estate', star: true, bg: '#D9C3A0', ink: '#22262B', img: 'tower-dusk-lit', approved: false, head: 'From site plan to site visit.', body: 'Our deepest specialisation: project positioning, launch campaigns, digital experiences and the lead flow that ends at your sales gallery.', link: { href: '/real-estate/', label: 'Explore Real Estate' } },
+  { id: 'hospitality', label: 'Hospitality', bg: '#2B3DFF', ink: '#EDE6DA', img: 'key-hospitality-cobalt', approved: true, head: 'Places people want to stay.', body: 'Brand worlds, booking-led websites and seasonal campaigns for hotels, stays and hospitality brands.', link: { href: '/work/slow-station/', label: 'See it as a concept: Slow Station' } },
+  { id: 'lifestyle', label: 'Lifestyle', bg: '#0B0A0A', ink: '#FFF6E5', img: 'grow-bag-heat', approved: true, head: 'Taste, made visible.', body: 'Distinctive identity, content and campaign creative for lifestyle brands with a point of view.' },
+  { id: 'established', label: 'Established brands', bg: '#FFE14D', ink: '#121212', img: 'think-exploded-system', approved: true, head: 'Known is not the same as wanted.', body: 'Strategy and creative direction for established brands ready to sharpen their position, expression and next move.' },
+  { id: 'realestate', label: 'Real estate', star: true, bg: '#D9C3A0', ink: '#22262B', img: 'tower-dusk-lit', approved: true, head: 'From site plan to site visit.', body: 'Positioning, launch campaigns and digital experiences that help property projects move from first impression to enquiry and site visit.', link: { href: '/real-estate/', label: 'Explore Real Estate' } },
 ];
 const first = 1;   // D2C first: the one approved description
 ---

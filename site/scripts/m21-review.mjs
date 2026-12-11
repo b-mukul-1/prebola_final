@@ -151,7 +151,8 @@ try {
     await page.screenshot({ path: path.join(OUT, 'sections', '07b-industries-realestate-1440.png') });
     test('industries: vertical tablist (ArrowDown, End) swaps the stage; exactly one panel visible', k1 === 'tab-hospitality' && k2.id === 'tab-realestate' && k2.visible === 1, { k1, k2 });
     const pend = await page.evaluate(() => [...document.querySelectorAll('[data-pending]')].map(e => e.dataset.pending));
-    test('industries: the five unapproved descriptions are marked "awaiting approval" (and gated from production)', pend.length === 5, pend);
+    test('industries: all six descriptions are approved copy (no pending markers)', pend.length === 0, pend);
+    for (let i = 0; i < 6; i++) { await page.click(`[data-ind="${i}"]`); await wait(1000); await page.screenshot({ path: path.join(OUT, 'sections', `07-industry-${i}-1440.png`) }); }
     const fict = await page.evaluate(() => [...document.querySelectorAll('.c-fict')].map(e => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return cs.visibility === 'visible' && +cs.opacity > 0.9 && r.width > 0 && /fictional/i.test(e.textContent); }));
     test('concepts: three distinct compositions, each permanently labelled fictional, each with a concept stamp', fict.length === 3 && fict.every(Boolean) && (await page.evaluate(() => document.querySelectorAll('[data-concept-stamp]').length)) === 3, fict);
     test('desktop run: no console errors', !errs.length, errs.slice(0, 3));

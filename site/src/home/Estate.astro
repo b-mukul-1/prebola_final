@@ -10,7 +10,7 @@ const PHASES = [
   { n: '02', name: 'Plan', line: 'The story, the name, the launch plan.', img: 're-architectural-model', alt: 'A white architectural model of a residential tower and landscaped podium' },
   { n: '03', name: 'Build', line: 'Brand, site and sales tools, floor by floor.', img: 'tower-exploded-blueprint', alt: 'The PREBOLA tower with its floors pulled apart' },
   { n: '04', name: 'Launch', line: 'Campaigns that make the project wanted.', img: 're-interior-living', alt: 'A calm apartment living room with terrazzo floor and a city view' },
-  { n: '05', name: 'Site visit', line: 'Lead flow that ends at your sales gallery.', img: 're-tower-golden-hour', alt: 'A contemporary residential tower in golden-hour light' },
+  { n: '05', name: 'Site visit', line: 'Lead flow that ends at your sales gallery.', img: null, alt: '' },   // anchored to the 3D sales-gallery pavilion itself: no photograph is captioned as a sales gallery
 ];
 ---
 <div class="es-wrap" data-es-wrap>
@@ -29,7 +29,7 @@ const PHASES = [
           <div class="es-card">
             <p class="lbl es-n">{p.n} · {p.name}</p>
             <p class="es-line">{p.line}</p>
-            <Picture id={p.img} slot="THIRD" alt={p.alt} grain={true} />
+            {p.img && <Picture id={p.img} slot="THIRD" alt={p.alt} grain={true} />}
           </div>
         </li>
       ))}
