@@ -3,7 +3,7 @@
 This is the single source of truth for the PREBOLA website: approved decisions, references, assets, technical choices and open questions. Update it whenever something changes. Nothing counts as approved until it is recorded here.
 
 **Last updated:** 2026-12-11
-**Current stage:** 5 · M0 and M1 APPROVED · **M2 delivered** (homepage), awaiting approval before M3 ([M2 review](architecture/STAGE_5_M2_REVIEW.md) · [M1 review](architecture/STAGE_5_M1_REVIEW.md) · [M0 review](architecture/STAGE_5_M0_REVIEW.md) · [plan](architecture/PREBOLA_STAGE_5_IMPLEMENTATION_PLAN.md)). Stage 4 still awaiting approval (6F). Next is Stage 5 (frontend architecture). ([research/STAGE_3B_DESIGN_SYSTEM.md](research/STAGE_3B_DESIGN_SYSTEM.md) · [design canvas](https://claude.ai/artifact/VQhaQqCt44jBDRecwyuXw6))
+**Current stage:** 5 · M0 and M1 APPROVED · M2 NOT approved → **M2.1 creative upgrade: proposal delivered, awaiting direction** ([M2.1 proposal](architecture/STAGE_5_M2.1_CREATIVE_PROPOSAL.md)) ([M2 review](architecture/STAGE_5_M2_REVIEW.md) · [M1 review](architecture/STAGE_5_M1_REVIEW.md) · [M0 review](architecture/STAGE_5_M0_REVIEW.md) · [plan](architecture/PREBOLA_STAGE_5_IMPLEMENTATION_PLAN.md)). Stage 4 still awaiting approval (6F). Next is Stage 5 (frontend architecture). ([research/STAGE_3B_DESIGN_SYSTEM.md](research/STAGE_3B_DESIGN_SYSTEM.md) · [design canvas](https://claude.ai/artifact/VQhaQqCt44jBDRecwyuXw6))
 
 ---
 
@@ -67,6 +67,17 @@ Client decisions given at the start of Stage 1 (2026-12-10):
 - **Stage 1 research direction approved** (2026-12-10).
 
 _Design decisions (none approved yet)._
+
+## 6L. M2.1 creative quality upgrade (client, 2026-12-11)
+- **M2 is not approved.** The client asked for an exceptional creative level. Specialist skills were installed at project level with strong creative authority (see the [M2.1 proposal](architecture/STAGE_5_M2.1_CREATIVE_PROPOSAL.md)).
+- **3D fix (same day):** Windows' reduced-motion setting had frozen the 3D. Now three motion levels: full, calm and still.
+- **Skills audit:**
+  - The Taste skill was removed after its security audit returned CRITICAL.
+  - Impeccable is installed without hooks and with telemetry off.
+  - Six unrequested UI UX Pro Max sub-skills were removed.
+- **Critique:** 19/28 (Acceptable). The root issue is a repeated template skeleton.
+- **Directions:** A THE LINE (recommended), B THE WORKBENCH, C MONUMENTAL.
+- **Awaiting:** the choice of direction, confirmation of `PRODUCT.md`, a decision on Taste, and review of the industry copy. Baseline tag: `m2-baseline`. **M3 not started.**
 
 ## 6K. M1 approved; M2 homepage delivered (2026-12-11)
 - **M1 approved.** M2 delivered the full homepage. Details are in the [M2 review](architecture/STAGE_5_M2_REVIEW.md):

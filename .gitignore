@@ -13,3 +13,6 @@ site/qa/
 # OS / editor
 .DS_Store
 Thumbs.db
+
+# third-party reference captures (local research only)
+research/m2.1-refs/
