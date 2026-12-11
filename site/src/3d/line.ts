@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import type { Layer, View, World } from './world';
 import { disposeTree } from './world';
 import type { MotionLevel } from '../lib/lifecycle';
+import { createSite, SITE } from './estate';
 
 const ORDER = ['bottle', 'phone', 'tower', 'key', 'bag'] as const;
 export type StationId = 'hero' | 'think' | 'make' | 'build' | 'grow' | 'estate';
@@ -40,9 +41,10 @@ const HERO: Record<string, { L: number; at: 'top' | 'base' | 'mid'; depth: numbe
 export const FRONT_LETTERS = [0, 3, 4, 5]; // W, T, E, D are drawn over the objects behind them (DOM front layer)
 
 // MAKE re-paints the objects (the colour flood keeps its colour for the rest of the line)
+const SANDSTONE = new THREE.Color('#E2CFAE');
 const FLOOD: Record<string, string> = { bottle: '#FFE14D', phone: '#2B3DFF', tower: '#FFE14D', key: '#F7F3EC', bag: '#2B3DFF' };
 
-export interface LineOpts { level: MotionLevel; small: boolean; hover: boolean; onCursor(mode: 'drag' | null): void; }
+export interface LineOpts { level: MotionLevel; small: boolean; hover: boolean; onCursor(mode: 'drag' | null): void; estateProgress(): number; }
 
 export function createLine(root: THREE.Group, world: World, opts: LineOpts) {
   const { level, small } = opts;
@@ -85,7 +87,7 @@ export function createLine(root: THREE.Group, world: World, opts: LineOpts) {
         if (/chrome/.test(src.name)) { pm.metalness = 1; pm.roughness = 0.12; }
         if (/clay/.test(src.name)) { pm.sheen = 0.4; pm.sheenRoughness = 0.8; }
         pm.userData.e0 = { c: pm.emissive.clone(), i: pm.emissiveIntensity };
-        installFlood(pm);
+        if (src.name !== 'glass-window') installFlood(pm);
         m.material = pm; m.userData.mat0 = pm; mats.push(pm); ms.push(m); meshes.push(m); m.userData.part = parts.length;
       });
       g.remove(c);
@@ -110,11 +112,14 @@ export function createLine(root: THREE.Group, world: World, opts: LineOpts) {
   const fwd = new THREE.Vector3(), ray = new THREE.Vector3();
   const tan = () => Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
   /** point under screen pixel (px, py) at `depth` world units toward the camera from the stage plane */
-  const toWorld = (px: number, py: number, depth: number, out: THREE.Vector3) => {
-    camera.getWorldDirection(fwd);
-    ray.set((px / W) * 2 - 1, -(py / H) * 2 + 1, 0.5).unproject(camera).sub(camera.position).normalize();
-    const d = D0 - depth; return out.copy(camera.position).addScaledVector(ray, d / ray.dot(fwd));
+  const toWorld = (px: number, py: number, depth: number, out: THREE.Vector3, cam: THREE.PerspectiveCamera = camera) => {
+    cam.getWorldDirection(fwd);
+    ray.set((px / W) * 2 - 1, -(py / H) * 2 + 1, 0.5).unproject(cam).sub(cam.position).normalize();
+    const d = D0 - depth; return out.copy(cam.position).addScaledVector(ray, d / ray.dot(fwd));
   };
+  // the LINE camera: a fixed pose every screen-anchored formation is defined against (estate anchors use it too)
+  const lineCam = new THREE.PerspectiveCamera(24, 1, 0.1, 400);
+  const unitsPerPxL = (depth: number) => (2 * (D0 - depth) * Math.tan(THREE.MathUtils.degToRad(12))) / H;
   const unitsPerPx = (depth: number) => (2 * (D0 - depth) * tan()) / H;
   const toScreen = (p: THREE.Vector3, out: THREE.Vector2) => { tmpV.copy(p).project(camera); return out.set((tmpV.x + 1) / 2 * W, (1 - tmpV.y) / 2 * H); };
 
@@ -257,8 +262,53 @@ export function createLine(root: THREE.Group, world: World, opts: LineOpts) {
     });
   }
 
+  // ---------- ESTATE: the parts land on a site plan and build the development ----------
+  const towerObj = objs.find(o => o.name === 'tower');
+  const site = createSite(towerObj ? towerObj.parts : []); site.group.visible = false; scene.add(site.group);
+  const S = new THREE.Vector3(); let kE = 1;
+  const towerRank = new Map<Part, number>(); towerObj && [...towerObj.parts].sort((a, b) => a.restP.y - b.restP.y).forEach((p, r) => towerRank.set(p, r));
+  const yard = (j: number, out: THREE.Vector3) => out.set(2.1 + (j % 6) * 0.36, 0.08, -1.7 + Math.floor(j / 6) * 0.38);
+  const yv = new THREE.Vector3(), fv = new THREE.Vector3();
+  function estateAnchor() {
+    const s = stationEls.get('estate'); if (!s) return;
+    const r = rectOf(s.slot);
+    toWorld(r.left + r.width * (small ? 0.5 : 0.64), r.top + r.height * (small ? 0.62 : 0.58), 0, S, lineCam);
+    kE = (Math.min(r.height, r.width * 0.75) * unitsPerPxL(0)) / (small ? 15 : 21);
+    site.group.position.copy(S); site.group.scale.setScalar(kE);
+  }
+  function estateFormation(out: 'A' | 'B') {
+    const p = still ? 1 : opts.estateProgress(); let j = 0;
+    const nT = towerRank.size;
+    for (const part of parts) {
+      const o = objs[part.obj], P = part[out];
+      yard(j++, yv).multiplyScalar(kE).add(S);
+      if (o === towerObj) {
+        const r = towerRank.get(part)!; const isTop = /crown|spire/.test(part.name);
+        const u = r === 0 ? smooth(0.2, 0.28, p) : isTop ? smooth(0.62, 0.72, p) : power4((p - (0.27 + ((r - 1) / Math.max(1, nT - 3)) * 0.32)) / 0.075);
+        fv.copy(part.restP).multiplyScalar(kE).add(S);
+        P.p.lerpVectors(yv, fv, u); P.p.y += Math.sin(Math.PI * u) * 1.6 * kE;
+        P.q.copy(part.restQ); P.s.copy(part.restS).multiplyScalar(kE * (0.55 + 0.45 * u));
+      } else {
+        const u = smooth(0.6 + (j % 20) * 0.004, 0.8 + (j % 20) * 0.004, p);
+        fv.copy(SITE.pavilion).multiplyScalar(kE).add(S); fv.y += 0.3 * kE;
+        P.p.lerpVectors(yv, fv, u); P.p.y += Math.sin(Math.PI * u) * 1.2 * kE;
+        P.q.copy(part.restQ); P.s.copy(part.restS).multiplyScalar(kE * 0.55 * (1 - u) + 1e-4);
+      }
+    }
+  }
+  // camera journey (site-local): top-down over the plan → tilting as it builds → eye level at the entrance at dusk
+  const CAM_P = new THREE.CatmullRomCurve3([[0, 27, 5], [0.6, 21, 6], [7, 11.5, 11], [9, 4.6, 10], [2.7, 0.42, 6.3]].map(v => new THREE.Vector3(...v)));
+  const CAM_T = new THREE.CatmullRomCurve3([[-2.4, 0, 0.3], [-2.2, 0.3, 0], [-2.0, 2.2, 0], [-1.7, 3.0, 0], [-1.25, 2.6, 0.3]].map(v => new THREE.Vector3(...v)));
+  const camPos = new THREE.Vector3(), camTgt = new THREE.Vector3(), lp0 = new THREE.Vector3(0, 0, D0), lt0 = new THREE.Vector3();
+  const notes = [...document.querySelectorAll<HTMLElement>('[data-note]')];
+  const NOTE_AT = [new THREE.Vector3(1.45, 0.05, -1.45), new THREE.Vector3(-1.0, 1.4, 0.8), new THREE.Vector3(0.9, 2.7, 0.4), new THREE.Vector3(0, 5.7, 0), SITE.pavilion.clone().add(new THREE.Vector3(0, 0.6, 0))];
+  const visit = document.querySelector<HTMLElement>('[data-es-visit]');
+  const estateSec = stationEls.get('estate')?.el ?? null;
+  const nv = new THREE.Vector3(), ns = new THREE.Vector2();
+
   const Y_AXIS = new THREE.Vector3(0, 1, 0);
   const formation = (id: StationId, out: 'A' | 'B', t: number) => {
+    if (id === 'estate') return estateFormation(out);
     if (id === 'hero') return heroFormation(out, t);
     const s = stationEls.get(id); if (!s) return heroFormation(out, t);
     const r = rectOf(s.slot);
@@ -296,8 +346,18 @@ export function createLine(root: THREE.Group, world: World, opts: LineOpts) {
     name: 'line',
     frame(v: View, w: World) {
       W = v.W; H = v.H;
-      camera.aspect = W / H; camera.position.set(0, 0, D0); camera.lookAt(0, 0, 0); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+      lineCam.aspect = W / H; lineCam.position.set(0, 0, D0); lineCam.lookAt(0, 0, 0); lineCam.updateProjectionMatrix(); lineCam.updateMatrixWorld();
       locate();
+      const e = state.a === 'estate' ? 1 : state.b === 'estate' ? state.t : 0;          // how far into the estate world
+      const ep = still ? 1 : opts.estateProgress();
+      if (e > 0) estateAnchor();
+      if (e > 0) {
+        const u = smoother(Math.min(1, ep / 0.92));
+        CAM_P.getPoint(u, camPos).multiplyScalar(kE).add(S); CAM_T.getPoint(u, camTgt).multiplyScalar(kE).add(S);
+        camera.position.lerpVectors(lp0, camPos, e); camera.up.set(0, 1, 0); camera.lookAt(nv.lerpVectors(lt0, camTgt, e));
+        camera.fov = 24 + e * smooth(0.45, 0.92, ep) * 12;
+      } else { camera.position.copy(lp0); camera.lookAt(lt0); camera.fov = 24; }
+      camera.aspect = W / H; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
       // is anything of the line on screen?
       const heroR = hero ? rectOf(hero) : null;
       anyVisible = !!heroR && heroR.bottom > -40 || state.a !== 'hero' || state.t > 0;
@@ -348,8 +408,10 @@ export function createLine(root: THREE.Group, world: World, opts: LineOpts) {
       // MAKE: the colour flood sweeps up each object while MAKE is in view and stays painted afterwards
       const idx = ORDERED.indexOf(state.a), mk = ORDERED.indexOf('make');
       const floodP = mk < 0 ? 0 : idx > mk ? 1 : idx === mk ? 1 : (ORDERED[ORDERED.indexOf(state.b)] === 'make' ? state.t : 0);
+      const finish = e > 0 ? smooth(0.22, 0.6, ep) : 0;
       objs.forEach(o => {
         const f = floodP;
+        if (o === towerObj) o.flood.set(FLOOD.tower).lerp(SANDSTONE, finish);
         const sweep = f >= 1 ? 1e4 : f <= 0 ? -1e4 : o.minY + (o.maxY - o.minY) * f * 1.12;
         for (const p of o.parts) for (const m of p.mats) { const u = m.userData.flood; if (!u) continue; u.uSweep.value = sweep; u.uFloodColor.value.copy(o.flood); }
       });
@@ -404,8 +466,50 @@ export function createLine(root: THREE.Group, world: World, opts: LineOpts) {
         if (bP !== lastCount) { lastCount = bP; buildCount.textContent = bP ? `${bP}/${parts.length} components placed` : ''; }
       }
 
-      w.clip(null);
-      w.renderer.render(scene, camera);
+      const night = e > 0 ? smooth(0.62, 0.9, ep) : 0;
+      site.group.visible = e > 0.001;
+      if (e > 0) {
+        site.update(ep, night);
+        (estateSec?.closest<HTMLElement>('[data-es-wrap]') ?? estateSec)?.style.setProperty('--night-mix', night.toFixed(3));
+        // sun: high and neutral by day → low and warm at dusk; long shadows across the site plan
+        tmpV.set(-0.4 - night * 0.6, 1 - night * 0.72, 0.35 + night * 0.2).normalize();
+        key.position.copy(S).addScaledVector(tmpV, 40 * kE); key.target.position.copy(S);
+        key.intensity = 2.6 - night * 1.3; key.color.setRGB(1, 0.94 - night * 0.18, 0.86 - night * 0.36, THREE.SRGBColorSpace);
+        bounce.intensity = 0.42 - night * 0.22; w.renderer.toneMappingExposure = 0.86 - night * 0.06;
+        if (e >= 0.999) {
+          const R = 10 * kE; Object.assign(key.shadow.camera, { left: -R, right: R, top: R, bottom: -R, near: 0.5, far: 90 * kE }); key.shadow.camera.updateProjectionMatrix();
+          key.castShadow = true; w.renderer.shadowMap.needsUpdate = true;
+        }
+        // anchored annotations: one phase at a time, each pinned to a point on the site
+        const ph = Math.min(4, Math.floor(ep / 0.2));
+        notes.forEach((n, i) => {
+          nv.copy(NOTE_AT[i]).multiplyScalar(kE).add(S); toScreen(nv, ns);
+          const win = still ? 1 : smooth(i * 0.2 - 0.02, i * 0.2 + 0.04, ep) * (1 - smooth((i + 1) * 0.2 + 0.02, (i + 1) * 0.2 + 0.07, ep));
+          const show = e > 0.95 ? (i === 4 ? smooth(0.78, 0.84, ep) * (1 - smooth(0.93, 0.97, ep)) : win) : 0;
+          n.style.setProperty('--x', ns.x.toFixed(1) + 'px'); n.style.setProperty('--y', (ns.y - (estateSec ? rectOf(estateSec).top : 0)).toFixed(1) + 'px'); n.style.setProperty('--o', show.toFixed(3));
+          n.dataset.side = ns.x > W * 0.64 ? 'l' : 'r';
+        });
+        if (visit) {
+          nv.copy(SITE.entrance).multiplyScalar(kE).add(S); toScreen(nv, ns); const sr = estateSec ? rectOf(estateSec) : { left: 0, top: 0, width: W, height: H };
+          visit.style.setProperty('--vx', ((ns.x - sr.left) / sr.width * 100).toFixed(1) + '%'); visit.style.setProperty('--vy', ((ns.y - sr.top) / sr.height * 100).toFixed(1) + '%');
+          visit.style.setProperty('--vr', (smooth(0.93, 1, ep) * 150).toFixed(1) + '%');
+        }
+        (window as any).__estate = { p: +ep.toFixed(3), e: +e.toFixed(3), phase: ph, night: +night.toFixed(2) };
+      } else if (state.a !== 'hero' || state.t > 0) { key.castShadow = false; bounce.intensity = 0.42; w.renderer.toneMappingExposure = 0.86; }
+
+      if (e >= 0.999 && estateSec) {
+        const r = estateSec.querySelector<HTMLElement>('[data-es-stage]')?.getBoundingClientRect() ?? rectOf(estateSec);
+        const hgt = Math.min(H, r.bottom) - Math.max(0, r.top);
+        if (hgt > 0) { w.clip({ left: r.left, top: Math.max(0, r.top), width: r.width, height: hgt }); w.renderer.render(scene, camera); }
+      } else if (e > 0 && estateSec) {
+        // arriving: the site is clipped to its section; the parts in flight are not
+        const r = rectOf(estateSec);
+        parts.forEach(p => (p.mesh.visible = false));
+        w.clip({ left: r.left, top: Math.max(0, r.top), width: r.width, height: Math.max(0, Math.min(H, r.bottom) - Math.max(0, r.top)) });
+        if (r.top < H) w.renderer.render(scene, camera);
+        parts.forEach(p => (p.mesh.visible = true)); site.group.visible = false;
+        w.clip(null); w.renderer.render(scene, camera);
+      } else { w.clip(null); w.renderer.render(scene, camera); }
       (window as any).__line = { a: state.a, b: state.b, t: +state.t.toFixed(3), level, hovered, explode: objs.map(o => +o.ex.v.toFixed(2)), spin: objs.map(o => +o.drag.v.toFixed(2)), lean: +(objs[0]?.lean.y ?? 0).toFixed(3), flood: +floodP.toFixed(2), heat: +(parts.reduce((s, p) => s + p.heat, 0) / parts.length).toFixed(3), lift: +Math.max(...parts.map(p => p.lift.v)).toFixed(2), makeSpin: +makeSpin.toFixed(2) };
     },
     dispose() { for (const p of parts) for (const m of p.ms) m.material = m.userData.mat0; wireMat.dispose(); disposeTree(scene); },

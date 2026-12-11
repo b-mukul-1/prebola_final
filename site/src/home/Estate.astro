@@ -1,0 +1,95 @@
+---
+// FROM SITE PLAN TO SITE VISIT: the flagship (M2.1 Direction A, step 4). The same parts that crossed the four
+// stations land on a site plan and build the development as the camera descends from top-down to the entrance at dusk.
+// Real estate world palette (sand · umber · sage · putty · ink). One pinned scene on desktop; no pin on mobile.
+// Annotations are anchored to 3D points; each carries an approved architecture image. Fallback: composed still + list.
+import Picture from '../components/Picture.astro';
+import Button from '../components/Button.astro';
+const PHASES = [
+  { n: '01', name: 'Site', line: 'Positioning before a single brick.', img: 're-site-dawn', alt: 'An empty plot of red earth at dawn, marked out with survey stakes and string' },
+  { n: '02', name: 'Plan', line: 'The story, the name, the launch plan.', img: 're-architectural-model', alt: 'A white architectural model of a residential tower and landscaped podium' },
+  { n: '03', name: 'Build', line: 'Brand, site and sales tools, floor by floor.', img: 'tower-exploded-blueprint', alt: 'The PREBOLA tower with its floors pulled apart' },
+  { n: '04', name: 'Launch', line: 'Campaigns that make the project wanted.', img: 're-interior-living', alt: 'A calm apartment living room with terrazzo floor and a city view' },
+  { n: '05', name: 'Site visit', line: 'Lead flow that ends at your sales gallery.', img: 're-tower-golden-hour', alt: 'A contemporary residential tower in golden-hour light' },
+];
+---
+<div class="es-wrap" data-es-wrap>
+<section class="es" data-station="estate" data-world="realestate" aria-labelledby="es-h">
+  <div class="es-stage" data-es-stage>
+    <div class="es-slot" data-slot></div>
+    <div class="es-scrim" aria-hidden="true"></div>
+    <div class="wrap es-head">
+      <h2 class="es-h" id="es-h">From site plan <span class="it">to</span> site visit.</h2>
+      <p class="es-lead">Our deepest specialisation. Real estate, end to end: project positioning, launch campaigns, digital experiences and the lead flow that ends at your sales gallery.</p>
+    </div>
+    <ol class="es-notes" data-es-notes role="list" aria-label="Five phases of a real estate project">
+      {PHASES.map((p, i) => (
+        <li class="es-note" data-note={i}>
+          <span class="es-dot" aria-hidden="true"></span>
+          <div class="es-card">
+            <p class="lbl es-n">{p.n} · {p.name}</p>
+            <p class="es-line">{p.line}</p>
+            <Picture id={p.img} slot="THIRD" alt={p.alt} grain={true} />
+          </div>
+        </li>
+      ))}
+    </ol>
+    <figure class="es-visit" data-es-visit><Picture id="re-tower-monsoon-dusk" slot="FULL" alt="A sandstone residential tower at dusk after monsoon rain, windows lit" grain={true} /></figure>
+    <div class="es-still" aria-hidden="true"><Picture id="tower-dusk-lit" slot="HALF" decorative grain={false} /></div>
+    <div class="wrap es-cta">
+      <Button label="Explore Real Estate" href="/real-estate/" variant="lemon" />
+      <p class="small es-for">For developers, luxury residential, commercial projects, brokers and consultants.</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<style>
+  /* The sky is the wrapper's background: the wrapper is never pinned (GSAP pins .es with position:fixed, which would
+     create a stacking context), so the sky stays BELOW the shared canvas while the transparent pinned section — text,
+     annotations, the final photograph — sits ABOVE it. */
+  .es-wrap { --night-mix: 0; background:
+      linear-gradient(180deg, color-mix(in srgb, #F3E7D3 calc(100% - var(--night-mix) * 100%), #1B2140) 0%, color-mix(in srgb, #D9C3A0 calc(100% - var(--night-mix) * 100%), #6B4A5E) 70%, color-mix(in srgb, #CDBFA8 calc(100% - var(--night-mix) * 100%), #E8A06A) 100%) fixed; }
+  .es { position: relative; z-index: 6; color: #22262B; }
+  .es-stage { position: relative; min-height: 100svh; overflow: clip; display: grid; grid-template-rows: auto 1fr auto; }
+  /* the sky behind the transparent canvas: warm sand daylight → dusk */
+  .es-slot { position: absolute; inset: 0; z-index: 1; }
+  /* a soft scrim keeps the heading readable over the site (the pinned section sits above the canvas) */
+  .es-scrim { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(90deg, color-mix(in srgb, rgb(243 231 211 / .92) calc(100% - var(--night-mix) * 100%), rgb(20 22 44 / .78)) 0%, transparent 46%); }
+  @media (max-width: 833px) { .es-scrim { background: linear-gradient(180deg, color-mix(in srgb, rgb(243 231 211 / .94) calc(100% - var(--night-mix) * 100%), rgb(20 22 44 / .8)) 0%, transparent 42%); } }
+  :global(html:not(.line-live)) .es-scrim { display: none; }
+  .es-head { position: relative; z-index: 6; padding-top: clamp(96px, 10vw, 140px); display: grid; gap: 14px; color: color-mix(in srgb, #22262B calc(100% - var(--night-mix) * 100%), #F3E7D3); }
+  .es-h { font-family: var(--f-display); font-weight: 800; font-size: clamp(44px, calc(44px + 44 * (100vw - 390px) / 1050), 88px); line-height: .9; letter-spacing: -0.05em; text-transform: uppercase; max-width: 9ch; margin: 0; }
+  .es-h .it { font-family: var(--f-serif); font-style: italic; font-weight: 400; text-transform: none; letter-spacing: -0.02em; }
+  .es-lead { max-width: 36ch; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.45; font-weight: 500; }
+  .es-cta { position: relative; z-index: 8; grid-row: 3; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; padding-bottom: clamp(28px, 4vw, 56px); }
+  .es-for { color: inherit; max-width: 36ch; }
+  .es-visit { position: absolute; inset: 0; z-index: 7; margin: 0; clip-path: circle(var(--vr, 0%) at var(--vx, 50%) var(--vy, 80%)); pointer-events: none; }
+  .es-visit :global(.pic), .es-visit :global(picture), .es-visit :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .es-visit::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(10 12 24 / .7), transparent 45%); }
+  .es-still { display: none; }
+
+  /* live: notes are anchored to 3D points (JS sets --x/--y/--o) */
+  .es-notes { list-style: none; padding: 0; margin: 0; }
+  :global(html.line-live) .es-notes { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+  :global(html.line-live) .es-note { position: absolute; left: 0; top: 0; transform: translate(var(--x, -999px), var(--y, -999px)); opacity: var(--o, 0); transition: opacity .25s; }
+  :global(html.line-live) .es-dot { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: var(--lemon); box-shadow: 0 0 0 3px #22262B; }
+  :global(html.line-live) .es-card { position: absolute; left: 22px; top: -20px; width: clamp(200px, 17vw, 260px); background: #F3EEE4; color: #22262B; border: 2px solid #22262B; border-radius: 6px; padding: 10px; box-shadow: 6px 6px 0 #22262B; display: grid; gap: 6px; }
+  :global(html.line-live) .es-note[data-side="l"] .es-card { left: auto; right: 22px; }
+  .es-n { margin: 0; }
+  .es-line { margin: 0; font-weight: 600; font-size: 14px; line-height: 1.35; }
+  .es-card :global(.pic) { border-radius: 3px; overflow: hidden; }
+
+  /* fallback (no live 3D): a composed still + the five phases as a readable list */
+  :global(html:not(.line-live)) .es-visit { display: none; }
+  :global(html:not(.line-live)) .es-still { display: grid; place-items: center; position: relative; z-index: 2; padding-block: 24px; }
+  :global(html:not(.line-live)) .es-still :global(.pic) { width: min(80%, 460px); background: transparent; }
+  :global(html:not(.line-live)) .es-stage { display: block; }
+  :global(html:not(.line-live)) .es-notes { position: relative; z-index: 6; display: grid; gap: 14px; padding: 24px var(--m) 32px; max-width: calc(var(--content-max) + 2 * var(--m)); margin-inline: auto; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  :global(html:not(.line-live)) .es-card { display: grid; gap: 8px; }
+  :global(html:not(.line-live)) .es-dot { display: none; }
+  @media (max-width: 833px) {
+    :global(html.line-live) .es-card { width: 168px; padding: 8px; box-shadow: 4px 4px 0 #22262B; }
+    :global(html.line-live) .es-card :global(.pic) { display: none; }
+  }
+</style>

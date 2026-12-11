@@ -3,11 +3,14 @@
 // off (site toggle) = the hero objects as a still, assembled composition; stations show their approved posters.
 // Tier C / no WebGL2 = composed posters everywhere. Everything is released on navigation (lifecycle contract).
 import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { onPage, listen, motionLevel, canHover, emit } from '../lib/lifecycle';
 import { tier, loadHero, resetHeroCache } from '../3d/core';
 import { World } from '../3d/world';
 import { createLine, type Line } from '../3d/line';
 import { createHeat } from '../3d/heat';
+
+gsap.registerPlugin(ScrollTrigger);
 
 onPage(() => {
   const canvas = document.querySelector<HTMLCanvasElement>('[data-world-canvas]'); if (!canvas) return;
@@ -18,6 +21,20 @@ onPage(() => {
   html.classList.add(level === 'off' ? 'line-still' : 'line-live');
   let world: World | null = null, line: Line | null = null, killed = false;
   const offs: Array<() => void> = [];
+  // ESTATE journey progress: desktop = the one pinned scene (scrubbed); mobile/tablet = no pin, read from the section's passage
+  const estateEl = document.querySelector<HTMLElement>('[data-station="estate"]');
+  const es = { p: 0 }; let pinned = false;
+  if (estateEl && level !== 'off' && innerWidth >= 1024) {
+    pinned = true;
+    const st = ScrollTrigger.create({ trigger: estateEl, start: 'top top', end: '+=320%', pin: true, scrub: 0.9, anticipatePin: 1, onUpdate: s => { es.p = s.progress; } });
+    offs.push(() => st.kill(true));
+    (window as any).__estateST = () => ({ start: st.start, end: st.end });
+  }
+  const estateProgress = () => {
+    if (pinned || !estateEl) return es.p;
+    const r = estateEl.getBoundingClientRect(), H = innerHeight;
+    return Math.max(0, Math.min(1, (H * 0.55 - r.top) / (H * 0.9)));   // no pin on mobile: the journey plays while the section crosses the screen
+  };
   try { world = new World(canvas, { small }); }
   catch { html.classList.remove('line-live', 'line-still'); html.classList.add('no-3d'); return () => html.classList.remove('no-3d'); }
 
@@ -25,7 +42,7 @@ onPage(() => {
     let root;
     try { root = await loadHero(); } catch { html.classList.remove('line-live', 'line-still'); html.classList.add('no-3d'); return; }
     if (killed || !world) return;
-    line = createLine(root, world, { level, small, hover, onCursor: m => emit('prebola:cursor', m ? { mode: m, label: 'Drag' } : null) });
+    line = createLine(root, world, { level, small, hover, estateProgress, onCursor: m => emit('prebola:cursor', m ? { mode: m, label: 'Drag' } : null) });
     if (level !== 'off') world.add(createHeat(world, line, { level, small }));   // HEAT first: the parts draw over the field
     world.add(line.layer);
 
@@ -53,6 +70,7 @@ onPage(() => {
     (window as any).__assembly = () => +tl.progress().toFixed(2);
     offs.push(() => tl.kill());
     world.start();
+    requestAnimationFrame(() => ScrollTrigger.refresh());
   })();
 
   // pointer routing (canvas is pointer-events: none; the page stays fully interactive)
