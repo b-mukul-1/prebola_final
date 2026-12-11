@@ -57,8 +57,9 @@ try {
     test('SHEET A-02: one pinned scene builds the tower through all five phases; index + panel follow; floor labels ride the bands (bottom → top)', phases.size === 5 && marks.every(mk => mk.on === mk.panel) && ordered, { phases: [...phases], marks: marks.map(mk => [mk.on, mk.panel]), ordered });
     const clock1 = await p.evaluate(() => document.querySelector('[data-sun-time]').textContent);
     for (const [s, n] of [['.leak', 'leak'], ['.aud', 'audience'], ['.meas', 'measure'], ['.comp', 'compliance'], ['.rc', 'concept'], ['.faq', 'faq'], ['.start', 'start'], ['[data-footer]', 'footer']]) { await center(p, s); await wait(1100); await p.screenshot({ path: path.join(OUT, 'sections', `${n}-1440.png`) }); }
+    await p.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)); await wait(900);   // the true end of the page
     const day = await p.evaluate(() => ({ clock: document.querySelector('[data-sun-time]').textContent, day: getComputedStyle(document.querySelector('[data-re]')).getPropertyValue('--day') }));
-    test('ONE DAY: the sun clock moves from dawn toward night as the page scrolls', clock0 === '06:40' && clock1 !== clock0 && parseFloat(day.day) > 0.8, { clock0, clock1, end: day });
+    test('ONE DAY: the sun clock runs 06:40 (top) → 19:55 (bottom of the page)', clock0 === '06:40' && clock1 !== clock0 && day.clock === '19:55', { clock0, clock1, end: day });
     const heat = await p.evaluate(() => window.__heat);
     test('MEASURE: the HEAT field runs with the measurement rungs as its sources', heat && heat.sources >= 4, heat);
     await center(p, '.faq'); await p.click('.fq-list details:nth-child(4) summary'); const open = await p.evaluate(() => document.querySelector('.fq-list details:nth-child(4)').open);

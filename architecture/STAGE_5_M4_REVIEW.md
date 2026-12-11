@@ -51,7 +51,8 @@ Real Estate gets its own character while staying unmistakably PREBOLA:
   - all five phases are built in one pinned scene;
   - the index and panel stay in sync at every step;
   - the floor labels are ordered bottom to top on the bands.
-- **One day:** the clock runs 06:40 → 12:36 mid-page → 19:44 at the end, with `--day` reaching 0.99.
+- **One day:** the clock runs 06:40 at the top → 12:36 mid-page → **19:55 at the bottom of the page**.
+  - *Reconciled after approval:* the implementation always mapped 06:40 → 19:55 across the full scroll. The earlier "19:44" came from the test reading with the footer centred (98.6% of the scroll). The test now reads at the true bottom and requires 19:55; this was verified in the browser.
 - **Measure:** the HEAT field runs with the rungs as its sources.
 - **Fair questions** open and close. **Start** carries `stage=launched&topic=real-estate`.
 - **Truthfulness:** items are TBC-gated, the RERA number is a placeholder, and the ladder has no figures.
