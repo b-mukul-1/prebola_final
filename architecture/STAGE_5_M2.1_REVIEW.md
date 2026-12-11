@@ -108,13 +108,6 @@ What I optimised:
 
 1. Industry copy: resolved (see above). The `<Unconfirmed kind="copy">` mechanism and its release-gate check stay in place for future copy.
 2. Microcopy: resolved (see above).
-<!--
-   - Hero: "Follow the line ↓".
-   - Concepts intro: "No portfolio we could borrow, so we made our own briefs. Every concept is fictional and labelled that way, everywhere."
-   - SLOW STATION body: "A brand built around the hour you lose on the mountain line: check in, switch off, stay longer."
-   - THINK labels: Audience, Position, Offer, Channels, Measures.
-   - BUILD counter: "components placed".
--->
 3. **The studio pull-back from M2 is replaced.** The studio image now sits in the intro, and the estate is the single desktop pin.
 4. **Images:** `re-commercial-fins` is no longer used, and estate phase 5 has no photograph (it is anchored to the 3D pavilion). Images still carry DEV badges, and the production gate still blocks them.
 5. **Links** to `/real-estate/`, `/work/*` and `/contact/` still 404 until M3–M5.
