@@ -1,5 +1,7 @@
 # Git investigation: commit `b1fffa0 "first commit"` (2026-12-11)
 
+> **CORRECTION (project owner, 2026-12-11): investigation CLOSED.** The website images in the repository were generated with a **paid API key**. They are authorised paid-API assets, **not NVIDIA trial-generated images**. The trial classification below was incorrect and must not block development. No history was rewritten and no assets were removed. Nothing is pushed without the owner's explicit instruction. The original report follows, unchanged, for the record.
+
 **Result:** the commit was made **by hand, outside Claude Code**, using GitHub's "create a new repository" quick-start commands. It was **pushed to GitHub**, and the push included the whole project, including `asset-originals/` with the **NVIDIA trial-generated images**. No secrets were found. Nothing was deleted or rewritten, and nothing has been pushed since.
 
 ## Facts

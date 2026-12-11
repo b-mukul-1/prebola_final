@@ -3,7 +3,7 @@
 This is the single source of truth for the PREBOLA website: approved decisions, references, assets, technical choices and open questions. Update it whenever something changes. Nothing counts as approved until it is recorded here.
 
 **Last updated:** 2026-12-11
-**Current stage:** 5 · **M2.1 APPROVED** (new homepage baseline, tag `m2.1-approved`) · M3 (Services) authorised, paused pending the Git/remote decision ([investigation](architecture/GIT_INVESTIGATION_b1fffa0.md)).
+**Current stage:** 5 · M2.1 APPROVED (tag `m2.1-approved`) · **M3 — Services in progress**.
 
 ---
 
@@ -76,7 +76,7 @@ _Design decisions (none approved yet)._
   - first-scroll GPU warm-up stall;
   - real-device testing on iOS Safari and mid-range Android.
 - The development-image production restriction is unchanged. Never bypass the release gate.
-- **Git:** commit `b1fffa0` was made by hand (GitHub quick-start) and **pushed** to `github.com/b-mukul-1/prebola_final`, including `asset-originals/` (NVIDIA trial images and provenance). Client decision needed on repository visibility. Nothing was pushed by Claude.
+- **Git:** commit `b1fffa0` was made by hand (GitHub quick-start) and pushed by the owner. Investigation **closed**. **Correction:** the repository images were generated with a **paid API key**; they are authorised assets, not NVIDIA trial images. Claude pushes nothing without explicit instruction. The release gate itself is unchanged.
 
 ## 6M. M2.1 decisions and delivery (client, 2026-12-11)
 - **Approved:** Direction A (THE LINE), PRODUCT.md as the product record, Taste stays removed.
