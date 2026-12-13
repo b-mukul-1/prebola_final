@@ -11,6 +11,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+// an AI image is production-cleared only when EVERY recorded production check is true (asset-studio/tools/register.js)
+const allChecks = r => !!r.production_checks && Object.keys(r.production_checks).length > 0 && Object.values(r.production_checks).every(v => v === true);
 
 const require = createRequire(import.meta.url);
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -26,7 +28,7 @@ export function sync({ mode = 'development', out = SITE, quiet = false } = {}) {
   const owners = new Map();   // relative file path (under assets/) → { id, cleared, kind }
   const manifest = {};
   for (const r of register) {
-    const cleared = r.type !== 'AI image' ? true : false;           // code-made models/renders/textures are original work; AI images are dev-only until the production route
+    const cleared = r.type !== 'AI image' || allChecks(r);          // code-made work is original; an AI image only when EVERY production check is true (fail closed)
     if (r.type === 'AI image' && r.use !== 'public') continue;      // internal refs and CSS-replaced slots never enter the site
     const m = /^public\/assets\/(.+?)\/([^/]+?)\.(avif|webp|png|glb)/.exec(r.file);
     if (!m) continue;

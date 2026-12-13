@@ -4,7 +4,7 @@
 // Motion (islands/studio.ts): the title rises and "appetite." takes a bite · "activity" gets struck through · the six
 // principles are printed on the wall one by one · the sun rises behind "Where". full · calm (softened) · still (final).
 // Truthfulness: founding year, city, remote policy, team, careers and principle 06 are UNCONFIRMED (dev marker, omitted in
-// production). "Working with brands…" implied existing clients — reworded and marked as copy awaiting approval.
+// production. "Working with brands…" implied existing clients — replaced by "Ready for brands across India — and beyond." (approved by the client, 2026-12-13).
 import SiteLayout from '../layouts/SiteLayout.astro';
 import Picture from '../components/Picture.astro';
 import Sticker from '../components/Sticker.astro';
@@ -122,7 +122,7 @@ const placeholders = STUDIO.team.length ? [] : [0, 1, 2];
           <p class="lbl swh-eyebrow">Where</p>
           <h2 class="dl swh-h" id="swh-h">
             {CONTACT.city ? <span>Based in <span class="it">{CONTACT.city}.</span> </span> : <Unconfirmed what="studio city">Based in <span class="it">[city].</span> </Unconfirmed>}
-            <Unconfirmed kind="copy" what="'Ready for brands across India — and beyond.' (replaces 3B 'Working with brands…', which implied existing clients)">Ready for brands across India — and <span class="it">beyond.</span></Unconfirmed>
+            <span>Ready for brands across India — and <span class="it">beyond.</span></span>
           </h2>
         </div>
         <div class="swh-art" aria-hidden="true">

@@ -40,7 +40,6 @@ const dev = !a.cleared || (m && !m.cleared);
 const altText = decorative ? '' : (alt ?? a.alt);
 ---
 <figure class={`pic ${grain ? 'pic--grain' : ''} ${cls}`.trim()} style={style} data-asset-id={id} data-slot={slot} data-dev-asset={dev ? '' : undefined}>
-  {dev && <span class="dev-mark" aria-hidden="true">Dev image · not for launch</span>}
   <picture>
     {m && <source media="(max-width: 599px)" type="image/avif" srcset={set(m, 'avif')} sizes="100vw" width={m.width} height={m.height} />}
     {m && <source media="(max-width: 599px)" type="image/webp" srcset={set(m, 'webp')} sizes="100vw" width={m.width} height={m.height} />}

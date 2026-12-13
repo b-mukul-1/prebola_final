@@ -9,7 +9,11 @@ const GEN = path.join(ROOT, 'asset-originals', 'generated');
 const selections = fs.existsSync(path.join(GEN, 'selections.json')) ? JSON.parse(fs.readFileSync(path.join(GEN, 'selections.json'), 'utf8')) : [];
 
 const LIC_CODE = 'Original work made in code for PREBOLA. No third-party image rights. Tooling: three.js (MIT), sharp (Apache-2.0).';
-const LIC_KLEIN = 'FLUX.3 Image Klein (Black Forest Labs): model weights under the FLUX Kommunity License v1.0; Qwen text encoder under Apache-2.0 (licence description corrected by PREBOLA, 2026-12-10; re-check wording against the model card before production). Generated via the NVIDIA API trial, whose key is marked "for API testing use only" (NVIDIA API Trial Terms). STATUS: development and review asset only. NOT cleared for production. Launch requirement: a production asset route (licence terms confirmed for commercial use, then regeneration or clearance on a production endpoint) [CONFIRM]. Copyright in AI output may be limited [CONFIRM with counsel]. No real people, brands or landmarks; concept imagery labelled fictional.';
+const LIC_KLEIN = 'FLUX.3 Image Klein (Black Forest Labs), generated through the NVIDIA API (ai.api.nvidia.com) with a PAID key — PREBOLA confirmed on 2026-12-11 that these images were NOT made on the NVIDIA trial. Model weights: FLUX Kommunity License v1.0; Qwen text encoder: Apache-2.0. Published summaries of the Kommunity licence (checked 2026-12-13; primary licence text not yet verified) say commercial use of OUTPUTS is granted to Qualifying Users with gross annual revenue under US$5M, with output review and AI disclosure where the law requires it; larger organisations need a separate licence or API terms. Production use therefore needs: (1) PREBOLA eligibility under the licence or a commercial licence, (2) the paid NVIDIA account terms permitting commercial use of outputs, (3) the primary licence text checked. Copyright in AI output may be limited [CONFIRM with counsel]. No real people, brands or landmarks; concept imagery labelled fictional.';
+// Production checks for AI images (M7). An AI image is production-cleared ONLY when every check is true. null = not yet
+// confirmed. Fill these in asset-originals/generated/clearance.json (owner/legal decisions), never by assumption.
+const CLEAR = fs.existsSync(path.join(ROOT, 'asset-originals', 'generated', 'clearance.json')) ? JSON.parse(fs.readFileSync(path.join(ROOT, 'asset-originals', 'generated', 'clearance.json'), 'utf8')) : {};
+const CHECK_LABELS = { paidApi: 'generated via a paid API key, not a trial (PREBOLA, 2026-12-11)', contentQa: 'image QA passed (no real people, brands or landmarks; approved)', licenceEligibility: 'PREBOLA qualifies for commercial output use under the FLUX Kommunity License (or holds a commercial licence)', apiTerms: 'the paid NVIDIA account terms permit commercial use of outputs', licenceTextVerified: 'primary licence text checked against the official model card' };
 const LIC_AI = 'AI-generated. Usage governed by the generating provider\'s terms at the time of generation (record provider + date). Copyright protection for AI output may be limited [CONFIRM with counsel]. No real people, brands or landmarks. Concept imagery must be labelled fictional on the site.';
 const ratio = (w, h) => { const g = (a, b) => b ? g(b, a % b) : a, d = g(w, h); const r = `${w / d}:${h / d}`; return { '12:5': '12:5 (≈21:9)', '4:5': '4:5', '1:1': '1:1' }[r] || r; };
 const rows = [];
@@ -25,6 +29,11 @@ for (const t of manifest.textures) {
   const exact = /ramp|mask/.test(t.name);
   rows.push({ id: t.name, type: 'Texture tile', file: `public/assets/textures/${t.name}.webp${exact ? ' (+ .png)' : ''}`, original: `asset-originals/textures/${t.name}.png`, description: { 'grain-tile-256': 'Film-grain tile for the global overlay', 'putty-paper-1024': 'Tileable putty paper noise for surfaces', 'blueprint-grid-2048': 'Cobalt blueprint grid (Real Estate "plan" phase)', 'heat-ramp-1024x32': 'HEAT colour ramp, shader lookup', 'window-mask-512x64': 'Lit-window emissive mask for the tower glass', 'halftone-tile-256': 'Halftone dot tile for sticker shadows' }[t.name] || t.name, page: 'Global / shaders', aspect: ratio(t.w, t.h), resolution: `${t.w}×${t.h}`, method: 'Generated in code (2D canvas, seeded)', version: 'v1', status: 'Ready', licence: LIC_CODE });
 }
+function checksFor(id, sel, v) {
+  const shared = CLEAR['*'] || {}, own = CLEAR[id] || {};
+  const approved = /^approved/.test(sel.status || '') && v.verdict !== 'REGENERATE' || own.contentQa === true;
+  return { paidApi: true, contentQa: approved ? true : null, licenceEligibility: own.licenceEligibility ?? shared.licenceEligibility ?? null, apiTerms: own.apiTerms ?? shared.apiTerms ?? null, licenceTextVerified: own.licenceTextVerified ?? shared.licenceTextVerified ?? null };
+}
 const VERD = fs.existsSync(path.join(ROOT, 'asset-studio/qa/verdicts.json')) ? JSON.parse(fs.readFileSync(path.join(ROOT, 'asset-studio/qa/verdicts.json'), 'utf8')) : {};
 for (const s of slots) {
   const dir = path.join(GEN, s.id), cands = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => /__v\d+\.(png|jpg)$/.test(f)) : [];
@@ -37,12 +46,17 @@ for (const s of slots) {
     original: sel ? sel.original.split(path.sep).join('/') + (sel.retouchedFrom ? ` (retouched from ${sel.retouchedFrom.split(path.sep).join('/')})` : '') + (hasUp ? ` · hero master ${up} (interim 2× upscale)` : '') : `asset-originals/generated/${s.id}/`,
     description: s.desc, page: s.page, aspect: s.aspect, resolution: hasUp ? '2880w-class web (interim upscale)' : `native ≤${s.webWidth}w web`,
     method: `Prompt (world: ${s.world}${s.bare ? ', bare' : ''}): ${s.prompt}`, version: candidate, selected_candidate: candidate, candidates_kept: cands.length,
-    provider_model: sel ? 'NVIDIA API trial · black-forest-labs/flux-3-image-klein (28 steps, cfg 4)' : '—',
-    qa_verdict: v.verdict || '—', qa_resolution: v.resolution || '—', production_cleared: sel ? 'NO — dev/review only (NVIDIA trial); production route is a launch requirement' : '—',
+    provider_model: sel ? 'NVIDIA API, paid key (PREBOLA-confirmed; not the trial) · black-forest-labs/flux-3-image-klein (28 steps, cfg 4)' : '—',
+    qa_verdict: v.verdict || '—', qa_resolution: v.resolution || '—', production_checks: sel ? checksFor(s.id, sel, v) : null, production_cleared: '—',
     status: sel ? (use === 'css' ? 'Retired — replaced by CSS' : sel.status) : `Brief ready · NOT GENERATED`,
     licence: (sel && /nvidia/.test(sel.original)) ? LIC_KLEIN : LIC_AI, world: s.world, priority: s.priority, generated: cands.length });
 }
 
+for (const r of rows) if (r.production_checks) {
+  const pending = Object.entries(r.production_checks).filter(([, v]) => v !== true).map(([k]) => CHECK_LABELS[k]);
+  r.production_cleared = pending.length ? `NO — pending: ${pending.join('; ')}` : 'YES — all production checks confirmed';
+  if (pending.length) r.status = String(r.status).replace('NOT cleared for production', 'NOT cleared for production (checks pending)');
+}
 const cols = ['id', 'type', 'use', 'file', 'original', 'selected_candidate', 'candidates_kept', 'provider_model', 'description', 'page', 'aspect', 'resolution', 'method', 'version', 'qa_verdict', 'qa_resolution', 'production_cleared', 'status', 'licence'];
 const csv = [cols.join(',')].concat(rows.map(r => cols.map(c => `"${String(r[c] ?? '').replace(/"/g, '""')}"`).join(','))).join('\r\n');
 fs.writeFileSync(path.join(ROOT, 'asset-studio', 'ASSET_REGISTER.csv'), '﻿' + csv);

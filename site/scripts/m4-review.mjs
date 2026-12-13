@@ -58,7 +58,7 @@ try {
     const clock1 = await p.evaluate(() => document.querySelector('[data-sun-time]').textContent);
     for (const [s, n] of [['.leak', 'leak'], ['.aud', 'audience'], ['.meas', 'measure'], ['.comp', 'compliance'], ['.rc', 'concept'], ['.faq', 'faq'], ['.start', 'start'], ['[data-footer]', 'footer']]) { await center(p, s); await wait(1100); await p.screenshot({ path: path.join(OUT, 'sections', `${n}-1440.png`) }); }
     await p.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)); await wait(900);   // the true end of the page
-    const day = await p.evaluate(() => ({ clock: document.querySelector('[data-sun-time]').textContent, day: getComputedStyle(document.querySelector('[data-re]')).getPropertyValue('--day') }));
+    const day = await p.evaluate(() => ({ clock: window.__reClock(), day: getComputedStyle(document.querySelector('.rh-sky')).getPropertyValue('--day') }));
     test('ONE DAY: the sun clock runs 06:40 (top) → 19:55 (bottom of the page)', clock0 === '06:40' && clock1 !== clock0 && day.clock === '19:55', { clock0, clock1, end: day });
     const heat = await p.evaluate(() => window.__heat);
     test('MEASURE: the HEAT field runs with the measurement rungs as its sources', heat && heat.sources >= 4, heat);

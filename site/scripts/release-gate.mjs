@@ -18,7 +18,9 @@ export function loadRegister(file = path.join(ROOT, 'asset-studio', 'build-metad
   return { rows, byBase };
 }
 const ownerOf = (url, reg) => { const m = /^\/?assets\/(.+?)(?:-half)?\.(avif|webp|png|jpg|glb)$/.exec(url.replace(/^\//, '')); return m ? reg.byBase.get(m[1]) : null; };
-const uncleared = r => r && r.type === 'AI image';                    // every AI image is dev/review only until the production route
+// an AI image is uncleared unless EVERY recorded production check is true (asset-studio/tools/register.js) — fail closed
+export const allChecks = r => !!r.production_checks && Object.keys(r.production_checks).length > 0 && Object.values(r.production_checks).every(v => v === true);
+const uncleared = r => r && r.type === 'AI image' && !allChecks(r);
 
 export function gate({ dist = path.join(SITE, 'dist'), mode = 'development', register = loadRegister() } = {}) {
   const errors = [], warnings = [], devAssets = new Set();
@@ -42,6 +44,7 @@ export function gate({ dist = path.join(SITE, 'dist'), mode = 'development', reg
     if (/data-dev-asset/.test(txt)) fail(`${f}: contains development-only markers`);
     if (/data-tbc/.test(txt)) fail(`${f}: contains unconfirmed [TBC] content`);
     if (/data-pending/.test(txt)) fail(`${f}: contains copy awaiting client approval [data-pending]`);
+    for (const [, what] of txt.matchAll(/data-blocker="([^"]*)"/g)) errors.push(`${f}: unresolved blocking content (${what}) — must be supplied or approved before launch`);   // fails in EVERY mode's production build output
     if (/"(prompt|candidates_kept|selected_candidate|provider_model)"/.test(txt) || /flux-3-image-klein|nvidia__v\d/.test(txt)) errors.push(`${f}: leaks internal provenance`);
   }
   // 2 · files physically present

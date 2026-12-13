@@ -11,6 +11,9 @@
 export type Env = { CONTACT_TO?: string; CONTACT_FROM?: string; ALLOWED_ORIGIN?: string };
 export type Mail = { from: string; to: string; raw: string };
 export type Deliver = (m: Mail) => Promise<void>;
+// Rate limiting (M7): resolves true when the request may proceed. worker/index.ts wires Cloudflare's Rate Limiting binding
+// (per connecting IP, plus a site-wide ceiling) and FAILS CLOSED if the binding is missing. Tests inject their own.
+export type Limit = (req: Request) => Promise<boolean>;
 
 export const ROUTES = ['brand', 'real-estate'] as const;
 export const BUILDING = ['Startup or tech', 'E-commerce / D2C', 'Hospitality or lifestyle', 'Established business', 'Real estate project', 'Something else'] as const;
@@ -60,13 +63,16 @@ export function mime(o: { from: string; to: string; replyTo?: string; subject: s
   ].join('\r\n');
 }
 
-export async function handleContact(req: Request, env: Env, deliver: Deliver): Promise<Response> {
+export async function handleContact(req: Request, env: Env, deliver: Deliver, limit?: Limit): Promise<Response> {
   if (req.method !== 'POST') return json(405, { ok: false, error: 'method' });
-  // same-origin only (or the configured site origin)
+  // same-origin only (or the configured site origin). Browsers always send Origin on a POST; a missing one is refused.
   const origin = req.headers.get('origin');
   const self = new URL(req.url).origin;
-  if (origin && origin !== self && origin !== env.ALLOWED_ORIGIN) return json(403, { ok: false, error: 'origin' });
+  if (!origin || (origin !== self && origin !== env.ALLOWED_ORIGIN)) return json(403, { ok: false, error: 'origin' });
+  const site = req.headers.get('sec-fetch-site');
+  if (site && site !== 'same-origin') return json(403, { ok: false, error: 'origin' });
   if (!/^application\/json\b/i.test(req.headers.get('content-type') || '')) return json(415, { ok: false, error: 'type' });
+  if (limit && !(await limit(req))) return new Response(JSON.stringify({ ok: false, error: 'rate' }), { status: 429, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'retry-after': '60' } });
   const raw = await req.text();
   if (raw.length > MAX_BODY) return json(413, { ok: false, error: 'size' });
   let b: Record<string, unknown>;

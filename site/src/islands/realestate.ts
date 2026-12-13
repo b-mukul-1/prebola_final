@@ -21,11 +21,19 @@ onPage(() => {
   const dayP = () => { const max = document.documentElement.scrollHeight - innerHeight; return max > 0 ? Math.min(1, scrollY / max) : 0; };
   const fmt = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(Math.floor(m % 60)).padStart(2, '0')}`;
   let lastMin = -1, lastDay = '';
+  // M7 perf: --day is written on the sky element itself (not the page root — a custom property on an ancestor restyles the
+  // whole page), and the sky + clock are only touched while the hero is on screen. Off-screen they can't be seen, and
+  // writing them every scroll frame forced a full style + layout pass at the next getBoundingClientRect.
+  const sky = page.querySelector<HTMLElement>('.rh-sky'), hero = sky?.parentElement ?? null;
+  let heroOn = true;
   const tick = () => {
+    if (!heroOn) return;
     const d = level === 'off' ? 0.35 : dayP(); const mins = Math.round(400 + d * 795);   // 06:40 → 19:55
     if (mins !== lastMin) { lastMin = mins; if (clock) clock.textContent = fmt(mins); if (clockLbl) clockLbl.textContent = mins < 480 ? 'dawn' : mins < 1020 ? 'day' : mins < 1140 ? 'golden hour' : 'night'; }
-    const dd = d.toFixed(2); if (dd !== lastDay) { lastDay = dd; page.style.setProperty('--day', dd); }
+    const dd = d.toFixed(2); if (dd !== lastDay) { lastDay = dd; (sky ?? page).style.setProperty('--day', dd); }
   };
+  (window as any).__reClock = () => fmt(Math.round(400 + (level === 'off' ? 0.35 : dayP()) * 795));   // the day mapping, readable anywhere (tests)
+  if (hero) { const io = new IntersectionObserver(([en]) => { heroOn = en.isIntersecting; if (heroOn) tick(); }); io.observe(hero); offs.push(() => io.disconnect()); }
   tick(); offs.push(listen(window, 'scroll', tick, { passive: true }), listen(window, 'resize', tick));
 
   // ---- lifecycle phases (DOM works without 3D) ----

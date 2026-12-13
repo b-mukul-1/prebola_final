@@ -80,3 +80,22 @@ test('unconfirmed [TBC] content FAILS a production build (and only warns in deve
   assert.ok(gate({ dist: fakeDist({ 'index.html': html }), mode: 'production', register }).errors.some(e => e.includes('TBC')));
   assert.equal(gate({ dist: fakeDist({ 'index.html': html }), mode: 'development', register }).errors.length, 0);
 });
+
+// ---- M7: AI-image clearance is an explicit, all-checks-true record (fail closed) ----
+const withChecks = (id, checks) => { const rows = register.rows.map(r => r.id === id ? { ...r, production_checks: checks } : r); const byBase = new Map([...register.byBase].map(([k, r]) => [k, rows.find(x => x.id === r.id)])); return { rows, byBase }; };
+test('an AI image with ANY production check pending still FAILS production', () => {
+  for (const checks of [undefined, {}, { paidApi: true, contentQa: true, licenceEligibility: null, apiTerms: true, licenceTextVerified: true }, { paidApi: true, contentQa: true, licenceEligibility: true, apiTerms: 'yes', licenceTextVerified: true }]) {
+    const r = gate({ dist: fakeDist({ 'index.html': page(TRIAL) }), mode: 'production', register: withChecks('nm-hero-cliff', checks) });
+    assert.ok(r.errors.some(e => e.includes('nm-hero-cliff')), JSON.stringify(checks));
+  }
+});
+test('an AI image passes production only when every production check is exactly true', () => {
+  const r = gate({ dist: fakeDist({ 'index.html': page(TRIAL), [TRIAL.slice(1)]: 'x' }), mode: 'production', register: withChecks('nm-hero-cliff', { paidApi: true, contentQa: true, licenceEligibility: true, apiTerms: true, licenceTextVerified: true }) });
+  assert.ok(!r.errors.some(e => e.includes('nm-hero-cliff')), r.errors.join('\n'));
+});
+
+// ---- M7: blocking content (pending copy, legal drafts) can't slip through a production build by being omitted ----
+test('a production page carrying a data-blocker marker (e.g. an unapproved legal draft) FAILS', () => {
+  const r = gate({ dist: fakeDist({ 'privacy/index.html': '<!doctype html><html><body><h1>Privacy</h1><template data-blocker="Privacy — needs legal review"></template></body></html>' }), mode: 'production', register });
+  assert.ok(r.errors.some(e => e.includes('needs legal review')));
+});

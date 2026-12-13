@@ -8,7 +8,7 @@
     "build": "node scripts/sync-assets.mjs && astro build && node scripts/release-gate.mjs",
     "build:production": "node scripts/sync-assets.mjs --mode production && astro build && node scripts/prune-orphans.mjs && node scripts/release-gate.mjs --mode production",
     "preview": "astro preview",
-    "test": "node --test tests/*.test.mjs",
+    "test": "node --import ./tests/stubs/cf-loader.mjs --test tests/*.test.mjs",
     "specimen:shots": "node scripts/specimen-shots.mjs"
   },
   "dependencies": {

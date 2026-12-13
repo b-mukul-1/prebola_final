@@ -63,3 +63,27 @@ test('mime(): RFC-shaped message with an encoded subject', () => {
   const m = mime({ from: 'a@b.co', to: 'c@d.co', subject: 'Héllo · ✱', text: 'x', id: 'abc' });
   assert.match(m, /^From: PREBOLA website <a@b\.co>\r\nTo: <c@d\.co>\r\n/); assert.match(m, /Content-Transfer-Encoding: base64/);
 });
+
+// ---- M7: tightened origin rules, rate limiting, and the Worker entry (fail-closed wiring) ----
+test('a POST without an Origin header, or a cross-site fetch, is refused', async () => {
+  assert.equal((await run(ok, REAL, { origin: null })).status, 403);
+  const r = await handleContact(new Request('https://prebola.test/api/contact', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://prebola.test', 'sec-fetch-site': 'cross-site' }, body: JSON.stringify(ok) }), REAL, async () => {});
+  assert.equal(r.status, 403);
+});
+test('rate limit exceeded → 429 with Retry-After, nothing delivered', async () => {
+  const sent = []; const r = await handleContact(req(ok), REAL, async m => { sent.push(m); }, async () => false);
+  assert.equal(r.status, 429); assert.equal(r.headers.get('retry-after'), '60'); assert.equal((await r.json()).error, 'rate'); assert.equal(sent.length, 0);
+});
+test('Worker entry: fails closed without rate-limit bindings; per-IP then site-wide limits; send_email gets EmailMessage', async () => {
+  const { default: worker } = await import('../worker/index.ts');
+  const assets = { fetch: async () => new Response('asset') };
+  const mail = []; const counts = {};
+  const rl = (max) => ({ limit: async ({ key }) => ({ success: (counts[key] = (counts[key] || 0) + 1) <= max }) });
+  const mkReq = ip => new Request('https://prebola.test/api/contact', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://prebola.test', 'cf-connecting-ip': ip }, body: JSON.stringify(ok) });
+  assert.equal((await worker.fetch(mkReq('1.1.1.1'), { ...REAL, ASSETS: assets, CONTACT_MAIL: { send: async m => mail.push(m) } })).status, 503);
+  const env = { ...REAL, ASSETS: assets, CONTACT_MAIL: { send: async m => mail.push(m) }, CONTACT_RL_IP: rl(4), CONTACT_RL_SITE: rl(30) };
+  const codes = []; for (let i = 0; i < 6; i++) codes.push((await worker.fetch(mkReq('2.2.2.2'), env)).status);
+  assert.deepEqual(codes, [200, 200, 200, 200, 429, 429]);
+  assert.equal(mail.length, 4); assert.equal(mail[0].constructor.name, 'EmailMessage'); assert.equal(mail[0].to, REAL.CONTACT_TO);
+  assert.equal(await (await worker.fetch(new Request('https://prebola.test/studio/'), env)).text(), 'asset');
+});

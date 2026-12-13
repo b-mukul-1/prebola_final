@@ -266,7 +266,7 @@ const prod = data.mode === 'production';
           <div class="gate">
             <p class="lbl">Release gate · this build: <b>{prod ? 'production' : 'development'}</b></p>
             <ul class="small" role="list">
-              <li>Development build: trial images show a <b>Dev image</b> mark and are reported after every build.</li>
+              <li>Development build: images still awaiting production licence checks carry an invisible <code>data-dev-asset</code> attribute and are reported after every build.</li>
               <li>Production build: trial images are not copied to the site at all, and any page that asks for one fails to build.</li>
               <li>Internal references, retired images and provenance data can never ship, in any mode. 8 automated tests cover this.</li>
             </ul>

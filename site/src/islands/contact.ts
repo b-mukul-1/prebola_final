@@ -77,6 +77,7 @@ onPage(() => {
   };
   const failMsg = (s: number, j: any) => s === 503 || j?.error === 'not-configured'
     ? "This form isn't connected to PREBOLA's inbox yet, so nothing was sent. Your answers are still here."
+    : s === 429 ? "Too many messages from this connection just now, so this one wasn't sent. Wait a minute and try again — your answers are still here."
     : "That didn't send. Check your connection and try again — your answers are still here.";
 
   offs.push(listen(form, 'submit', async (e: Event) => {
