@@ -3,7 +3,7 @@
 This is the single source of truth for the PREBOLA website: approved decisions, references, assets, technical choices and open questions. Update it whenever something changes. Nothing counts as approved until it is recorded here.
 
 **Last updated:** 2026-12-13
-**Current stage:** 5 · M2.1, M3 (incl. animation fix `fdd2a44`), M4 and M5 APPROVED · **M6 — Studio, Contact, Privacy, Terms, 404 delivered, awaiting review** ([M6 review](architecture/STAGE_5_M6_REVIEW.md)). M7 and deployment not started.
+**Current stage:** 5 · M2.1–M6 APPROVED · **M7 delivered with exceptions** ([M7 review](architecture/STAGE_5_M7_REVIEW.md)): Home mobile 50 fps target NOT met; no real-device or Cloudflare delivery tests; images not production-cleared. Not deployed. Pushed to origin/main on the client's instruction (2026-12-13).
 
 ---
 
