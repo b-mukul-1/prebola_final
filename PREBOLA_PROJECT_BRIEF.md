@@ -2,8 +2,8 @@
 
 This is the single source of truth for the PREBOLA website: approved decisions, references, assets, technical choices and open questions. Update it whenever something changes. Nothing counts as approved until it is recorded here.
 
-**Last updated:** 2026-12-11
-**Current stage:** 5 · M2.1, M3 and M4 APPROVED · **M5 — Work and three concept worlds delivered, awaiting review** ([M5 review](architecture/STAGE_5_M5_REVIEW.md)). M6 not started.
+**Last updated:** 2026-12-13
+**Current stage:** 5 · M2.1, M3 (incl. animation fix `fdd2a44`), M4 and M5 APPROVED · **M6 — Studio, Contact, Privacy, Terms, 404 delivered, awaiting review** ([M6 review](architecture/STAGE_5_M6_REVIEW.md)). M7 and deployment not started.
 
 ---
 
@@ -68,6 +68,11 @@ Client decisions given at the start of Stage 1 (2026-12-10):
 
 _Design decisions (none approved yet)._
 
+## 6P. M3 animation fix and M6 authorisation (client, 2026-12-13)
+- **M3 animation correction `fdd2a44` APPROVED.** Keep the site-wide `base.css` fix (0s transitions under OS reduced motion), the full experience, the softened scroll-triggered sequences in calm, and the static final state in still. **OS reduced motion must never make content invisible or remove visitor-triggered interactions.** Evidence stays in `site/qa/m3-verify/`.
+- **M5 approval stands** (fictional disclosures and the three worlds preserved).
+- **M6 authorised:** Studio, Contact, Privacy, Terms. Do not invent contact information, legal entity details, team biographies, privacy practices or contractual terms. **Stop after M6; no M7 or deployment without approval.** Nothing pushed without explicit authorisation.
+
 ## 6N. M2.1 APPROVED (client, 2026-12-11)
 - M2.1 THE LINE is the approved homepage baseline. Do not revert to M2, and do not redesign without a specific reason.
 - **Outstanding M7 QA checklist (NOT met; the 50 fps mobile target still applies):**
@@ -75,10 +80,11 @@ _Design decisions (none approved yet)._
   - mobile stations scroll 48 fps;
   - first-scroll GPU warm-up stall;
   - real-device testing on iOS Safari and mid-range Android;
-  - (from M3) Services mobile chapter scroll at 4× CPU 47–49 fps;
+  - (from M3) Services mobile chapter scroll at 4× CPU 47–49 fps (approval run); **latest run 2026-12-11: 21 and 42 fps** on two chapters (desktop 60/58/60/60). Not passed; investigate causes in M7 and optimise without removing approved animation;
   - load-time main-thread work on low-end phones (model decode and shader setup, about a 1 s long task);
   - (from M4) Real Estate mobile scroll at 4× CPU 28–41 fps (sky repaint, HEAT cost, second scene);
   - (from M5) first mobile scroll at 4× CPU: Nine Monsoons 47 fps, Slow Station 47/51 fps; Slow Station mobile LCP 1.8 s.
+  - (from M6, launch) contact form: Cloudflare Email Routing destination + sending address from PREBOLA, live `send_email` test, rate limiting on `/api/contact`; legal text for Privacy/Terms (drafts block production by design).
 - The development-image production restriction is unchanged. Never bypass the release gate.
 - **Git:** commit `b1fffa0` was made by hand (GitHub quick-start) and pushed by the owner. Investigation **closed**. **Correction:** the repository images were generated with a **paid API key**; they are authorised assets, not NVIDIA trial images. Claude pushes nothing without explicit instruction. The release gate itself is unchanged.
 
