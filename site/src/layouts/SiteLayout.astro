@@ -13,6 +13,7 @@ const pageAnim = {
 };
 ---
 <Base {...rest}>
+  <slot name="head" slot="head" />
   <Nav current={current} />
   <main id="main" class="shell-main" transition:animate={pageAnim}>
     <slot />

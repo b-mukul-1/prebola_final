@@ -1,0 +1,36 @@
+---
+// M6 · 404. Served by Workers static assets (not_found_handling: "404-page"). Honest and useful: where to go instead.
+// The missing "O" is the wordmark's signal dot, rolled away — the page plays on the brand, with no 3D cost.
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Button from '../components/Button.astro';
+---
+<SiteLayout title="Not found — PREBOLA" description="This page doesn't exist." noindex>
+  <section class="nf" aria-labelledby="nf-h">
+    <div class="wrap nf-grid">
+      <p class="lbl nf-eyebrow">Error 404</p>
+      <p class="nf-mark" aria-hidden="true">4<span class="nf-o" data-nf-o></span>4</p>
+      <h1 class="dl nf-h" id="nf-h">Nothing here. <span class="it">Yet.</span></h1>
+      <p class="lead nf-p">This page doesn't exist — maybe a typo, maybe an old link. Here's where the good stuff is:</p>
+      <div class="cluster nf-links">
+        <Button label="Home" href="/" variant="ghost" />
+        <Button label="Work" href="/work/" variant="ghost" />
+        <Button label="Real Estate" href="/real-estate/" variant="ghost" />
+        <Button label="Talk about your project" href="/contact/" />
+      </div>
+    </div>
+  </section>
+</SiteLayout>
+<style>
+  .nf { padding-block: clamp(40px, 6vw, 96px) var(--sec); overflow: clip; }
+  .nf-grid { display: grid; gap: 18px; justify-items: start; }
+  .nf-eyebrow { color: var(--signal-ink); margin: 0; }
+  .nf-mark { margin: 0; font-family: var(--f-display); font-weight: 800; font-size: clamp(120px, 26vw, 380px); line-height: .8; letter-spacing: -0.06em; display: flex; align-items: center; }
+  .nf-o { display: inline-block; width: .62em; height: .62em; margin: 0 .05em; border-radius: 50%; border: .07em dashed var(--ink); position: relative; }
+  .nf-o::after { content: ""; position: absolute; width: 100%; height: 100%; border-radius: 50%; background: var(--signal); left: 0; top: 0; animation: roll 1.4s var(--ease-out) .3s both; }
+  @keyframes roll { from { transform: translateX(0) rotate(0); } to { transform: translateX(1.4em) translateY(.35em) rotate(1turn); } }
+  @media (prefers-reduced-motion: reduce) { .nf-o::after { animation: none; transform: translateX(1.4em) translateY(.35em); } }
+  :global(html[data-motion="reduced"]) .nf-o::after { animation: none; transform: translateX(1.4em) translateY(.35em); }
+  .nf-h { max-width: 12ch; }
+  .nf-h .it { color: var(--signal-ink); }
+  .nf-p { margin: 0; max-width: 40ch; }
+</style>

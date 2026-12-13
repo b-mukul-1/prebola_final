@@ -1,13 +1,23 @@
-// Cloudflare Workers — static assets only (Stage 5 hosting decision, 2026-12-10).
-// The marketing site is a static Astro build served from ./dist. No server rendering.
-// The contact-form handler (M6) will be a separate Worker endpoint; its destination comes from
-// environment variables only (CONTACT_TO, CONTACT_FROM) and is never hardcoded.
+// Cloudflare Workers — static assets + one small Worker for the contact form (Stage 5 hosting decision, 2026-12-10; M6).
+// The marketing site is a static Astro build served from ./dist. No server rendering. Only /api/* reaches the Worker.
+// The contact destination comes from environment variables only (CONTACT_TO, CONTACT_FROM) and is never hardcoded.
+// The values below are TEST destinations (.invalid): the Worker validates submissions but delivers nothing and says so.
+// Before launch PREBOLA sets the real values in the Cloudflare dashboard (Email Routing must verify CONTACT_TO).
+// Nothing in this file is deployed by the build; deployment is a separate, approved step.
 {
   "name": "prebola-site",
   "compatibility_date": "2026-12-01",
+  "main": "./worker/index.ts",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "html_handling": "auto-trailing-slash"
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/api/*"]
+  },
+  "send_email": [{ "name": "CONTACT_MAIL" }],
+  "vars": {
+    "CONTACT_TO": "leads@prebola-test.invalid",
+    "CONTACT_FROM": "website@prebola-test.invalid"
   }
 }

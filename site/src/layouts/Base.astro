@@ -30,6 +30,7 @@ const dev = data.mode !== 'production';
     /* Session "Reduce motion" choice: apply before first paint, and again after every client-side swap */
     (function () { var k = 'prebola-motion'; function a() { try { if (sessionStorage.getItem(k) === 'reduced') document.documentElement.dataset.motion = 'reduced'; } catch (e) {} } a(); document.addEventListener('astro:after-swap', a); })();
   </script>
+  <slot name="head" />
   <ClientRouter fallback="swap" />
 </head>
 <body>

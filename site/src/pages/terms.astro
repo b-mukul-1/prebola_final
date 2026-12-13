@@ -1,0 +1,53 @@
+---
+// M6 · TERMS. Only statements that are true of the site itself are unmarked (fictional concepts, illustrative imagery,
+// no prices or offers, placeholder RERA numbers). Contractual and legal terms are NOT invented: they are <Unconfirmed>
+// placeholders until PREBOLA's legal adviser supplies them (dev marker; the production gate fails while they remain).
+import LegalPage from '../legal/LegalPage.astro';
+import Unconfirmed from '../components/Unconfirmed.astro';
+import { CONCEPTS } from '../config/site';
+const S = [
+  { id: 'site', title: 'What this site is' },
+  { id: 'concepts', title: 'Concept work is fictional' },
+  { id: 'images', title: 'Images' },
+  { id: 'work', title: 'Working together' },
+  { id: 'ip', title: 'Ownership of this site' },
+  { id: 'law', title: 'Liability and law' },
+];
+---
+<LegalPage title="Terms — PREBOLA" description="What this website is, why the concept work is fictional, and what is still to be written by PREBOLA's legal adviser." h1="The terms, without" it="small print." intro="What you can rely on this website for — and what it is not." sections={S} current="/terms/">
+  <section id="site" aria-labelledby="site-h">
+    <h2 id="site-h">What this site is</h2>
+    <p>This website introduces PREBOLA and the way we work. It shows no prices, and nothing on it is an offer, a quote or a contract.</p>
+  </section>
+
+  <section id="concepts" aria-labelledby="concepts-h">
+    <h2 id="concepts-h">Concept work is fictional</h2>
+    <p>The projects shown in Work — {CONCEPTS.map(c => c.label).join(', ').replace(/, ([^,]*)$/, ' and $1')} — are concepts PREBOLA made to show how we think. They are fictional brands, not clients and not real businesses.</p>
+    <ul>
+      <li>Nine Monsoons is not a real development and is not for sale. No property is advertised on this site.</li>
+      <li>RERA numbers, prices and availability shown in concept mock-ups are placeholders.</li>
+      <li>Slow Station is not a real hotel and is not bookable. Cold Cut Chai is not a real product.</li>
+      <li>"What we'd measure" lists are plans, not results. This site shows no client results.</li>
+    </ul>
+  </section>
+
+  <section id="images" aria-labelledby="images-h">
+    <h2 id="images-h">Images</h2>
+    <p>Many images on this site are computer-generated, including 3D renders and generated photography. They are illustrative: they don't show real projects, places, products or people connected to PREBOLA.</p>
+  </section>
+
+  <section id="work" aria-labelledby="work-h">
+    <h2 id="work-h">Working together</h2>
+    <Unconfirmed as="p" what="how engagements are contracted (written agreement, scope, payment terms)">Any project with PREBOLA will be agreed in a separate written agreement covering scope, timeline, cost and ownership of the work. Details to be written with PREBOLA's legal adviser.</Unconfirmed>
+  </section>
+
+  <section id="ip" aria-labelledby="ip-h">
+    <h2 id="ip-h">Ownership of this site</h2>
+    <Unconfirmed as="p" what="copyright and permitted use of the site's content">Copyright in this website's design, writing and imagery, and how it may be used: to be written with PREBOLA's legal adviser.</Unconfirmed>
+  </section>
+
+  <section id="law" aria-labelledby="law-h">
+    <h2 id="law-h">Liability and law</h2>
+    <Unconfirmed as="p" what="limitation of liability, governing law and jurisdiction, legal entity">Limitation of liability, the governing law and courts, and the legal entity these terms come from: to be written with PREBOLA's legal adviser.</Unconfirmed>
+  </section>
+</LegalPage>

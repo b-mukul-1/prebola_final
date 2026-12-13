@@ -1,0 +1,264 @@
+---
+// M6 · CONTACT — "Tell us what you're building." (3B frame + Stage 5 §6.7). Two routes · step 1 (the essentials, 4 fields)
+// sends · step 2 (optional) unlocks after sending · direct channels · what happens next.
+// The form posts JSON to the Worker (worker/contact.ts). The destination exists ONLY in the Worker environment.
+// Truthfulness: WhatsApp, email, booking tool, reply-time promise and budget bands are UNCONFIRMED → dev markers,
+// omitted in production. If the Worker is not connected, the page says so plainly; it never fakes a success.
+// Deep link from Real Estate "Plan a project launch": /contact/?topic=real-estate&stage=pre-launch
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Sticker from '../components/Sticker.astro';
+import Unconfirmed from '../components/Unconfirmed.astro';
+import Tbc from '../components/Tbc.astro';
+import data from '../data/assets.generated.json';
+import { CONTACT, CONTACT_ENDPOINT, whatsappHref } from '../config/site';
+import { BUILDING, MORE } from '../../worker/contact.ts';
+const dev = data.mode !== 'production';
+
+type Q = { k: string; q: string; opts: readonly string[]; text?: boolean; tbc?: string };
+const STEP2: Record<'brand' | 'real-estate', Q[]> = {
+  brand: [
+    { k: 'stage', q: 'Where are you now?', opts: MORE.brand.stage },
+    { k: 'start', q: 'When do you want to start?', opts: MORE.brand.start },
+    ...(CONTACT.budgetBands || dev ? [{ k: 'budget', q: 'Rough budget', opts: MORE.brand.budget, tbc: CONTACT.budgetBands ? undefined : 'budget bands (what Band A, B and C mean)' }] : []),
+    { k: 'call', q: 'Best time to call?', opts: MORE.brand.call },
+  ],
+  'real-estate': [
+    { k: 'stage', q: 'Where is the project?', opts: MORE['real-estate'].stage },
+    { k: 'city', q: 'Which city?', opts: [], text: true },
+    { k: 'window', q: 'Launch window', opts: MORE['real-estate'].window },
+    { k: 'call', q: 'Best time to call?', opts: MORE['real-estate'].call },
+  ],
+};
+const channels = [
+  { name: 'WhatsApp', value: CONTACT.whatsapp, href: CONTACT.whatsapp ? whatsappHref(CONTACT.whatsapp) : null, what: 'WhatsApp Business number' },
+  { name: 'Email', value: CONTACT.email, href: CONTACT.email ? `mailto:${CONTACT.email}` : null, what: 'public enquiry email' },
+  { name: 'Book a call', value: CONTACT.bookingUrl, href: CONTACT.bookingUrl, what: 'booking / calendar tool' },
+];
+const showChannels = dev || channels.some(c => c.href);
+---
+<SiteLayout title="Contact — PREBOLA · Tell us what you're building" description="Two routes, four fields, about twenty seconds. A real person replies." current="/contact/">
+  <link slot="head" rel="preload" href="/fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin />
+  <div class="ct" data-contact data-route="brand">
+
+    <section class="ch" aria-labelledby="ch-h">
+      <div class="wrap">
+        <p class="lbl ch-eyebrow">Contact</p>
+        <h1 class="dxl ch-h" id="ch-h">Tell us what you're <span class="it">building.</span></h1>
+        <span class="ch-sticker"><Sticker annotates="how long step 1 of the form takes" rotate={4}>Takes about 20 seconds</Sticker></span>
+      </div>
+    </section>
+
+    <section class="cf" aria-label="Enquiry form" data-sticky-avoid>
+      <div class="wrap">
+        <form class="cf-form" novalidate data-form data-endpoint={CONTACT_ENDPOINT}>
+          <fieldset class="cf-routes">
+            <legend class="visually-hidden">What kind of project is it?</legend>
+            <label class="cf-route cf-route--brand"><input type="radio" name="route" value="brand" checked data-route-pick /><span class="lbl">Route 01</span><span class="cf-route-t">A brand or business</span><span class="cf-route-d">Startups, D2C, hospitality, lifestyle, tech, established brands.</span><span class="cf-tick" aria-hidden="true"></span></label>
+            <label class="cf-route cf-route--re"><input type="radio" name="route" value="real-estate" data-route-pick /><span class="lbl">Route 02</span><span class="cf-route-t">A real estate project</span><span class="cf-route-d">Developers, luxury, commercial, brokers &amp; consultants.</span><span class="cf-tick" aria-hidden="true"></span></label>
+          </fieldset>
+
+          <div class="cf-card">
+            <!-- STEP 1 -->
+            <div class="cf-step1" data-step1>
+              <div class="cf-stephead"><p class="lbl">Step 1 of 2 · the essentials</p><p class="lbl cf-mute">4 fields</p></div>
+              <div class="cf-err" role="alert" data-errors hidden></div>
+              <fieldset class="cf-q" data-field="building">
+                <legend class="tt cf-qh">What are you building?</legend>
+                <div class="cf-chips">{BUILDING.map(b => <label class="cf-chip"><input type="radio" name="building" value={b} /><span>{b}</span></label>)}</div>
+                <p class="cf-fe" id="fe-building" data-fe="building"></p>
+              </fieldset>
+              <div class="cf-field" data-field="name"><label for="cf-name" class="lbl">Your name</label><input id="cf-name" name="name" autocomplete="name" maxlength="80" aria-describedby="fe-name" /><p class="cf-fe" id="fe-name" data-fe="name"></p></div>
+              <div class="cf-field" data-field="phone"><label for="cf-phone" class="lbl">Phone / WhatsApp</label><input id="cf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="+91" aria-describedby="fe-phone cf-either" /><p class="cf-fe" id="fe-phone" data-fe="phone"></p></div>
+              <div class="cf-field" data-field="email"><label for="cf-email" class="lbl">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="you@company.com" aria-describedby="fe-email cf-either" /><p class="cf-fe" id="fe-email" data-fe="email"></p></div>
+              <p class="small cf-mute" id="cf-either">A phone number or an email is enough — whichever you'd rather we reply on.</p>
+              <div class="cf-hp" aria-hidden="true"><label for="cf-website">Website</label><input id="cf-website" name="website" tabindex="-1" autocomplete="off" /></div>
+              <div class="cf-send">
+                <p class="small">We only use this to reply to you. No spam, no lists. <a href="/privacy/">Privacy</a></p>
+                <button class="btn cf-btn" type="submit" data-send><span data-send-label>Send</span><span class="dot" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></button>
+              </div>
+            </div>
+
+            <!-- SENT (replaces step 1 after a successful send) -->
+            <div class="cf-sent" data-sent hidden tabindex="-1">
+              <span class="cf-stampmark" aria-hidden="true" data-stampmark>Received ✱</span>
+              <h2 class="hd cf-sent-h"><span data-sent-name>Thanks.</span> It's <span class="it">in.</span></h2>
+              <p class="lead cf-sent-p">
+                {CONTACT.responseTime ? <>A real person replies within {CONTACT.responseTime}, with a question or two.</> : <>A real person will reply, with a question or two. <Tbc what="reply-time promise" /></>}
+              </p>
+              <p class="cf-test small" data-test-note hidden><strong>Test mode.</strong> This website isn't connected to PREBOLA's inbox yet, so nothing was delivered. Your details were checked and then discarded.</p>
+              <p class="small cf-mute">Reference <span class="cf-ref" data-ref></span></p>
+            </div>
+
+            <!-- STEP 2 (optional, unlocks after sending) -->
+            <div class="cf-step2" data-step2>
+              <div class="cf-stephead"><p class="lbl">Step 2 · optional, after sending</p><p class="lbl cf-mute">Skip anytime</p></div>
+              <fieldset class="cf-more" disabled data-more>
+                <legend class="visually-hidden">Optional: a little more about the project</legend>
+                {(['brand', 'real-estate'] as const).map(r => (
+                  <div class="cf-moreset" data-more-route={r} hidden={r !== 'brand'}>
+                    {STEP2[r].map(q => {
+                      const body = q.text
+                        ? <div class="cf-field cf-field--s"><label for={`m-${r}-${q.k}`} class="tt cf-qh">{q.q}</label><input id={`m-${r}-${q.k}`} name={`${r}:${q.k}`} maxlength="60" autocomplete="address-level2" /></div>
+                        : <fieldset class="cf-q"><legend class="tt cf-qh">{q.q}</legend><div class="cf-chips cf-chips--s">{q.opts.map(o => <label class="cf-chip"><input type="radio" name={`${r}:${q.k}`} value={o} /><span>{o}</span></label>)}</div></fieldset>;
+                      return q.tbc ? <Unconfirmed as="div" what={q.tbc}>{body}</Unconfirmed> : body;
+                    })}
+                  </div>
+                ))}
+                <div class="cf-send cf-send--s">
+                  <button class="btn btn--ghost cf-btn2" type="button" data-more-send><span>Send these too</span></button>
+                  <button class="cf-skip" type="button" data-more-skip>Skip</button>
+                </div>
+              </fieldset>
+              <p class="small cf-mute cf-lock" data-lock>Unlocks after you send step 1.</p>
+            </div>
+          </div>
+          <p class="cf-status small" role="status" aria-live="polite" data-status></p>
+        </form>
+        <noscript><p class="cf-noscript">This form needs JavaScript to send. {CONTACT.email ? <>Email us at <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.</> : 'Direct contact details will be listed here.'}</p></noscript>
+      </div>
+    </section>
+
+    {showChannels && (
+      <section class="cd" aria-labelledby="cd-h">
+        <div class="wrap cd-grid">
+          <div><p class="lbl cd-eyebrow">Rather talk directly?</p><h2 class="dl cd-h" id="cd-h">Skip the <span class="it">form.</span></h2></div>
+          <ul class="cd-list" role="list">
+            {channels.map(c => c.href
+              ? <li><a class="cd-row" href={c.href} rel={c.name === 'Book a call' ? 'noopener' : undefined}><span class="cd-name">{c.name}</span><span class="lbl cd-v">{c.name === 'Book a call' ? 'Pick a time' : c.value} ↗</span></a></li>
+              : dev && <Unconfirmed as="li" what={c.what}><span class="cd-row cd-row--tbc"><span class="cd-name">{c.name}</span><span class="lbl cd-v">Not set yet</span></span></Unconfirmed>)}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    <section class="cn" aria-labelledby="cn-h">
+      <div class="wrap">
+        <p class="lbl cn-eyebrow">What happens next</p>
+        <h2 class="dl cn-h" id="cn-h">Three steps. <span class="it">No mystery.</span></h2>
+        <ol class="cn-list" role="list" data-steps>
+          <li class="cn-item" data-stepn><span class="cn-n" aria-hidden="true">01</span><h3 class="tt">We reply</h3><p>{CONTACT.responseTime ? <>A real person replies within {CONTACT.responseTime}, with a question or two.</> : <>A real person replies with a question or two. <Tbc what="reply-time promise" /></>}</p></li>
+          <li class="cn-item" data-stepn><span class="cn-n" aria-hidden="true">02</span><h3 class="tt">We talk</h3><p>A 30-minute call about goals, timing and fit. No pitch deck.</p></li>
+          <li class="cn-item" data-stepn><span class="cn-n" aria-hidden="true">03</span><h3 class="tt">We propose</h3><p>A clear proposal: scope, timeline, cost and what we'll measure.</p></li>
+        </ol>
+      </div>
+    </section>
+  </div>
+</SiteLayout>
+<script>
+  import '../islands/contact.ts';
+</script>
+<style>
+  .ch { padding-block: clamp(32px, 5vw, 80px) clamp(24px, 3vw, 40px); }
+  .ch .wrap { position: relative; }
+  .ch-eyebrow { color: var(--signal-ink); margin: 0 0 12px; }
+  .ch-h { max-width: 13ch; }
+  .ch-h .it { color: var(--signal-ink); }
+  .ch-sticker { position: absolute; right: var(--m); top: 0; }
+  @media (max-width: 833px) { .ch-sticker { position: static; display: inline-block; margin-top: 18px; } }
+
+  /* routes */
+  .cf { padding-bottom: var(--sec); }
+  .cf-routes { border: 0; padding: 0; margin: 0 0 var(--gut); display: grid; gap: var(--gut); }
+  @media (min-width: 834px) { .cf-routes { grid-template-columns: 1fr 1fr; } }
+  .cf-route { position: relative; display: grid; gap: 8px; padding: clamp(18px, 2.2vw, 30px); border: 3px solid var(--ink); cursor: pointer; min-height: 44px; transition: transform var(--dur-ui) var(--ease-out), box-shadow var(--dur-ui) var(--ease-out); }
+  .cf-route input { position: absolute; opacity: 0; pointer-events: none; }
+  .cf-route--brand { background: var(--signal); color: var(--ink); }
+  .cf-route--re { background: var(--cobalt); color: var(--putty); border-color: var(--cobalt); }
+  .cf-route-t { font-family: var(--f-display); font-weight: 800; font-size: clamp(30px, calc(30px + 22 * (100vw - 390px) / 1050), 52px); line-height: .92; letter-spacing: -0.045em; max-width: 12ch; }
+  .cf-route-d { font-size: 15px; max-width: 46ch; }
+  .cf-tick { position: absolute; right: 18px; top: 18px; width: 36px; height: 36px; border-radius: 50%; border: 2px solid currentColor; display: grid; place-items: center; }
+  .cf-route:has(input:checked) .cf-tick { background: var(--ink); border-color: var(--ink); }
+  .cf-route:has(input:checked) .cf-tick::after { content: "✓"; color: var(--putty); font-size: 18px; line-height: 1; }
+  .cf-route--re:has(input:checked) .cf-tick { background: var(--putty); border-color: var(--putty); }
+  .cf-route--re:has(input:checked) .cf-tick::after { color: var(--cobalt-ink); }
+  .cf-route:has(input:checked) { box-shadow: 8px 8px 0 var(--ink); transform: translate(-4px, -4px); }
+  .cf-route:not(:has(input:checked)) { filter: saturate(.55); }
+  .cf-route:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: 4px; }
+
+  /* the card */
+  .cf-card { --acc: var(--signal-ink); background: var(--paper); border: 2px solid var(--ink); display: grid; position: relative; }
+  [data-route="real-estate"] .cf-card { --acc: var(--cobalt-ink); }
+  @media (min-width: 1024px) { .cf-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .cf-step2 { border-left: 2px dashed var(--ink); } }
+  @media (max-width: 1023px) { .cf-step2 { border-top: 2px dashed var(--ink); } }
+  .cf-step1, .cf-step2, .cf-sent { padding: clamp(20px, 2.6vw, 36px); display: grid; gap: 18px; align-content: start; }
+  .cf-stephead { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .cf-stephead p { margin: 0; }
+  .cf-mute { color: var(--muted); }
+  .cf-q { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .cf-qh { margin: 0; padding: 0; }
+  .cf-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cf-chip { position: relative; display: inline-flex; }
+  .cf-chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .cf-chip span { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border: 2px solid var(--ink); border-radius: var(--pill); font-family: var(--f-mono); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; transition: background var(--dur-micro), color var(--dur-micro), transform var(--dur-micro); }
+  .cf-chip input:checked + span { background: var(--ink); color: var(--putty); }
+  .cf-chip input:focus-visible + span { box-shadow: var(--focus); }
+  @media (hover: hover) and (pointer: fine) { .cf-chip:hover span { background: color-mix(in srgb, var(--acc) 12%, transparent); } .cf-chip:hover input:checked + span { background: var(--ink); } }
+  .cf-field { display: grid; gap: 6px; }
+  .cf-field input { font: inherit; font-family: var(--f-display); font-weight: 700; font-size: clamp(20px, 1.8vw, 26px); letter-spacing: -0.02em; color: var(--ink); background: transparent; border: 0; border-bottom: 2px solid var(--ink); min-height: 64px; padding: 8px 10px; border-radius: 0; }
+  .cf-field--s input { min-height: 52px; font-size: 20px; }
+  .cf-field input::placeholder { color: color-mix(in srgb, var(--ink) 55%, transparent); }
+  .cf-field input:focus { outline: none; background: color-mix(in srgb, var(--lemon) 45%, transparent); border-bottom-color: var(--acc); box-shadow: 0 2px 0 var(--acc); }
+  .cf-field:focus-within label { color: var(--acc); }
+  .cf-field input[aria-invalid="true"], .cf-q[data-invalid] .cf-chips { border-bottom-color: var(--signal-ink); }
+  .cf-q[data-invalid] .cf-chip span { border-color: var(--signal-ink); }
+  .cf-fe { margin: 0; color: var(--signal-ink); font-weight: 700; font-size: 15px; min-height: 0; }
+  .cf-fe:empty { display: none; }
+  .cf-err { background: var(--signal); color: var(--ink); padding: 12px 14px; font-weight: 700; border: 2px solid var(--ink); }
+  .cf-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .cf-send { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+  .cf-send p { margin: 0; max-width: 34ch; }
+  .cf-send a { color: inherit; }
+  .cf-btn { --bg: var(--ink); }
+  .cf-btn[aria-busy="true"] .dot { animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(1turn); } }
+  .cf-btn[disabled] { opacity: .7; cursor: progress; }
+
+  .cf-more { border: 0; padding: 0; margin: 0; display: grid; gap: 18px; transition: opacity var(--dur-ui); }
+  .cf-more[disabled] { opacity: .45; }
+  .cf-moreset { display: grid; gap: 18px; }
+  .cf-moreset[hidden] { display: none; }
+  .cf-chips--s .cf-chip span { min-height: 44px; padding: 6px 14px; font-size: 12px; }
+  .cf-skip { background: none; border: 0; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; min-height: 44px; padding: 0 8px; cursor: pointer; color: inherit; }
+  .cf-lock { margin: 0; }
+  .cf-step2.is-open .cf-lock { display: none; }
+  .cf-step2.is-done .cf-more { display: none; }
+
+  .cf-sent { position: relative; }
+  .cf-sent[hidden] { display: none; }
+  .cf-sent:focus { outline: none; }
+  .cf-sent-h { margin: 0; max-width: 16ch; }
+  .cf-sent-h .it { color: var(--acc); }
+  .cf-sent-p { margin: 0; max-width: 30ch; }
+  .cf-test { margin: 0; padding: 10px 12px; background: var(--lemon); border: 2px solid var(--ink); max-width: 46ch; }
+  .cf-ref { font-family: var(--f-mono); }
+  .cf-stampmark { justify-self: start; display: inline-block; font-family: var(--f-mono); font-size: 14px; letter-spacing: .1em; text-transform: uppercase; font-weight: 500; padding: 8px 14px; border: 3px solid var(--acc); color: var(--acc); rotate: -6deg; }
+  .cf-status { min-height: 1.5em; margin: 14px 0 0; font-weight: 700; }
+  .cf-status.is-bad { color: var(--signal-ink); }
+  .cf-noscript { margin-top: 16px; font-weight: 700; }
+
+  /* direct channels — ink band, giant rows */
+  .cd { background: var(--ink); color: var(--putty); padding-block: var(--sec); }
+  .cd-grid { display: grid; gap: 28px; }
+  @media (min-width: 1024px) { .cd-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--gut); } }
+  .cd-eyebrow { color: var(--lemon); margin: 0 0 12px; }
+  .cd-h .it { color: var(--lemon); }
+  .cd-list { list-style: none; padding: 0; margin: 0; border-top: 2px solid var(--putty); }
+  .cd-list > :global(li) { border-bottom: 2px solid var(--putty); }
+  .cd-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: clamp(14px, 1.6vw, 22px) 0; color: inherit; text-decoration: none; min-height: 44px; }
+  .cd-name { font-family: var(--f-display); font-weight: 800; font-size: clamp(36px, calc(36px + 28 * (100vw - 390px) / 1050), 64px); line-height: .95; letter-spacing: -0.05em; transition: color var(--dur-micro); }
+  a.cd-row:hover .cd-name, a.cd-row:focus-visible .cd-name { color: var(--lemon); }
+  a.cd-row:focus-visible { box-shadow: var(--focus); }
+  .cd-row--tbc .cd-name { color: transparent; -webkit-text-stroke: 1.5px var(--putty); }
+
+  /* what happens next — lemon */
+  .cn { background: var(--lemon); color: var(--ink); padding-block: var(--sec); }
+  .cn-eyebrow { margin: 0 0 12px; }
+  .cn-h { margin-bottom: clamp(28px, 3.4vw, 52px); }
+  .cn-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0 var(--gut); }
+  @media (min-width: 834px) { .cn-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .cn-item { border-top: 2px solid var(--ink); padding: 16px 0 28px; display: grid; gap: 8px; align-content: start; }
+  .cn-item h3, .cn-item p { margin: 0; }
+  .cn-item p { max-width: 32ch; }
+  .cn-n { font-family: var(--f-display); font-weight: 800; font-size: clamp(64px, 6.6vw, 112px); line-height: .8; letter-spacing: -0.06em; color: var(--nfill, transparent); -webkit-text-stroke: 2px var(--ink); transition: color .5s var(--ease-out); }
+  .cn-item.is-on .cn-n { --nfill: var(--ink); }
+</style>

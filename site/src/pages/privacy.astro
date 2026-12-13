@@ -1,0 +1,80 @@
+---
+// M6 · PRIVACY. Every unmarked statement here was verified against the code (2026-12-13):
+//  • no cookies are set anywhere (no document.cookie use; no third-party scripts, pixels or analytics)
+//  • fonts are self-hosted (public/fonts) — no font CDN
+//  • browser storage: sessionStorage only — "astro:scroll-positions:*" (Astro client router, scroll restoration for Back)
+//    and "prebola-motion" (written only when the visitor presses "Reduce motion"). No localStorage, no IndexedDB.
+//  • the contact form sends only the fields listed below to /api/contact (worker/contact.ts), which emails them to the
+//    address in the Worker's environment and stores nothing; it logs no personal data
+// Anything that depends on PREBOLA, its providers or the law is <Unconfirmed> (dev marker; production gate fails).
+import LegalPage from '../legal/LegalPage.astro';
+import Unconfirmed from '../components/Unconfirmed.astro';
+import { CONTACT } from '../config/site';
+const S = [
+  { id: 'who', title: 'Who we are' },
+  { id: 'collect', title: 'What we collect' },
+  { id: 'why', title: 'Why we use it' },
+  { id: 'where', title: 'Where it goes' },
+  { id: 'cookies', title: 'Cookies and storage' },
+  { id: 'keep', title: 'How long we keep it' },
+  { id: 'rights', title: 'Your choices' },
+  { id: 'changes', title: 'Changes' },
+];
+---
+<LegalPage title="Privacy — PREBOLA" description="What this website collects (only what you send us), why, and where it goes. No cookies, no tracking." h1="Privacy, said" it="plainly." intro="We collect only what you choose to send us, use it only to reply, and don't track you around this site." sections={S} current="/privacy/">
+  <section id="who" aria-labelledby="who-h">
+    <h2 id="who-h">Who we are</h2>
+    <p>This website belongs to PREBOLA, a creative digital marketing agency.{CONTACT.legalName ? ` The legal entity is ${CONTACT.legalName}.` : ''}</p>
+    {!CONTACT.legalName && <Unconfirmed as="p" what="company legal name, registered address and privacy contact">Legal entity, registered address and the contact for privacy questions: to be supplied by PREBOLA.</Unconfirmed>}
+  </section>
+
+  <section id="collect" aria-labelledby="collect-h">
+    <h2 id="collect-h">What we collect</h2>
+    <p><strong>Only what you type into the contact form and send.</strong> That is:</p>
+    <ul>
+      <li>the route you pick (a brand or business, or a real estate project) and what you're building;</li>
+      <li>your name, and a phone / WhatsApp number and/or an email address;</li>
+      <li>if you choose to answer step 2: project stage, timing, city or launch window{CONTACT.budgetBands ? ', a rough budget band' : ''}, and the best time to call.</li>
+    </ul>
+    <p>Browsing this site collects nothing about you: there is no analytics, no advertising pixel and no third-party script, and the fonts are served from this site itself.</p>
+  </section>
+
+  <section id="why" aria-labelledby="why-h">
+    <h2 id="why-h">Why we use it</h2>
+    <p>To reply to your enquiry and talk about your project. No spam, no lists: sending the form doesn't add you to any mailing list.</p>
+    <Unconfirmed as="p" what="commitment not to sell or share enquiry data with third parties">We don't sell your details or share them with anyone for their marketing.</Unconfirmed>
+  </section>
+
+  <section id="where" aria-labelledby="where-h">
+    <h2 id="where-h">Where it goes</h2>
+    <p>When you press Send, your answers go to a small piece of the website's own server code, which checks them and emails them to PREBOLA's enquiry inbox. The website does not keep a copy and does not log your details.</p>
+    <Unconfirmed as="p" what="hosting and email providers that process form data and server logs">The site is planned to run on Cloudflare. Like any host, it processes technical data such as IP addresses to deliver and protect the site. The providers and their terms will be listed here.</Unconfirmed>
+  </section>
+
+  <section id="cookies" aria-labelledby="cookies-h">
+    <h2 id="cookies-h">Cookies and storage</h2>
+    <p><strong>This site sets no cookies.</strong> So there's no cookie banner.</p>
+    <p>Two small things are kept in this tab's <em>session storage</em> — never sent anywhere, and gone when you close the tab:</p>
+    <ul>
+      <li>your scroll position on pages you've visited (<code>astro:scroll-positions:…</code>), so the Back button returns you to where you were;</li>
+      <li>only if you press <em>Reduce motion</em> in the footer: <code>prebola-motion</code>, so the setting stays on as you move between pages.</li>
+    </ul>
+  </section>
+
+  <section id="keep" aria-labelledby="keep-h">
+    <h2 id="keep-h">How long we keep it</h2>
+    <Unconfirmed as="p" what="retention period for enquiries in PREBOLA's inbox">How long enquiries are kept in PREBOLA's inbox, and when they are deleted: to be confirmed by PREBOLA.</Unconfirmed>
+  </section>
+
+  <section id="rights" aria-labelledby="rights-h">
+    <h2 id="rights-h">Your choices</h2>
+    <p>Sending the form is optional — you can always contact us directly instead. Step 2 of the form is optional and can be skipped.</p>
+    <Unconfirmed as="p" what="how to request access, correction or deletion, and the applicable data-protection law">How to ask us to see, correct or delete your details, and your rights under the applicable data-protection law: to be written with PREBOLA's legal adviser.</Unconfirmed>
+  </section>
+
+  <section id="changes" aria-labelledby="changes-h">
+    <h2 id="changes-h">Changes</h2>
+    <p>This page describes the website as it is today, which collects nothing beyond the form.</p>
+    <Unconfirmed as="p" what="commitment to update this policy before any new data collection (e.g. analytics)">If that changes — for example, if analytics are added — this page will be updated first.</Unconfirmed>
+  </section>
+</LegalPage>

@@ -1,0 +1,53 @@
+---
+// Legal page shell (M6): putty paper, a mono index, one readable column. The draft notice is pending copy: in development
+// it's visible; in production the release gate FAILS while it remains — legal pages cannot ship until PREBOLA's legal
+// review approves them. Only facts verified from the code are stated; everything else is marked TBC.
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Unconfirmed from '../components/Unconfirmed.astro';
+interface Props { title: string; h1: string; it: string; intro: string; sections: { id: string; title: string }[]; current: string; description: string }
+const { title, h1, it, intro, sections, current, description } = Astro.props;
+---
+<SiteLayout title={title} description={description} current={current}>
+  <article class="lg">
+    <header class="wrap lg-head">
+      <p class="lbl lg-eyebrow">Legal</p>
+      <h1 class="dl lg-h">{h1} <span class="it">{it}</span></h1>
+      <p class="lead lg-intro">{intro}</p>
+      <Unconfirmed kind="copy" as="p" what={`${h1} — needs PREBOLA's legal review before launch`} class="lg-draft">Draft for legal review. It describes what this website actually does today; legal details still to be supplied are marked.</Unconfirmed>
+      <p class="lbl lg-updated">Last updated: <Unconfirmed what="publication date of this policy">on approval</Unconfirmed></p>
+    </header>
+    <div class="wrap lg-body">
+      <nav class="lg-toc" aria-label="On this page">
+        <ol role="list">{sections.map((s, i) => <li><a href={`#${s.id}`}><span class="lbl">{String(i + 1).padStart(2, '0')}</span>{s.title}</a></li>)}</ol>
+      </nav>
+      <div class="lg-text"><slot /></div>
+    </div>
+  </article>
+</SiteLayout>
+<style>
+  .lg { padding-block: clamp(32px, 5vw, 80px) var(--sec); }
+  .lg-head { display: grid; gap: 16px; margin-bottom: clamp(32px, 4vw, 64px); }
+  .lg-eyebrow { color: var(--signal-ink); margin: 0; }
+  .lg-h { max-width: 14ch; }
+  .lg-h .it { color: var(--signal-ink); }
+  .lg-intro { margin: 0; max-width: 46ch; }
+  .lg-head :global(.lg-draft) { margin: 0; justify-self: start; max-width: 62ch; padding: 10px 14px; background: var(--lemon); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); font-weight: 600; }
+  .lg-updated { margin: 0; color: var(--muted); }
+  .lg-body { display: grid; gap: 32px; }
+  @media (min-width: 1024px) { .lg-body { grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); column-gap: var(--gut); align-items: start; } .lg-toc { position: sticky; top: 110px; } }
+  .lg-toc ol { list-style: none; padding: 0; margin: 0; border-top: 2px solid var(--ink); }
+  .lg-toc li { border-bottom: 1px solid var(--clay); }
+  .lg-toc a { display: flex; gap: 12px; align-items: baseline; padding: 10px 0; min-height: 44px; color: inherit; text-decoration: none; font-weight: 600; }
+  .lg-toc a .lbl { color: var(--signal-ink); }
+  .lg-toc a:hover, .lg-toc a:focus-visible { color: var(--signal-ink); }
+  .lg-text { max-width: 68ch; }
+  .lg-text :global(section) { padding-bottom: 28px; margin-bottom: 28px; border-bottom: 2px solid var(--ink); scroll-margin-top: 110px; }
+  .lg-text :global(h2) { font-family: var(--f-display); font-weight: 800; font-size: clamp(24px, 2.2vw, 32px); letter-spacing: -0.03em; line-height: 1.05; margin: 0 0 14px; }
+  .lg-text :global(p), .lg-text :global(li) { font-size: 17px; line-height: 1.65; }
+  .lg-text :global(p) { margin: 0 0 12px; }
+  .lg-text :global(ul) { padding-left: 1.2em; margin: 0 0 12px; }
+  .lg-text :global(li::marker) { color: var(--signal-ink); }
+  .lg-text :global(code) { font-family: var(--f-mono); font-size: .9em; background: var(--putty-2); padding: 1px 5px; }
+  .lg-text :global(a) { color: inherit; text-underline-offset: 3px; }
+  .lg-text :global(.lg-fact) { font-family: var(--f-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-top: -6px; }
+</style>
