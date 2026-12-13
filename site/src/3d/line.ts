@@ -165,12 +165,24 @@ export function createLine(root: THREE.Group, world: World, opts: LineOpts) {
 
   // DOM writes only when a value actually changes (avoids per-frame style recalculation)
   const lastW = new WeakMap<Element, Record<string, string>>();
+  // M7 perf: DOM writes are queued and flushed once after the frame's reads (a microtask after the rAF callback, before
+  // the browser's own style/layout). Interleaving writes with getBoundingClientRect reads forced extra style + layout
+  // passes every frame on phones. Same values, same frame.
+  let estShadowTick = 0;
+  const wq: Array<[Element, string, string]> = []; let wqScheduled = false;
+  const flushW = () => {
+    wqScheduled = false;
+    for (const [el, key, val] of wq) {
+      if (key.startsWith('--')) (el as HTMLElement).style.setProperty(key, val);
+      else if (key === 'opacity') (el as HTMLElement).style.opacity = val;
+      else el.setAttribute(key, val);
+    }
+    wq.length = 0;
+  };
   const put = (el: Element, key: string, val: string) => {
     let m = lastW.get(el); if (!m) { m = {}; lastW.set(el, m); }
     if (m[key] === val) return; m[key] = val;
-    if (key.startsWith('--')) (el as HTMLElement).style.setProperty(key, val);
-    else if (key === 'opacity') (el as HTMLElement).style.opacity = val;
-    else el.setAttribute(key, val);
+    wq.push([el, key, val]); if (!wqScheduled) { wqScheduled = true; queueMicrotask(flushW); }
   };
 
   // ---------- interaction state ----------
@@ -481,7 +493,10 @@ export function createLine(root: THREE.Group, world: World, opts: LineOpts) {
         w.renderer.shadowMap.needsUpdate = true;
       }
       rim.position.copy(cc).add(tmpV.set(0.8, 0.4, -0.6).multiplyScalar(40));
-      key.castShadow = heroOn;
+      // M7 perf: castShadow stays ON for the life of the page; shadows are shown/hidden with shadow.intensity (a uniform).
+      // Toggling castShadow changed every lit material's program, and three.js released + recompiled them at each station
+      // crossing (13 → 19 programs on reaching the estate) — the first-scroll GPU warm-up stall.
+      let shadowOn = heroOn;
 
       // THINK: leader lines from each label to its exploded object + x-ray under the pointer
       const thinkP = state.presence.think || 0;
@@ -519,7 +534,9 @@ export function createLine(root: THREE.Group, world: World, opts: LineOpts) {
         bounce.intensity = 0.42 - night * 0.22; w.renderer.toneMappingExposure = 0.86 - night * 0.06;
         if (e >= 0.999) {
           const R = 10 * kE; Object.assign(key.shadow.camera, { left: -R, right: R, top: R, bottom: -R, near: 0.5, far: 90 * kE }); key.shadow.camera.updateProjectionMatrix();
-          key.castShadow = true; w.renderer.shadowMap.needsUpdate = true;
+          // M7 perf: on phones the estate shadow map is redrawn every 3rd frame (≈33 ms lag, not visible) — the shadow pass
+          // was about half of the estate's 91 draw calls per frame
+          shadowOn = true; if (!small || (estShadowTick++ % 3 === 0)) w.renderer.shadowMap.needsUpdate = true;
         }
         // anchored annotations: one phase at a time, each pinned to a point on the site
         const ph = Math.min(4, Math.floor(ep / 0.2)); const secTop = estateSec ? rectOf(estateSec).top : 0;
@@ -536,7 +553,8 @@ export function createLine(root: THREE.Group, world: World, opts: LineOpts) {
           if (vr > 0) { put(visit, '--vx', ((ns.x - sr.left) / sr.width * 100).toFixed(1) + '%'); put(visit, '--vy', ((ns.y - sr.top) / sr.height * 100).toFixed(1) + '%'); }
         }
         (window as any).__estate = { p: +ep.toFixed(3), e: +e.toFixed(3), phase: ph, night: +night.toFixed(2) };
-      } else if (state.a !== 'hero' || state.t > 0) { key.castShadow = false; bounce.intensity = 0.42; w.renderer.toneMappingExposure = 0.86; }
+      } else if (state.a !== 'hero' || state.t > 0) { shadowOn = false; bounce.intensity = 0.42; w.renderer.toneMappingExposure = 0.86; }
+      key.shadow.intensity = shadowOn ? 1 : 0;
 
       if (e >= 0.999 && estateSec) {
         const r = estateSec.querySelector<HTMLElement>('[data-es-stage]')?.getBoundingClientRect() ?? rectOf(estateSec);

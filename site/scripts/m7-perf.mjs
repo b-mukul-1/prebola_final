@@ -6,7 +6,7 @@
 // Output: qa/m7/perf/<label>.json (and printed table). "mobile" = 390×844 @2x, touch, 4× CPU slowdown (simulated —
 // NOT a real device). "tablet" = 834×1112 @2x, touch, 2× CPU. "desktop" = 1440×900 @1x, no slowdown.
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { chromium } from 'playwright-core';
-const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), DIST = path.join(SITE, 'dist'), OUT = path.join(SITE, 'qa', 'm7', 'perf');
+const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), DIST = path.join(SITE, process.argv.includes('--dist') ? process.argv[process.argv.indexOf('--dist') + 1] : 'dist'), OUT = path.join(SITE, 'qa', 'm7', 'perf');
 fs.mkdirSync(OUT, { recursive: true });
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
 const RUNS = +arg('runs', 3), CLASS = arg('class', 'mobile'), ONLY = arg('pages', ''), MOTION = arg('motion', 'full'), PROFILE = arg('profile', ''), LABEL = arg('label', '');
@@ -60,7 +60,31 @@ async function open(name, cls) {
   return { c, p, s, errs, load: { ...load, readyMs } };
 }
 
-if (PROFILE) {
+// main-thread cost summary of one traced segment (less sensitive to clock speed / contention than fps)
+const summarize = (events, frames) => {
+  const main = events.find(e => e.name === 'thread_name' && e.args?.name === 'CrRendererMain'); const k = {};
+  for (const e of events) if (e.ph === 'X' && e.dur && main && e.pid === main.pid && e.tid === main.tid) k[e.name] = (k[e.name] || 0) + e.dur / 1000;
+  const per = v => +((v || 0) / Math.max(1, frames)).toFixed(2);
+  const n = {}; for (const e of events) if (e.ph === 'X' && main && e.pid === main.pid && e.tid === main.tid && /^(Blink\.ForcedStyleAndLayout\.UpdateTime|UpdateLayoutTree|Layout|Paint|FunctionCall)$/.test(e.name)) n[e.name] = (n[e.name] || 0) + 1;
+  const cnt = v => +((v || 0) / Math.max(1, frames)).toFixed(2);
+  return { forcedCount: cnt(n['Blink.ForcedStyleAndLayout.UpdateTime']), styleCount: cnt(n['UpdateLayoutTree']), layoutCount: cnt(n['Layout']), busyPerFrame: per(k['RunTask']), scriptPerFrame: per(k['FunctionCall']), forcedLayoutPerFrame: per(k['Blink.ForcedStyleAndLayout.UpdateTime']), stylePerFrame: per(k['UpdateLayoutTree']), layoutPerFrame: per(k['Layout']), paintPerFrame: per(k['Paint']), compile: Math.round((k['v8.compile'] || 0)) };
+};
+if (PROFILE && arg('summary', '')) {
+  const [name, seg] = PROFILE.split(':'); const cls = CLASS === 'all' ? 'mobile' : CLASS; const rows = [];
+  for (let i = 0; i < RUNS; i++) {
+    const { c, p, s } = await open(name, cls);
+    const def = PAGES[name].segs.find(x => x[0] === seg); for (const x of PAGES[name].segs.slice(0, PAGES[name].segs.indexOf(def))) await p.evaluate(SEG, x.slice(1));
+    const events = []; s.on('Tracing.dataCollected', e => events.push(...e.value));
+    await s.send('Tracing.start', { categories: 'devtools.timeline,disabled-by-default-devtools.timeline,blink', transferMode: 'ReportEvents' });
+    const r = await p.evaluate(SEG, def.slice(1)); const done = new Promise(res => s.once('Tracing.tracingComplete', res)); await s.send('Tracing.end'); await done;
+    const frames = Math.round(r.fps * def[3] / 1000);
+    rows.push({ fps: r.fps, p95: r.p95, ...summarize(events, frames) }); await c.close();
+  }
+  const med = k => median(rows.map(r => r[k]));
+  const out = { page: name, seg, class: cls, label: LABEL, runs: rows, median: Object.fromEntries(Object.keys(rows[0]).map(k => [k, med(k)])) };
+  fs.writeFileSync(path.join(OUT, `cost-${name}-${seg}-${cls}${LABEL ? '-' + LABEL : ''}.json`), JSON.stringify(out, null, 1));
+  console.log(`${name}:${seg} ${cls} ${LABEL} median ${JSON.stringify(out.median)} | runs fps ${rows.map(r => r.fps).join('/')}`);
+} else if (PROFILE) {
   // ---------- profile one segment: JS self time by function + renderer main-thread breakdown ----------
   const [name, seg] = PROFILE.split(':'); const cls = CLASS === 'all' ? 'mobile' : CLASS;
   const { c, p, s } = await open(name, cls);

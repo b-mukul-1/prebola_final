@@ -38,8 +38,16 @@ export class World {
     r.setScissorTest(true); r.setScissor(rect.left, y, rect.width, rect.height); r.setViewport(0, 0, this.W, this.H);
   }
 
+  // M7 perf: the canvas size comes from a ResizeObserver, not a clientWidth/clientHeight read every frame (that read
+  // forced a synchronous style + layout pass whenever scroll handlers had dirtied the page).
+  private cw = 0; private ch = 0; private ro: ResizeObserver | null = null;
   private size() {
-    const W = this.canvas.clientWidth, H = this.canvas.clientHeight;
+    if (!this.ro) {
+      this.cw = this.canvas.clientWidth; this.ch = this.canvas.clientHeight;
+      this.ro = new ResizeObserver(([e]) => { const b = e.contentBoxSize?.[0]; this.cw = Math.round(b ? b.inlineSize : e.contentRect.width); this.ch = Math.round(b ? b.blockSize : e.contentRect.height); });
+      this.ro.observe(this.canvas);
+    }
+    const W = this.cw, H = this.ch;
     if (W !== this.W || H !== this.H) { this.W = W; this.H = H; this.renderer.setSize(W, H, false); }
   }
 
@@ -63,7 +71,7 @@ export class World {
   stop() { this.running = false; cancelAnimationFrame(this.raf); }
 
   dispose() {
-    this.stop(); document.removeEventListener('visibilitychange', this.onVis);
+    this.stop(); document.removeEventListener('visibilitychange', this.onVis); this.ro?.disconnect(); this.ro = null;
     for (const l of this.layers.splice(0)) { try { l.dispose(); } catch (e) { console.error('[world] layer dispose failed', e); } }
     this.env.dispose(); this.renderer.dispose(); this.renderer.forceContextLoss();
   }
